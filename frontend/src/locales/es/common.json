@@ -2669,6 +2669,15 @@
       "failed_other": "{{count}} no entregados"
     },
     "watchEmpty": "Nada que señalar",
-    "watchEmptyHint": "Ninguna campaña supera los umbrales de alerta en el período."
+    "watchEmptyHint": "Ninguna campaña supera los umbrales de alerta en el período.",
+    "sendTest": "Enviar un correo de prueba",
+    "testSent": "Correo de prueba enviado",
+    "review": "Revisar y programar",
+    "back": "Volver",
+    "recapHint": "Revise la campaña antes de programarla.",
+    "recipients": "Número de destinatarios",
+    "recipientsCount_one": "{{count}} persona",
+    "recipientsCount_other": "{{count}} personas",
+    "confirmStart": "Haga clic en OK para confirmar la fecha y la hora."
   }
 }

@@ -2669,6 +2669,15 @@
       "failed_other": "{{count}} nicht zugestellt"
     },
     "watchEmpty": "Nichts zu melden",
-    "watchEmptyHint": "Keine Kampagne überschreitet im Zeitraum die Warnschwellen."
+    "watchEmptyHint": "Keine Kampagne überschreitet im Zeitraum die Warnschwellen.",
+    "sendTest": "Test-E-Mail senden",
+    "testSent": "Test-E-Mail gesendet",
+    "review": "Prüfen und planen",
+    "back": "Zurück",
+    "recapHint": "Prüfen Sie die Kampagne, bevor Sie sie planen.",
+    "recipients": "Anzahl der Empfänger",
+    "recipientsCount_one": "{{count}} Person",
+    "recipientsCount_other": "{{count}} Personen",
+    "confirmStart": "Klicken Sie auf OK, um Datum und Uhrzeit zu bestätigen."
   }
 }

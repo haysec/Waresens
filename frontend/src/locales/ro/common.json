@@ -2731,6 +2731,16 @@
     "watchEmpty": "Nimic de raportat",
     "watchEmptyHint": "Nicio campanie nu depășește pragurile de alertă în perioadă.",
     "campaignCount_few": "{{count}} campanii",
-    "days_few": "{{count}} zile"
+    "days_few": "{{count}} zile",
+    "sendTest": "Trimite un e-mail de test",
+    "testSent": "E-mail de test trimis",
+    "review": "Verifică și programează",
+    "back": "Înapoi",
+    "recapHint": "Verificați campania înainte de a o programa.",
+    "recipients": "Număr de destinatari",
+    "recipientsCount_one": "{{count}} persoană",
+    "recipientsCount_other": "{{count}} persoane",
+    "confirmStart": "Faceți clic pe OK pentru a valida data și ora.",
+    "recipientsCount_few": "{{count}} persoane"
   }
 }

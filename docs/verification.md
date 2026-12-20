@@ -1,39 +1,38 @@
-# Vérification de la migration Waresens
+# Waresens migration verification
 
-Vérifié le 15 septembre 2026. Les essais utilisent uniquement des bases temporaires et les instances locales de démonstration/validation ; aucune base de production ni aucun serveur SMTP réel n'a été utilisé.
+Verified on September 15, 2026. The tests use only temporary databases and the local demo/validation instances; no production database and no real SMTP server were used.
 
-## Tests automatisés
+## Automated tests
 
-- **147 tests Python et 34 sous-tests réussis** : moteur pédagogique, publication et import/export, authentification, rôles et périmètres d'équipes, progression/version/idempotence, certificats, médias, reprise vidéo et frontières avec les données historiques.
-- **28 tests React réussis** : lecteur, sauvegardes, reprise vidéo, éditeur/administration, texte sûr, changement de langue et profil.
-- Compilation TypeScript et build Vite réussis dans l'image Docker avec les dépendances verrouillées.
-- Les quinze modules d'exemple sont validés en français et en anglais ; les huit types de blocs sont couverts.
+- **147 Python tests and 34 subtests passed**: learning engine, publishing and import/export, authentication, roles and team scopes, progress/versioning/idempotency, certificates, media, video resume and boundaries with legacy data.
+- **28 React tests passed**: player, saving, video resume, editor/administration, safe text, language switching and profile.
+- TypeScript compilation and Vite build succeeded in the Docker image with the pinned dependencies.
+- The fifteen sample modules are validated in French and English; all eight block types are covered.
 
-Les avertissements Python concernent les dates UTC des modèles historiques, le transport TestClient/Starlette et le tri de tables ayant des clés étrangères croisées. Ils n'empêchent pas les tests ni le démarrage PostgreSQL. Les versions sont fixées dans `requirements-api.lock`.
+The Python warnings concern UTC dates in the legacy models, the TestClient/Starlette transport and the sorting of tables with mutual foreign keys. They do not prevent the tests or the PostgreSQL startup. Versions are pinned in `requirements-api.lock`.
 
-## Docker et PostgreSQL
+## Docker and PostgreSQL
 
-Le projet Compose isolé `sensiapp-validation` a été exécuté sur le port 18001 avec PostgreSQL 17 et un volume neuf. Les vérifications ont confirmé :
+The isolated Compose project `sensiapp-validation` was run on port 18001 with PostgreSQL 17 and a fresh volume. The checks confirmed:
 
-1. Démarrage sain de PostgreSQL et de l'API ; création du premier administrateur depuis les variables d'environnement.
-2. Catalogue initial vide, puis import et publication des cinq cours / quinze modules.
-3. Création d'une équipe, d'un apprenant et de cinq affectations ; lectures bilingues et refus des routes admin à l'apprenant.
-4. Sauvegarde d'un brouillon de progression native.
-5. Arrêt et suppression des conteneurs avec conservation des volumes, recréation, puis nouvelle connexion et contrôle de toutes ces données par HTTP.
+1. Healthy startup of PostgreSQL and the API; creation of the first administrator from the environment variables.
+2. Initially empty catalog, then import and publication of the five courses / fifteen modules.
+3. Creation of a team, a learner and five assignments; bilingual reads and admin routes refused to the learner.
+4. Saving a native progress draft.
+5. Stopping and removing the containers while keeping the volumes, recreating them, then signing in again and checking all of this data over HTTP.
 
-Les commandes du scénario sont `python scripts/verify-postgres.py prepare`, puis `python scripts/verify-postgres.py check` après recréation. Le script est limité à `127.0.0.1:18001` et attend une configuration dédiée dans `.demo/docker-test.env`. Les identifiants et l'état d'essai ne sont pas affichés. Les conteneurs de validation ont été arrêtés après le test ; leurs volumes sont conservés.
+The scenario commands are `python scripts/verify-postgres.py prepare`, then `python scripts/verify-postgres.py check` after recreation. The script is restricted to `127.0.0.1:18001` and expects a dedicated configuration in `.demo/docker-test.env`. Credentials and test state are not displayed. The validation containers were stopped after the test; their volumes are kept.
 
-## Navigateur et supports
+## Browser and media
 
-Le parcours complet a réussi sur la démo Docker finale (port 18002), sans erreur JavaScript de page, en affichage bureau et mobile. `scripts/verify-platform.mjs` pilote Chrome avec Playwright sur une démo locale. Il crée un cours bilingue dans le studio visuel, y ajoute texte, vidéo et quiz, le publie et l'affecte à une équipe. Le parcours vérifie ensuite la reprise des réponses, le score serveur, le certificat PDF, la langue après rechargement, le périmètre manager et les exports. La vidéo locale est chargée réellement, arrêtée à douze secondes puis restaurée après rechargement. Le script contrôle aussi les requêtes vidéo Range, le PDF local, le menu mobile et l'absence de débordement horizontal.
+The full journey succeeded on the final Docker demo (port 18002), with no page JavaScript errors, in desktop and mobile views. `scripts/verify-platform.mjs` drives Chrome with Playwright against a local demo. It creates a bilingual course in the visual studio, adds text, video and a quiz, publishes it and assigns it to a team. The journey then checks answer resumption, the server-side score, the PDF certificate, the language after reload, the manager scope and the exports. The local video is actually loaded, stopped at twelve seconds and then restored after reload. The script also checks video Range requests, the local PDF, the mobile menu and the absence of horizontal overflow.
 
-Les captures se trouvent dans `.demo/qa/` (non versionnées). Les aide-mémoire PDF FR/EN et un certificat ont été rendus puis inspectés visuellement. Les exports tiers et le code Reflex d'origine restent conservés.
+Screenshots are in `.demo/qa/` (not versioned). The FR/EN PDF cheat sheets and a certificate were rendered and visually inspected. Third-party exports and the original Reflex code are still kept.
 
-Le script nécessite Playwright et Chrome ; `PLAYWRIGHT_MODULE` peut désigner le module fourni par le runtime local et `SENSI_TEST_BASE` une autre adresse de démo sur localhost. Il crée des données de test et archive le cours créé à la fin ; le lancer sur une démo de validation, séparée de vos données.
+The script requires Playwright and Chrome; `PLAYWRIGHT_MODULE` can point to the module provided by the local runtime and `SENSI_TEST_BASE` to another demo address on localhost. It creates test data and archives the created course at the end; run it on a validation demo, separate from your data.
 
-## Limites de la vérification
+## Verification limits
 
-Le connecteur Ollama est testé avec un transport simulé pour vérifier les droits, le schéma et l'absence de publication automatique. Aucun modèle réel n'a été installé ou évalué. Les cinq cours ont été rédigés avec l'IA pendant le développement ; ils ne sont pas le résultat d'un modèle Ollama exécuté sur ce poste.
+The Ollama connector is tested with a mocked transport to check permissions, the schema and the absence of automatic publication. No real model was installed or evaluated. The five courses were written with AI during development; they are not the output of an Ollama model run on this machine.
 
-L'envoi SMTP, HTTPS derrière votre proxy et la reprise d'une base historique réelle restent à valider sur votre infrastructure. Les écarts détaillés par rapport aux critères du fichier SPECS.md sont documentés dans [la matrice de migration](migration-coverage.md).
-
+SMTP sending, HTTPS behind your proxy and the takeover of a real legacy database remain to be validated on your infrastructure. Detailed gaps against the criteria in SPECS.md are documented in [the migration matrix](migration-coverage.md).

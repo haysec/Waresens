@@ -1,88 +1,88 @@
-# API autonome Waresens
+# Waresens standalone API
 
-FastAPI sert l’application React sous `/learn/`, les médias locaux et les routes `/api/native`. Le serveur Reflex n’est plus nécessaire pour ces parcours. L’API réutilise les modèles SQLModel existants et ajoute ses tables de progression, de sessions, de notifications et de gestion. Les exports Captivate/Rise restent sur disque et ne sont ni exécutés ni réécrits.
+FastAPI serves the React application under `/learn/`, local media files and the `/api/native` routes. The Reflex server is no longer needed for these flows. The API reuses the existing SQLModel models and adds its own tables for progress, sessions, notifications and management. Captivate/Rise exports stay on disk and are neither executed nor rewritten.
 
-## Démarrage et données
+## Startup and data
 
-Depuis la racine, installer `requirements-api.txt` dans un environnement virtuel et construire `frontend/` (`npm ci`, puis `npm run build`). Pour une démonstration locale :
+From the repository root, install `requirements-api.txt` in a virtual environment and build `frontend/` (`npm ci`, then `npm run build`). For a local demo:
 
 ```sh
 .venv-native/bin/python -m api.demo --port 8001
 ```
 
-Ouvrir `http://127.0.0.1:8001/learn/`. Tous les comptes de démonstration utilisent le mot de passe `SensiDemo!2026` :
+Open `http://127.0.0.1:8001/learn/`. All demo accounts use the password `SensiDemo!2026`:
 
-| Compte | Rôle |
+| Account | Role |
 | --- | --- |
-| `demo@sensiapp.local` | Collaborateur |
-| `admin@sensiapp.local` | Administrateur |
+| `demo@sensiapp.local` | Learner |
+| `admin@sensiapp.local` | Admin |
 | `manager@sensiapp.local` | Manager |
-| `samir@sensiapp.local`, `lea@sensiapp.local` | Autres collaborateurs de l’équipe |
+| `samir@sensiapp.local`, `lea@sensiapp.local` | Other learners on the team |
 
-Ce lanceur utilise explicitement SQLite (`.demo/sensiapp.sqlite3`) et une clé persistée dans `.demo/session.key`. `SENSI_DATA_DIR` permet de choisir un autre répertoire local. La variable de production `DATABASE_URL` est ignorée et le seed refuse les moteurs autres que SQLite. `--seed-only` prépare les données sans démarrer le serveur. Les cinq cours et quinze modules de `content/native_examples.json`, les affectations et les comptes sont ajoutés sans effacer une démonstration existante.
+This launcher explicitly uses SQLite (`.demo/sensiapp.sqlite3`) and a key persisted in `.demo/session.key`. `SENSI_DATA_DIR` selects a different local directory. The production `DATABASE_URL` variable is ignored, and the seed refuses any engine other than SQLite. `--seed-only` prepares the data without starting the server. The five courses and fifteen modules from `content/native_examples.json`, the assignments and the accounts are added without erasing an existing demo.
 
-Pour l’application autonome en production :
+For the standalone application in production:
 
 ```sh
 .venv-native/bin/python -m api.serve
 ```
 
-Configurer `DATABASE_URL` et une `SENSI_SECRET_KEY` aléatoire d’au moins 32 caractères. Le processus n’importe pas `rxconfig.py`. Le lanceur crée les tables absentes pour une installation neuve, sans changer les colonnes existantes. Le contrôle `api/schema_check.py` refuse un schéma historique incomplet avec un diagnostic ; il ne migre pas silencieusement les données. Le premier administrateur est créé uniquement selon les variables explicites de `api/bootstrap.py`, documentées dans le README racine. Le mode `SENSI_DEMO=true` d’`api.serve` crée une base SQLite isolée `demo.sqlite3` dans `SENSI_DATA_DIR` et ignore la connexion de production.
+Configure `DATABASE_URL` and a random `SENSI_SECRET_KEY` of at least 32 characters. The process does not import `rxconfig.py`. The launcher creates missing tables for a fresh installation without changing existing columns. The `api/schema_check.py` check rejects an incomplete legacy schema with a diagnostic; it never migrates data silently. The first admin is created only from the explicit variables in `api/bootstrap.py`, documented in the root README. The `SENSI_DEMO=true` mode of `api.serve` creates an isolated SQLite database `demo.sqlite3` in `SENSI_DATA_DIR` and ignores the production connection.
 
-La factory `api.main:create_app` reste utilisable directement. Par défaut elle ajoute seulement les tables de cette API à une base dont les tables historiques existent déjà. `create_tables=True` active la création de l’ensemble des tables absentes. Les opérations DDL nécessitent un compte adapté ou une création préalable par le processus de migration de l’organisation.
+The `api.main:create_app` factory can still be used directly. By default it only adds this API's tables to a database whose legacy tables already exist. `create_tables=True` enables creation of all missing tables. DDL operations require a suitably privileged account, or the tables must be created beforehand by the organization's migration process.
 
-`SENSI_COOKIE_SECURE=true` est la valeur par défaut. Utiliser HTTPS en production ; `false` est réservé au développement HTTP local. `api.serve` accepte les en-têtes du reverse proxy uniquement depuis `SENSI_FORWARDED_ALLOW_IPS` (défaut : `127.0.0.1`). Faire servir React, API et médias sous la même origine. `GET /` redirige vers `/learn/` ; `GET /api/native/health` vérifie réellement la connexion à la base.
+`SENSI_COOKIE_SECURE=true` is the default. Use HTTPS in production; `false` is reserved for local HTTP development. `api.serve` only accepts reverse proxy headers from `SENSI_FORWARDED_ALLOW_IPS` (default: `127.0.0.1`). Serve React, the API and media from the same origin. `GET /` redirects to `/learn/`; `GET /api/native/health` actually checks the database connection.
 
-## Authentification et autorisations
+## Authentication and authorization
 
-La connexion React crée un cookie HttpOnly `sensi_native_session`, SameSite=Lax. Un ancien cookie Reflex `sensi_token` est accepté avec la même clé et prioritaire ; une connexion native efface ce cookie historique. Le rôle et l’état actif sont vérifiés dans la base à chaque requête. La déconnexion révoque les sessions du compte et efface les deux cookies. Un changement ou une réinitialisation de mot de passe révoque aussi les sessions ; une modification administrative du mot de passe ou de l’adresse email invalide les anciens liens de réinitialisation/invitation.
+Signing in through React creates an HttpOnly `sensi_native_session` cookie, SameSite=Lax. A legacy Reflex `sensi_token` cookie is accepted with the same key and takes precedence; a native sign-in clears that legacy cookie. Role and active status are checked against the database on every request. Signing out revokes the account's sessions and clears both cookies. A password change or reset also revokes sessions; an admin change of the password or email address invalidates previous reset/invitation links.
 
-Chaque écriture demande `X-Sensi-Request: 1` et les cookies `credentials: same-origin`. Les origines étrangères sont rejetées, sans CORS ouvert. Les réponses API portent `Cache-Control: no-store`. Les mots de passe exigent au moins 12 caractères et au plus 72 octets UTF-8. Les connexions et réinitialisations sont limitées par IP et identité, avec HTTP 429. Ce limiteur est local au processus et borné en mémoire ; prévoir une limitation partagée au reverse proxy pour un déploiement à plusieurs workers.
+Every write requires `X-Sensi-Request: 1` and `credentials: same-origin` cookies. Foreign origins are rejected, with no open CORS. API responses carry `Cache-Control: no-store`. Passwords must be at least 12 characters and at most 72 UTF-8 bytes. Sign-ins and resets are rate-limited per IP and identity, returning HTTP 429. This limiter is local to the process and bounded in memory; set up shared rate limiting at the reverse proxy for a multi-worker deployment.
 
-Le **catalogue partagé** appartient à l’organisation `default` : seul le superadmin le modifie, via `/studio`. Chaque admin d’organisation utilise les mêmes routes `/studio` pour **ses propres cours** (cours, simulations, examens, traductions, export/import JSON), privés à son organisation ; le catalogue lui est accessible en lecture (`/studio/catalog`) et peut être dupliqué. Un admin de l’organisation `default` ne crée pas de cours. Les apprenants reçoivent le catalogue publié et les cours publiés de leur organisation, selon les mêmes niveaux et exceptions. Le quota `max_courses` et l’option `simulations_enabled` de l’organisation s’appliquent. Le superadmin ne voit que le nombre de cours créés par chaque organisation.
+The **shared catalog** belongs to the `default` organization: only the superadmin edits it, through `/studio`. Each organization admin uses the same `/studio` routes for **their own courses** (courses, simulations, exams, translations, JSON export/import), private to their organization; the catalog is readable to them (`/studio/catalog`) and can be duplicated. An admin of the `default` organization does not create courses. Learners receive the published catalog and their organization's published courses, according to the same levels and exceptions. The organization's `max_courses` quota and `simulations_enabled` option apply. The superadmin only sees the number of courses created by each organization.
 
-Chaque équipe a un niveau fixe — Essentiel (1), Renforcé (2) ou Avancé (3) — et chaque cours aussi. Les niveaux sont cumulatifs : une équipe reçoit automatiquement tous les cours publiés de niveau inférieur ou égal au sien. Un collaborateur (`User.team_id`) reçoit les cours de son équipe ; un manager (`platform_team_managers`) n’est pas compté comme collaborateur des équipes qu’il supervise mais reçoit les cours de chacune, donc ceux du niveau maximal. Les attributions sont calculées, jamais dupliquées. Des exceptions (`/admin/exceptions`) ajoutent ou retirent un cours pour une équipe ou une personne sans changer le niveau ; un manager peut attribuer un cours avec échéance à un collaborateur, parmi les cours de l’équipe de ce collaborateur uniquement. Un utilisateur sans équipe ni supervision ne reçoit aucun cours. Les managers accèdent uniquement aux collaborateurs des équipes qu’ils supervisent (`?team_id=` pour en choisir une). L’administration est réservée au rôle `admin`. Les écritures de profil, notifications, progression et marque-pages portent sur l’utilisateur authentifié ; aucun identifiant utilisateur fourni par le client ne remplace cette identité.
+Each team has a fixed level — Essential (1), Reinforced (2) or Advanced (3) — and so does each course. Levels are cumulative: a team automatically receives all published courses with a level lower than or equal to its own. A learner (`User.team_id`) receives their team's courses; a manager (`platform_team_managers`) is not counted as a member of the teams they supervise but receives the courses of each one, and therefore those of the highest level. Assignments are computed, never duplicated. Exceptions (`/admin/exceptions`) add or remove a course for a team or a person without changing the level; a manager can assign a course with a deadline to a learner, but only among the courses of that learner's team. A user with no team and no supervision receives no courses. Managers only access the learners of the teams they supervise (`?team_id=` to pick one). Administration is restricted to the `admin` role. Profile, notification, progress and bookmark writes apply to the authenticated user; no user identifier supplied by the client overrides that identity.
 
-## Routes principales
+## Main routes
 
-Les schémas détaillés et les contraintes de validation figurent dans `/docs` et `/openapi.json`. Les collections JSON sont enveloppées (`{courses:[]}`, `{users:[]}`, etc.).
+Detailed schemas and validation constraints are available at `/docs` and `/openapi.json`. JSON collections are wrapped (`{courses:[]}`, `{users:[]}`, etc.).
 
-| Domaine | Routes sous `/api/native` |
+| Area | Routes under `/api/native` |
 | --- | --- |
-| Connexion | `POST /login`, `GET /me`, `POST /logout` |
-| Profil | `GET/PATCH /profile`, `POST /profile/password` |
-| Réinitialisation | `POST /password-reset/request`, `POST /password-reset/confirm` |
-| Apprentissage | `GET /courses`, `GET /modules`, `GET /modules/{id}` |
-| Suivi | `PATCH /modules/{id}/progress`, `POST /modules/{id}/submit` |
-| Reprise vidéo | `GET/PATCH /modules/{id}/media-progress` |
-| Historique | `GET /history`, `GET /courses/{id}/certificate` |
+| Sign-in | `POST /login`, `GET /me`, `POST /logout` |
+| Profile | `GET/PATCH /profile`, `POST /profile/password` |
+| Password reset | `POST /password-reset/request`, `POST /password-reset/confirm` |
+| Learning | `GET /courses`, `GET /modules`, `GET /modules/{id}` |
+| Tracking | `PATCH /modules/{id}/progress`, `POST /modules/{id}/submit` |
+| Video resume | `GET/PATCH /modules/{id}/media-progress` |
+| History | `GET /history`, `GET /courses/{id}/certificate` |
 | Notifications | `GET /notifications`, `POST /notifications/{id}/read` |
-| Branding public | `GET /brand` |
-| Comptes | CRUD `/admin/users`, CSV `/admin/users/template.csv`, `POST /admin/users/import` |
-| Organisation | CRUD `/admin/teams` (niveau + managers), `/admin/assignments` (échéances par équipe), `/admin/exceptions` |
-| Manager | `GET /manager/dashboard?team_id=` (dont « Mes formations »), `GET /manager/members?team_id=`, `GET/POST /manager/members/{id}/courses`, `DELETE /manager/members/{id}/courses/{course_id}` |
-| Studio (superadmin et admin) | CRUD `/studio/courses`, `/studio/courses/{id}/modules`, `/studio/modules/{id}`, `GET /studio/catalog`, `POST /studio/courses/{id}/duplicate` |
-| Publication | `POST /studio/courses/{id}/publish`, `/archive`, `/restore`, `/reorder` |
-| Aperçu et échange | `GET /studio/modules/{id}/preview`, `GET /studio/courses/{id}/export`, `POST /studio/courses/import`, `GET/POST /superadmin/catalog/{export,import}` (catalogue complet) |
-| Banque de quiz | CRUD `/studio/questions`, `/studio/questions/{id}/versions`, import et modèle CSV |
+| Public branding | `GET /brand` |
+| Accounts | CRUD `/admin/users`, CSV `/admin/users/template.csv`, `POST /admin/users/import` |
+| Organization | CRUD `/admin/teams` (level + managers), `/admin/assignments` (per-team deadlines), `/admin/exceptions` |
+| Manager | `GET /manager/dashboard?team_id=` (including "My courses"), `GET /manager/members?team_id=`, `GET/POST /manager/members/{id}/courses`, `DELETE /manager/members/{id}/courses/{course_id}` |
+| Studio (superadmin and admin) | CRUD `/studio/courses`, `/studio/courses/{id}/modules`, `/studio/modules/{id}`, `GET /studio/catalog`, `POST /studio/courses/{id}/duplicate` |
+| Publishing | `POST /studio/courses/{id}/publish`, `/archive`, `/restore`, `/reorder` |
+| Preview and exchange | `GET /studio/modules/{id}/preview`, `GET /studio/courses/{id}/export`, `POST /studio/courses/import`, `GET/POST /superadmin/catalog/{export,import}` (full catalog) |
+| Quiz bank | CRUD `/studio/questions`, `/studio/questions/{id}/versions`, CSV import and template |
 | Reporting | `/admin/dashboard`, `/manager/dashboard`, `/manager/members`, `/manager/report.csv`, `/manager/report.pdf` |
-| Relances | `POST /manager/reminders`, `POST /admin/reminders/run` |
-| Paramètres | `GET/PATCH /admin/config`, `GET /admin/logs`, `/admin/logs/export.csv` |
+| Reminders | `POST /manager/reminders`, `POST /admin/reminders/run` |
+| Settings | `GET/PATCH /admin/config`, `GET /admin/logs`, `/admin/logs/export.csv` |
 | Emails | `GET /admin/outbox`, `POST /admin/outbox/dispatch`, `GET /admin/email-templates`, `PUT /admin/email-templates/{type}` |
-| Fichiers | `POST /admin/uploads` (multipart), `GET /media/{uuid}/{filename}` |
-| Connexion IA (superadmin et admin) | `GET/PUT/DELETE /integration`, `POST /integration/test`, `POST /integration/{course-draft,simulation-draft,exam-draft,exam-drafts}`, `POST /integration/translations/{generate,generate-all}`, `GET /integration/jobs/{id}` |
+| Files | `POST /admin/uploads` (multipart), `GET /media/{uuid}/{filename}` |
+| AI connection (superadmin and admin) | `GET/PUT/DELETE /integration`, `POST /integration/test`, `POST /integration/{course-draft,simulation-draft,exam-draft,exam-drafts}`, `POST /integration/translations/{generate,generate-all}`, `GET /integration/jobs/{id}` |
 | SSO | `GET /sso/providers` (public), `GET /sso/{microsoft,google}/start`, `GET /sso/{provider}/callback`, `GET/PUT /admin/sso` |
-| Phishing | `GET/POST /superadmin/phishing/domains`, `POST /superadmin/phishing/templates/defaults`, CRUD `/studio/phishing/templates` (+ `/library`, `/preview`), `GET/POST /admin/phishing/campaigns`, `GET /admin/phishing/campaigns/{id}`, `POST …/{id}/cancel`, pages publiques `/s/{jeton}` (lien, `o.gif`, `c`, `submit`, `learn`) |
+| Phishing | `GET/POST /superadmin/phishing/domains`, `POST /superadmin/phishing/templates/defaults`, CRUD `/studio/phishing/templates` (+ `/library`, `/preview`), `GET/POST /admin/phishing/campaigns`, `GET /admin/phishing/campaigns/{id}`, `POST …/{id}/cancel`, public pages `/s/{token}` (link, `o.gif`, `c`, `submit`, `learn`) |
 
-Les imports CSV proposent une validation préalable avec `{csv,dry_run:true,allow_partial:false}`. Les erreurs indiquent la ligne concernée. Les exports CSV neutralisent les préfixes de formules. Les suppressions de cours/modules ayant un historique sont refusées ; l’archivage conserve les données.
+CSV imports offer prior validation with `{csv,dry_run:true,allow_partial:false}`. Errors indicate the affected line. CSV exports neutralize formula prefixes. Deleting courses/modules that have history is refused; archiving preserves the data.
 
-L’export de cours utilise `schema_version:2` et inclut les questions de banque attachées dans `modules[].questions[]`, en français (langue canonique), avec réponses, points, niveau et explications ; les traductions ne sont pas incluses dans l’export et se régénèrent après import. L’import accepte les versions 1 et 2, remappe les identifiants, valide tous les modules et crée toujours des brouillons. Les URLs de médias sont conservées ; un transfert vers une autre installation nécessite aussi le transfert des médias.
+Course export uses `schema_version:2` and includes the attached bank questions in `modules[].questions[]`, in French (the canonical language), with answers, points, level and explanations; translations are not included in the export and are regenerated after import. Import accepts versions 1 and 2, remaps identifiers, validates all modules and always creates drafts. Media URLs are preserved; moving to another installation also requires transferring the media files.
 
-## Contenus, score et reprise
+## Content, scoring and resume
 
-Les types pris en charge sont `learning_blocks`, `phishing_sim`, `interactive_slides`, `article`, `video` et `pdf`. Les blocs natifs couvrent texte, vidéo, PDF, choix unique/multiple, vrai/faux, scénario et cartes recto-verso. Les formats JSON d’auteur et les transformations publiques sont décrits dans `api/learning_schema.py` et `api/content.py`. Une question attachée à un article, PDF, vidéo ou module de blocs participe au même calcul serveur. Les anciens formats phishing/diapositives utilisent leurs exercices internes.
+Supported types are `learning_blocks`, `phishing_sim`, `interactive_slides`, `article`, `video` and `pdf`. Native blocks cover text, video, PDF, single/multiple choice, true/false, scenario and flashcards. The authoring JSON formats and the public transformations are described in `api/learning_schema.py` and `api/content.py`. A question attached to an article, PDF, video or block module takes part in the same server-side calculation. The legacy phishing/slide formats use their internal exercises.
 
-Les interactions informatives facultatives `accordion`, `tabs` et `carousel` appartiennent au même schéma `learning_blocks`, version 2. Elles utilisent `items` avec les panneaux suivants, rédigés en français (langue canonique) :
+The optional informational interactions `accordion`, `tabs` and `carousel` belong to the same `learning_blocks` schema, version 2. They use `items` with the following panels, written in French (the canonical language):
 
 ```json
 {
@@ -99,13 +99,13 @@ Les interactions informatives facultatives `accordion`, `tabs` et `carousel` app
 }
 ```
 
-Chaque panneau exige un identifiant stable de 1 à 64 caractères (`A–Z`, `a–z`, chiffres, `_`, `-`), unique dans son bloc. Le titre et le corps sont obligatoires et non vides : titres de 255 caractères maximum, corps de 12 000 caractères maximum. Un accordéon contient de 1 à 20 panneaux ; les onglets et le carrousel en contiennent de 2 à 20. Le corps introductif du bloc reste facultatif. Les cartes recto-verso conservent leur format `cards` existant, chaque carte ayant désormais un `id` stable.
+Each panel requires a stable identifier of 1 to 64 characters (`A–Z`, `a–z`, digits, `_`, `-`), unique within its block. Title and body are required and non-empty: titles up to 255 characters, bodies up to 12,000 characters. An accordion contains 1 to 20 panels; tabs and carousels contain 2 to 20. The block's introductory body remains optional. Flashcards keep their existing `cards` format, with each card now having a stable `id`.
 
-La projection apprenant ne transmet que `items:[{id,title,body}]` dans la langue demandée (repli automatique sur le français si la traduction est absente ou incomplète) et `ack_id:"ack:<block.id>"`. Ouvrir un panneau, changer d’onglet ou parcourir le carrousel ne valide pas le module : l’acquittement explicite du bloc reste requis à la soumission. Ces trois interactions ne rapportent aucun point et n’ajoutent aucune correction au résultat. Leur ajout est facultatif ; les anciens documents, leur projection publique et leur version de contenu restent inchangés tant que leur JSON source ne change pas.
+The learner projection only exposes `items:[{id,title,body}]` in the requested language (automatically falling back to French if the translation is missing or incomplete) and `ack_id:"ack:<block.id>"`. Opening a panel, switching tabs or browsing the carousel does not complete the module: explicit acknowledgment of the block is still required on submission. These three interactions award no points and add no feedback to the result. Adding them is optional; existing documents, their public projection and their content version remain unchanged as long as their source JSON does not change.
 
-Un cours contenant un module non pris en charge (par exemple `html5`) ou invalide est entièrement exclu du catalogue des collaborateurs et de la délivrance de certificats. L’administration conserve le cours, ses fichiers et son statut, et affiche `compatible`, `issues` et `requires_conversion`. Le contenu doit être recréé dans un format pris en charge avant publication. La publication valide toutes les leçons en français (langue source) ; la fraîcheur des traductions se suit séparément via le statut de chaque traduction (`missing`/`generated`/`reviewed`/`outdated`) et n’empêche jamais la publication.
+A course containing an unsupported (for example `html5`) or invalid module is entirely excluded from the learner catalog and from certificate issuance. Administration keeps the course, its files and its status, and displays `compatible`, `issues` and `requires_conversion`. The content must be rebuilt in a supported format before publishing. Publishing validates all lessons in French (the source language); translation freshness is tracked separately through each translation's status (`missing`/`generated`/`reviewed`/`outdated`) and never blocks publishing.
 
-Les lectures acceptent `?lang=` avec n’importe quel code parmi ceux listés dans `api.content.SUPPORTED_LANGUAGES` (30 et plus), avec la préférence du compte par défaut et un repli automatique sur le français si la traduction demandée est absente. Le détail d’un module renvoie `content`, `threshold`, `version` et `progress`. Les identifiants de questions sont stables entre les langues. Les bonnes réponses et explications de correction ne figurent pas dans le contenu public avant soumission.
+Reads accept `?lang=` with any code listed in `api.content.SUPPORTED_LANGUAGES` (30 or more), defaulting to the account's preference and automatically falling back to French if the requested translation is missing. Module details return `content`, `threshold`, `version` and `progress`. Question identifiers are stable across languages. Correct answers and feedback explanations are not included in public content before submission.
 
 ```text
 PATCH /modules/{id}/progress
@@ -117,38 +117,38 @@ POST /modules/{id}/submit
 → {progress,result:{score,raw_score,max_score,passed,threshold,feedback,attempt_id}}
 ```
 
-`answers` remplace le brouillon entier. Les valeurs sont des booléens, indices entiers ou listes d’indices selon la question. Une sauvegarde vide (`answers:{},position:0`) lance une nouvelle pratique et efface le dernier résultat affiché, tout en conservant une complétion déjà acquise pour la même version. Les écritures doivent être sérialisées : une révision ou version périmée reçoit HTTP 409 et nécessite un rechargement.
+`answers` replaces the whole draft. Values are booleans, integer indices or lists of indices depending on the question. An empty save (`answers:{},position:0`) starts a new practice run and clears the last displayed result, while keeping any completion already earned for the same version. Writes must be serialized: a stale revision or version receives HTTP 409 and requires a reload.
 
-La soumission exige toutes les réponses et la dernière étape. Chaque bloc de consultation non évalué exige son acquittement `ack:<id>:true`. Les acquittements ne rapportent aucun point : une leçon sans exercice est validée après consultation déclarée, avec `max_score:0`. Les vidéos, PDF et positions mémorisées ne prouvent ni le visionnage intégral ni une surveillance de l’apprenant.
+Submission requires all answers and the last step. Each non-graded viewing block requires its acknowledgment `ack:<id>:true`. Acknowledgments award no points: a lesson without exercises is completed once viewing is declared, with `max_score:0`. Videos, PDFs and saved positions prove neither full viewing nor any monitoring of the learner.
 
-Le serveur applique `GlobalConfig.min_pass_score`. Un échec laisse une leçon non terminée à 90 % ; seule une réussite la porte à 100 %. Les moyennes des tableaux de bord excluent les leçons sans évaluation et valent `null` lorsqu’aucun score évalué n’existe. Les résultats sont corrigés côté serveur et les explications sont localisées lors de la reprise.
+The server applies `GlobalConfig.min_pass_score`. A failure leaves an unfinished lesson at 90%; only a pass brings it to 100%. Dashboard averages exclude lessons without assessment and are `null` when no graded score exists. Results are graded server-side and explanations are localized when resuming.
 
-Utiliser un nouvel UUID `idempotency_key` par tentative intentionnelle. Une répétition du même envoi restitue son résultat sans dupliquer l’historique ; le même identifiant avec d’autres réponses est refusé. Tentative, progression native, historique `QuizAttempt`, suivi `Progress` et notification éventuelle sont écrits dans une transaction. Les révisions protègent les écritures concurrentes entre onglets.
+Use a new UUID `idempotency_key` for each intentional attempt. Repeating the same submission returns its result without duplicating history; the same identifier with different answers is rejected. The attempt, native progress, `QuizAttempt` history, `Progress` tracking and any notification are written in a single transaction. Revisions protect concurrent writes across browser tabs.
 
-Les changements de contenu, de traduction ou de quiz attaché modifient la version et invalident le brouillon et la réussite correspondants ; les tentatives historiques restent consultables. Les pourcentages historiques Reflex ne sont pas transformés automatiquement en nouvelles preuves de réussite. La première activité native synchronise le suivi historique sur le suivi natif ; la simple consultation du catalogue ne réécrit pas les anciens pourcentages.
+Changes to content, translations or an attached quiz change the version and invalidate the corresponding draft and pass; past attempts remain viewable. Legacy Reflex percentages are not automatically turned into new proof of completion. The first native activity syncs legacy tracking onto native tracking; merely viewing the catalog does not rewrite old percentages.
 
-La reprise vidéo utilise une table distincte : `GET /modules/{id}/media-progress` renvoie `{version,bookmarks:[{block_id,seconds}]}` ; `PATCH` accepte `{version,block_id,seconds}`. Le temps est borné de 0 à 86 400 secondes et isolé par utilisateur, module, bloc, langue et version. Il ne modifie jamais les réponses, scores ou pourcentages.
+Video resume uses a separate table: `GET /modules/{id}/media-progress` returns `{version,bookmarks:[{block_id,seconds}]}`; `PATCH` accepts `{version,block_id,seconds}`. Time is bounded from 0 to 86,400 seconds and isolated per user, module, block, language and version. It never changes answers, scores or percentages.
 
-Un certificat exige la réussite de tous les modules accessibles dans leur version courante. Le PDF présente le nom, le cours, l’entreprise, un logo local optionnel, la date et la moyenne des évaluations. La preuve est la dernière tentative réussie de chaque module/version, indépendamment d’une reprise ou d’un échec de pratique ultérieur. Les modules sans quiz sont exclus de cette moyenne.
+A certificate requires passing all accessible modules in their current version. The PDF shows the name, course, company, an optional local logo, the date and the average assessment score. The proof is the latest passed attempt for each module/version, regardless of any later practice restart or failure. Modules without a quiz are excluded from this average.
 
-## Médias, notifications et exploitation
+## Media, notifications and operations
 
-`SENSI_UPLOAD_DIR` contient les uploads locaux (PDF, MP4, WebM, PNG, JPEG, WebP), limités à 500 Mio avec contrôle d’extension et de signature. Les noms de stockage sont générés, les chemins résolus restent dans ce répertoire. Leur lecture exige une session et, hors administration, une référence dans un cours publié accessible ou le logo de configuration. Les vidéos et PDF acceptent les requêtes Range. Les exemples fournis sont servis sous `/media/native/{filename}` avec authentification. Aucun stockage cloud n’est obligatoire.
+`SENSI_UPLOAD_DIR` holds local uploads (PDF, MP4, WebM, PNG, JPEG, WebP), limited to 500 MiB with extension and signature checks. Storage names are generated, and resolved paths stay within this directory. Reading them requires a session and, outside administration, a reference in an accessible published course or the configured logo. Videos and PDFs support Range requests. The bundled examples are served under `/media/native/{filename}` with authentication. No cloud storage is required.
 
-Les invitations, liens de réinitialisation, affectations, relances et certificats alimentent les notifications internes et une outbox consultable uniquement par l’administration. Les tokens de réinitialisation sont hachés dans le compte et consommables une seule fois ; leur lien utilisable apparaît dans l’outbox administrative pour livraison. Ils ne figurent pas dans les réponses publiques de réinitialisation ni dans les journaux. `SENSI_PUBLIC_URL` définit l’origine des liens.
+Invitations, reset links, assignments, reminders and certificates feed the internal notifications and an outbox viewable only by administration. Reset tokens are hashed on the account and single-use; their usable link appears in the admin outbox for delivery. They do not appear in public reset responses or in logs. `SENSI_PUBLIC_URL` defines the origin of links.
 
-`api.serve` active par défaut `SENSI_REMINDERS_ENABLED=true` en production. La maintenance horaire sélectionne les échéances J−7, J−1, J0 et dépassées, en respectant un délai minimal de sept jours entre deux relances du même cours/collaborateur. Les managers reçoivent aussi une notification des retards. Les journaux d’activité de plus de 365 jours sont purgés. La factory seule et les tests désactivent cette tâche par défaut.
+`api.serve` enables `SENSI_REMINDERS_ENABLED=true` by default in production. Hourly maintenance selects deadlines at D−7, D−1, D0 and overdue, respecting a minimum interval of seven days between two reminders for the same course/learner. Managers are also notified of overdue items. Activity logs older than 365 days are purged. The bare factory and the tests disable this task by default.
 
-Les emails restent en attente tant que `SENSI_SMTP_ENABLED` n’est pas explicitement `true`. L’envoi requiert aussi `SENSI_SMTP_HOST`; les paramètres optionnels sont `SENSI_SMTP_PORT` (587), `SENSI_SMTP_TLS` (true), `SENSI_SMTP_USER`, `SENSI_SMTP_PASSWORD`, `SENSI_SMTP_FROM`. La maintenance ou l’action administrative traite au plus 25 messages par lot. Un serveur SMTP n’est pas nécessaire pour la démonstration ni pour les notifications internes.
+Emails stay pending as long as `SENSI_SMTP_ENABLED` is not explicitly `true`. Sending also requires `SENSI_SMTP_HOST`; optional settings are `SENSI_SMTP_PORT` (587), `SENSI_SMTP_TLS` (true), `SENSI_SMTP_USER`, `SENSI_SMTP_PASSWORD`, `SENSI_SMTP_FROM`. Maintenance or the admin action processes at most 25 messages per batch. An SMTP server is not needed for the demo or for internal notifications.
 
-Les modèles FR/EN `invitation`, `password_reset`, `reminder_7d`, `reminder_1d`, `reminder_overdue`, `manager_nudge` et `certificate` sont utilisés lors de la mise en file. Les variables disponibles sont `{{user_name}}`, `{{email}}`, `{{course_title}}`, `{{deadline}}`, `{{score}}`, `{{login_url}}`. Un modèle d’invitation/réinitialisation doit conserver `{{login_url}}`. Modifier un modèle agit sur les prochains messages, pas ceux déjà en file.
+The FR/EN templates `invitation`, `password_reset`, `reminder_7d`, `reminder_1d`, `reminder_overdue`, `manager_nudge` and `certificate` are used when queuing. Available variables are `{{user_name}}`, `{{email}}`, `{{course_title}}`, `{{deadline}}`, `{{score}}`, `{{login_url}}`. An invitation/reset template must keep `{{login_url}}`. Editing a template affects future messages, not those already queued.
 
-L’assistant local optionnel est enregistré depuis `api/assistance.py` ; sa configuration et le lancement Docker sont décrits dans le README racine. Aucun service externe ni clé d’API cloud n’est nécessaire au fonctionnement de la plateforme.
+The optional local assistant is registered from `api/assistance.py`; its configuration and Docker launch are described in the root README. No external service or cloud API key is required for the platform to work.
 
-## Vérification
+## Verification
 
 ```sh
 .venv-native/bin/python -m pytest tests/test_platform.py tests/backend -q
 ```
 
-Les tests utilisent uniquement des bases SQLite temporaires et couvrent RBAC, accès par équipe, cookies et révocation, réinitialisation à usage unique, limites d’authentification, imports, publication concurrente, médias, confidentialité des corrections, score serveur, reprise multilingue, idempotence, conservation de l’historique, versions et certificats. Aucun email réel ni aucune écriture sur une base de production ne sont nécessaires.
+The tests use only temporary SQLite databases and cover RBAC, team-based access, cookies and revocation, single-use resets, authentication limits, imports, concurrent publishing, media, confidentiality of answer keys, server-side scoring, multilingual resume, idempotency, history retention, versions and certificates. No real email and no writes to a production database are needed.

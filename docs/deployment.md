@@ -1,13 +1,13 @@
-# Déployer Waresens
+# Deploying Waresens
 
-## Deux configurations distinctes
+## Two separate configurations
 
-- `compose.demo.yaml` : démo locale autonome, SQLite et comptes d'essai dans un volume dédié.
-- `compose.yaml` : application et PostgreSQL, secrets configurés dans `.env`, aucun compte ou cours de démonstration injecté.
+- `compose.demo.yaml`: self-contained local demo, SQLite and trial accounts in a dedicated volume.
+- `compose.yaml`: application and PostgreSQL, secrets configured in `.env`, no demo accounts or courses injected.
 
-Les deux configurations exposent un seul service HTTP. L'image compile React en première étape puis exécute FastAPI en Python, avec l'utilisateur non privilégié 10001. Les dépendances frontend et backend sont verrouillées par leurs fichiers lock.
+Both configurations expose a single HTTP service. The image builds React in a first stage, then runs FastAPI in Python as the unprivileged user 10001. Frontend and backend dependencies are pinned by their lock files.
 
-## Installation locale PostgreSQL
+## Local PostgreSQL installation
 
 ```bash
 python3 scripts/configure-local.py
@@ -16,107 +16,106 @@ docker compose ps
 docker compose logs --tail=80 app
 ```
 
-La configuration attend la santé de PostgreSQL avant de démarrer l'application, conformément au mécanisme [service_healthy de Docker Compose](https://docs.docker.com/compose/how-tos/startup-order/).
+The configuration waits for PostgreSQL to be healthy before starting the application, using the [Docker Compose service_healthy mechanism](https://docs.docker.com/compose/how-tos/startup-order/).
 
-Le mot de passe initial figure dans `.env`. Modifier ce fichier après la création ne change pas le mot de passe du compte existant : utiliser ensuite le profil ou l'administration.
+The initial password is in `.env`. Editing this file after creation does not change the password of the existing account: use the profile or the administration pages instead.
 
-## HTTPS et proxy
+## HTTPS and proxy
 
-Le port est lié à 127.0.0.1 par défaut. Pour une installation accessible à d'autres postes, placer le service derrière un reverse proxy HTTPS et définir :
+The port is bound to 127.0.0.1 by default. For an installation reachable from other machines, put the service behind an HTTPS reverse proxy and set:
 
-- `SENSI_PUBLIC_URL` avec l'origine publique complète.
+- `SENSI_PUBLIC_URL` to the full public origin.
 - `SENSI_COOKIE_SECURE=true`.
-- `SENSI_FORWARDED_ALLOW_IPS` avec les adresses réellement utilisées par le proxy (par défaut `*`, adapté à un proxy conteneurisé comme Traefik/Coolify qui se connecte depuis le réseau Docker, pas depuis 127.0.0.1 ; restreindre si le port de l'application est exposé plus largement).
-- Si nécessaire, `SENSI_BIND_ADDRESS` avec l'interface d'écoute appropriée.
+- `SENSI_FORWARDED_ALLOW_IPS` to the addresses actually used by the proxy (default `*`, suited to a containerized proxy such as Traefik/Coolify that connects from the Docker network rather than from 127.0.0.1; restrict it if the application port is exposed more widely).
+- If needed, `SENSI_BIND_ADDRESS` to the appropriate listening interface.
 
-Préserver Host et transmettre X-Forwarded-Proto. Toutes les routes React, API et médias doivent partager la même origine. Le contrôle CSRF compare l'origine et exige l'en-tête applicatif. Ne pas activer un CORS permissif.
+Preserve the Host header and forward X-Forwarded-Proto. All React, API and media routes must share the same origin. The CSRF check compares the origin and requires the application header. Do not enable permissive CORS.
 
-L'image n'inclut aucun certificat TLS ni nom de domaine spécifique.
+The image includes no TLS certificate and no specific domain name.
 
-## Volumes et sauvegardes
+## Volumes and backups
 
-`sensi_database` contient PostgreSQL, `sensi_media` les fichiers importés. Le volume `demo_data` appartient exclusivement à la démo SQLite. Un arrêt/recréation de conteneur conserve ces données ; ne pas supprimer les volumes lors d'une mise à jour.
+`sensi_database` holds PostgreSQL, `sensi_media` the uploaded files. The `demo_data` volume belongs exclusively to the SQLite demo. Stopping/recreating a container keeps this data; do not delete the volumes during an update.
 
-Pour une sauvegarde PostgreSQL, utiliser pg_dump et sauvegarder les médias à la même date. Par exemple, sous Linux :
+For a PostgreSQL backup, use pg_dump and back up the media at the same date. For example, on Linux:
 
 ```bash
 docker compose exec -T db pg_dump -U sensi -d sensiapp -Fc > sensiapp.dump
 ```
 
-Tester la restauration dans une instance distincte avant de connecter une base existante. Ne pas utiliser les fixtures de démo sur cette base.
+Test the restore on a separate instance before connecting an existing database. Do not use the demo fixtures on this database.
 
-## Comptes SUPERADMIN
+## SUPERADMIN accounts
 
-Le tout premier compte SUPERADMIN d'une installation ne peut être créé que depuis un accès direct au conteneur (`docker compose exec app sensi ...`, ou un terminal Coolify) — aucune route HTTP ne le permet, puisqu'aucun SUPERADMIN n'existe encore pour s'authentifier :
+The very first SUPERADMIN account of an installation can only be created with direct access to the container (`docker compose exec app sensi ...`, or a Coolify terminal). No HTTP route allows it, since no SUPERADMIN exists yet to authenticate:
 
 ```bash
-sensi add superadmin -u admin@example.com -p "un mot de passe robuste"
+sensi add superadmin -u admin@example.com -p "a strong password"
 sensi list superadmin
-sensi remove superadmin -u admin@example.com   # refuse de retirer le dernier compte, sauf --force
+sensi remove superadmin -u admin@example.com   # refuses to remove the last account, unless --force
 ```
 
-Une fois au moins un SUPERADMIN connecté, les suivants peuvent aussi être gérés depuis l'interface (Plateforme → Comptes SUPERADMIN) sans repasser par la CLI.
+Once at least one SUPERADMIN has signed in, further ones can also be managed from the interface (Platform → SUPERADMIN accounts) without going back to the CLI.
 
-### Surface plateforme d'un SUPERADMIN
+### SUPERADMIN platform features
 
-Au-delà de la gestion des Organizations et de leurs admins, un SUPERADMIN dispose de :
-- **Vue d'ensemble** : compteurs agrégés (organisations, utilisateurs, cours) sur toute la plateforme.
-- **Journal global** : toutes les actions de gestion, toutes organisations confondues, filtrable par organisation/action/période, exportable en CSV.
-- **File d'envoi globale** : les emails préparés pour toutes les organisations (lecture seule).
-- **Quotas par organisation** : nombre maximum d'utilisateurs et de cours, réglables par organisation (illimité si vide) — appliqués quand l'admin de cette organisation crée un compte ou un cours.
-- **Suppression définitive d'une organisation** : irréversible, efface toutes ses données (utilisateurs, cours, équipes, paramètres) ; les fichiers déjà téléversés restent sur le disque.
+Beyond managing Organizations and their admins, a SUPERADMIN has:
+- **Overview**: aggregated counters (organizations, users, courses) across the whole platform.
+- **Global log**: all management actions across all organizations, filterable by organization/action/period, exportable as CSV.
+- **Global outbox**: the emails prepared for all organizations (read-only).
+- **Per-organization quotas**: maximum number of users and courses, configurable per organization (unlimited if empty), enforced when that organization's admin creates an account or a course.
+- **Permanent deletion of an organization**: irreversible, erases all its data (users, courses, teams, settings); files already uploaded remain on disk.
 
-## Catalogue
+## Catalog
 
-Une nouvelle installation démarre sans aucun cours. Le catalogue (cours, simulations et leurs traductions) se transfère d'une instance à l'autre depuis le Studio, menu **Catalogue** :
+A new installation starts with no courses. The catalog (courses, simulations and their translations) is transferred from one instance to another from the Studio, **Catalog** menu:
 
-1. sur l'instance source (par exemple le staging) : « Exporter tout le catalogue » télécharge un fichier JSON ;
-2. sur la nouvelle instance : « Importer un catalogue », vérifier l'aperçu (cours à créer ou à mettre à jour, nombre de traductions), puis « Importer ».
+1. on the source instance (for example staging): "Export the whole catalog" downloads a JSON file;
+2. on the new instance: "Import a catalog", check the preview (courses to create or update, number of translations), then "Import".
 
-Les cours gardent leur statut (publié, brouillon) et leurs traductions, avec leur statut (générée, validée). Un cours déjà présent est mis à jour, jamais dupliqué : il est reconnu par son identifiant stable, ou à défaut par son titre et son type. Conserver le dernier export permet de repartir de ce catalogue à chaque nouveau déploiement.
+Courses keep their status (published, draft) and their translations, with their status (generated, validated). A course that already exists is updated, never duplicated: it is matched by its stable identifier, or failing that by its title and type. Keeping the latest export lets you start again from this catalog on each new deployment.
 
-La CLI `sensi` sert aussi à créer le tout premier SUPERADMIN de l'installation, puisqu'aucun ne peut encore en inviter un via l'interface.
+The `sensi` CLI is also used to create the very first SUPERADMIN of the installation, since nobody can invite one through the interface yet.
 
-## Base historique
+## Legacy database
 
-Le serveur réutilise les modèles SQLModel du dépôt. Les tables additionnelles sont créées au démarrage. Les tables existantes ne subissent pas d'ALTER automatique.
+The server reuses the repository's SQLModel models. Additional tables are created at startup. Existing tables are never altered automatically.
 
 ```bash
 DATABASE_URL='postgresql+psycopg2://...' .venv-native/bin/python scripts/check-schema.py
 ```
 
-Ce contrôle est en lecture seule. Une colonne manquante exige une migration explicite après vérification de la version du schéma. Conserver une sauvegarde et les exports sources.
+This check is read-only. A missing column requires an explicit migration after checking the schema version. Keep a backup and the source exports.
 
-Depuis `scripts/entrypoint.sh` (point d'entrée de l'image), chaque `migrate-*.py` est exécuté automatiquement au démarrage du conteneur, avant le lancement du serveur, dès que `DATABASE_URL` est défini (ignoré en mode `SENSI_DEMO=true`). Comme chaque script est idempotent (il vérifie l'existence de sa colonne/table avant d'agir), les relancer à chaque déploiement ne fait rien sur une base déjà à jour et applique uniquement ce qui manque sur une base en retard — aucune étape manuelle n'est donc nécessaire après un déploiement normal.
+From `scripts/entrypoint.sh` (the image entry point), every `migrate-*.py` runs automatically at container startup, before the server starts, as soon as `DATABASE_URL` is set (skipped in `SENSI_DEMO=true` mode). Since each script is idempotent (it checks whether its column/table exists before acting), rerunning them on every deployment does nothing on an up-to-date database and only applies what is missing on an outdated one, so no manual step is needed after a normal deployment.
 
-`scripts/` reste inclus dans l'image (`docker compose exec app python scripts/check-schema.py`, ou un terminal Coolify) pour un contrôle ou une migration ponctuelle manuelle si besoin.
+`scripts/` remains included in the image (`docker compose exec app python scripts/check-schema.py`, or a Coolify terminal) for a one-off manual check or migration if needed.
 
-## Emails et rappels
+## Emails and reminders
 
-Le traitement horaire est actif dans l'installation PostgreSQL autonome. Il crée les notifications/rappels dus et purge les journaux âgés de plus de 365 jours. Une relance est limitée à une fois sur sept jours pour un même utilisateur et cours.
+The hourly job is active in the self-contained PostgreSQL installation. It creates the notifications/reminders that are due and purges logs older than 365 days. A reminder is limited to once every seven days for the same user and course.
 
-Deux fournisseurs d'envoi sont pris en charge, choisis par `api/mail.py` sans configuration supplémentaire :
+Two sending providers are supported, selected by `api/mail.py` without additional configuration:
 
-- **Resend** (prioritaire) : définir `RESEND_API_KEY` (clé secrète, jamais commitée, jamais exposée au frontend) et, optionnellement, `SENSI_MAIL_FROM` (ex. `Waresens <contact@votredomaine.com>`, avec un domaine/expéditeur déjà vérifié dans Resend). Dès que `RESEND_API_KEY` est présente, elle prend le pas sur le SMTP ci-dessous.
-- **SMTP** (repli) : utilisé uniquement si `RESEND_API_KEY` est absente. Exige `SENSI_SMTP_ENABLED=true` ainsi que host, port, utilisateur, mot de passe et expéditeur (`SENSI_SMTP_FROM`, repris par `SENSI_MAIL_FROM` s'il est aussi défini). STARTTLS est activé par `SENSI_SMTP_TLS=true`.
+- **Resend** (preferred): set `RESEND_API_KEY` (secret key, never committed, never exposed to the frontend) and, optionally, `SENSI_MAIL_FROM` (e.g. `Waresens <contact@yourdomain.com>`, with a domain/sender already verified in Resend). As soon as `RESEND_API_KEY` is present, it takes precedence over the SMTP settings below.
+- **SMTP** (fallback): used only if `RESEND_API_KEY` is absent. Requires `SENSI_SMTP_ENABLED=true` plus host, port, user, password and sender (`SENSI_SMTP_FROM`, overridden by `SENSI_MAIL_FROM` if that is also set). STARTTLS is enabled with `SENSI_SMTP_TLS=true`.
 
-Sans aucun des deux, la boîte d'envoi admin (Paramètres → Relances et file d'envoi) affiche les messages et liens en clair pour récupération manuelle (essais locaux, invitation, réinitialisation).
+Without either of them, the admin outbox (Settings → Reminders and outbox) shows messages and links in plain text for manual retrieval (local trials, invitation, password reset).
 
-Les emails transactionnels (invitation d'un compte, réinitialisation de mot de passe) sont envoyés immédiatement à la création de la ligne dans la file, si un fournisseur est configuré. Les rappels de progression restent en file et sont envoyés par lot, manuellement (bouton admin) ou automatiquement par le traitement horaire — chaque organisation dispose de sa propre file, un administrateur ne peut jamais déclencher l'envoi de la file d'une autre organisation.
+Transactional emails (account invitation, password reset) are sent immediately when the row is created in the queue, if a provider is configured. Progress reminders stay in the queue and are sent in batches, either manually (admin button) or automatically by the hourly job. Each organization has its own queue; an admin can never trigger sending another organization's queue.
 
-Chaque utilisateur choisit sa fréquence de rappels par email dans son profil (Toutes / Urgentes uniquement / Aucune) ; cette préférence n'affecte jamais les emails transactionnels.
+Each user chooses their email reminder frequency in their profile (All / Urgent only / None); this preference never affects transactional emails.
 
-Les tests n'activent jamais Resend ni SMTP et n'envoient rien à des destinataires réels.
+Tests never enable Resend or SMTP and send nothing to real recipients.
 
-## Modèle local
+## Local model
 
-Installer et gérer Ollama dans votre infrastructure, puis définir `SENSI_OLLAMA_URL` et `SENSI_OLLAMA_MODEL`. Le serveur doit être joignable depuis le conteneur API. Avec Docker Desktop, un modèle installé sur la machine hôte peut être joignable via `http://host.docker.internal:11434`, selon sa configuration réseau.
+Install and manage Ollama in your own infrastructure, then set `SENSI_OLLAMA_URL` and `SENSI_OLLAMA_MODEL`. The server must be reachable from the API container. With Docker Desktop, a model installed on the host machine may be reachable at `http://host.docker.internal:11434`, depending on its network configuration.
 
-L'application ne lance ni téléchargement ni service de modèle automatiquement. Sans configuration, les fonctionnalités IA indiquent leur indisponibilité ; toute la création manuelle de cours reste utilisable.
+The application never downloads or starts a model service automatically. Without configuration, AI features report that they are unavailable; all manual course authoring remains available.
 
-## Exploitation
+## Operations
 
-La limite de connexion intégrée s'applique dans un processus ; pour plusieurs instances, ajouter un contrôle partagé au proxy. Les uploads sont limités à 500 MiB et contrôlés par extension/signature. Une analyse antivirus des fichiers et une politique de sauvegarde restent des choix d'infrastructure.
+The built-in login rate limit applies within a single process; for multiple instances, add a shared control at the proxy. Uploads are limited to 500 MiB and checked by extension/signature. Antivirus scanning of files and a backup policy remain infrastructure choices.
 
-Les exemples de contenu servent à la démonstration : relire et adapter les procédures avant affectation réelle.
-
+The sample content is for demonstration purposes: review and adapt the procedures before assigning them for real.

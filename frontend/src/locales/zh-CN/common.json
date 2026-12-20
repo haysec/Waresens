@@ -2669,6 +2669,15 @@
       "failed_other": "{{count}} 封未送达"
     },
     "watchEmpty": "无异常",
-    "watchEmptyHint": "所选期间内没有活动超过警报阈值。"
+    "watchEmptyHint": "所选期间内没有活动超过警报阈值。",
+    "sendTest": "发送测试邮件",
+    "testSent": "测试邮件已发送",
+    "review": "检查并安排",
+    "back": "返回",
+    "recapHint": "在安排活动之前，请先检查该活动。",
+    "recipients": "收件人数量",
+    "recipientsCount_one": "{{count}} 人",
+    "recipientsCount_other": "{{count}} 人",
+    "confirmStart": "点击“确定”以确认日期和时间。"
   }
 }

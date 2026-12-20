@@ -2669,6 +2669,15 @@
       "failed_other": "{{count}} não entregues"
     },
     "watchEmpty": "Nada a relatar",
-    "watchEmptyHint": "Nenhuma campanha ultrapassa os limites de alerta no período."
+    "watchEmptyHint": "Nenhuma campanha ultrapassa os limites de alerta no período.",
+    "sendTest": "Enviar um e-mail de teste",
+    "testSent": "E-mail de teste enviado",
+    "review": "Verificar e agendar",
+    "back": "Voltar",
+    "recapHint": "Verifique a campanha antes de agendá-la.",
+    "recipients": "Número de destinatários",
+    "recipientsCount_one": "{{count}} pessoa",
+    "recipientsCount_other": "{{count}} pessoas",
+    "confirmStart": "Clique em OK para confirmar a data e a hora."
   }
 }

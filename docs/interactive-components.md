@@ -1,40 +1,40 @@
-# Des interactions choisies pour le contenu
+# Interactions chosen for the content
 
-Dans **Studio de cours**, ouvrez un module puis utilisez la palette **Ajouter un bloc**. Le filtre **Interactions** rassemble les quatre formats ci-dessous. Leur utilisation est facultative ; texte, médias et exercices restent disponibles dans le même parcours.
+In **Course studio**, open a module and use the **Add a block** palette. The **Interactions** filter groups the four formats below. Using them is optional; text, media and exercises remain available in the same learning path.
 
-| Format | Utilisation conseillée | Comportement |
+| Format | Recommended use | Behavior |
 |---|---|---|
-| Tuiles recto-verso | Idées reçues, question / explication, mémorisation | Clic, Entrée ou Espace pour retourner une carte |
-| Accordéon | FAQ, situations à explorer, explications détaillées | Plusieurs panneaux peuvent rester ouverts |
-| Onglets | Comparer des méthodes ou des points de vue | Sélection par clic ou flèches, Début et Fin au clavier |
-| Carrousel | Décomposer une démarche en étapes | Flèches, repères ou geste horizontal ; aucune lecture automatique |
+| Flashcards | Misconceptions, question / explanation, memorization | Click, Enter or Space to flip a card |
+| Accordion | FAQ, situations to explore, detailed explanations | Several panels can stay open |
+| Tabs | Compare methods or points of view | Select by click or arrow keys, Home and End on the keyboard |
+| Carousel | Break a procedure down into steps | Arrows, dot markers or horizontal swipe; no autoplay |
 
-Les panneaux ont un titre et un contenu dans chaque langue. Ils peuvent être ajoutés, déplacés et retirés. Un accordéon accepte 1 à 20 panneaux ; les onglets et carrousels en acceptent 2 à 20. La duplication crée de nouveaux identifiants pour permettre des modifications indépendantes. Aucun code n'est à saisir.
+Panels have a title and a body in each language. They can be added, moved and removed. An accordion accepts 1 to 20 panels; tabs and carousels accept 2 to 20. Duplicating creates new identifiers so copies can be edited independently. No code needs to be written.
 
-L'aperçu auteur utilise les mêmes composants que le lecteur. Le contenu long s'étend en hauteur et les éléments se réorganisent sur téléphone. Les contrôles disposent de libellés, d'états accessibles et d'un focus visible. Le réglage système de réduction des animations supprime les transitions.
+The author preview uses the same components as the player. Long content expands vertically and elements rearrange on phones. Controls have labels, accessible states and a visible focus. The system reduced-motion setting removes transitions.
 
-## Exploration et progression
+## Exploration and progress
 
-Retourner une carte, ouvrir une réponse ou changer d'onglet ne valide pas une étape et n'ajoute aucun point. La confirmation de consultation reste explicite, puis les questions mesurent la compréhension. L'état visuel d'exploration est local et revient à son état initial à la réouverture du bloc ou au changement de langue.
+Flipping a card, opening an answer or switching tabs does not complete a step and awards no points. Viewing confirmation remains explicit, and questions then measure understanding. The visual exploration state is local and resets to its initial state when the block is reopened or the language is changed.
 
-Les formats historiques restent compatibles. Le nouvel affichage des cartes ne réécrit pas leur contenu et n'invalide pas leurs résultats. L'ajout ou la modification de contenu par un auteur conserve les règles de versionnement habituelles de Waresens.
+Legacy formats remain compatible. The new card display does not rewrite their content or invalidate their results. Adding or editing content as an author follows the usual Waresens versioning rules.
 
-## Atelier inclus
+## Included workshop
 
-**Atelier — Des accès sous contrôle** est un cours bilingue facultatif de 6 à 8 minutes. Il propose trois cartes, trois questions en accordéon, trois protections à comparer, quatre premiers réflexes en carrousel, puis deux décisions évaluées.
+**Workshop — Keep your access under control** is an optional bilingual course lasting 6 to 8 minutes. It offers three cards, three accordion questions, three protections to compare, four first reflexes in a carousel, then two graded decisions.
 
-Son pack est `content/dynamic_interactions.json`. Le démarrage de la démonstration l'ajoute sans remplacer les cours existants. Pour une autre installation, importez ce JSON dans le studio, relisez le brouillon, publiez-le et affectez-le aux équipes choisies.
+Its pack is `content/dynamic_interactions.json`. Starting the demo adds it without replacing existing courses. For another installation, import this JSON in the studio, review the draft, publish it and assign it to the chosen teams.
 
-## Format d'échange
+## Exchange format
 
-Le schéma reste `learning_blocks`, `schema_version: 2`. Les types `accordion`, `tabs` et `carousel` utilisent `items`, une liste d'objets `{id, title, body}` en français (langue canonique) ; les autres langues vivent dans la table `translations`, pas dans des clés dupliquées. Chaque ID est unique dans son bloc. La projection apprenant expose `{id, title, body}` dans la langue demandée, avec repli automatique sur le français si la traduction est absente. Le contrat et les limites sont décrits dans [api/README.md](../api/README.md).
+The schema remains `learning_blocks`, `schema_version: 2`. The `accordion`, `tabs` and `carousel` types use `items`, a list of `{id, title, body}` objects in French (the canonical language); the other languages live in the `translations` table, not in duplicated keys. Each ID is unique within its block. The learner projection exposes `{id, title, body}` in the requested language, automatically falling back to French if the translation is missing. The contract and limits are described in [api/README.md](../api/README.md).
 
-Le connecteur IA facultatif accepte également ces formats et recommande de les choisir selon le besoin pédagogique. Il ne publie pas automatiquement ses propositions.
+The optional AI connector also accepts these formats and recommends choosing them according to the learning need. It does not publish its proposals automatically.
 
-Cette palette reprend des modes d'interaction pédagogiques familiers, également présents parmi les [types de blocs documentés par Articulate](https://www.articulatesupport.com/article/Rise-360-Choose-Lesson-and-Block-Types). Les composants et contenus Waresens sont natifs et ne nécessitent aucun export tiers.
+This palette draws on familiar instructional interaction patterns, also found among the [block types documented by Articulate](https://www.articulatesupport.com/article/Rise-360-Choose-Lesson-and-Block-Types). Waresens components and content are native and require no third-party export.
 
-## Vérifications
+## Checks
 
-Le 17 septembre 2026 : 210 tests Python et 34 sous-tests, 44 tests React, compilation TypeScript et image Docker réussis. Le parcours navigateur `scripts/verify-interaction-courses.mjs` vérifie les quatre interactions, les deux langues, le clavier, le geste horizontal, les petits écrans, les animations réduites, une carte longue, les confirmations explicites, le résultat et le certificat.
+On September 17, 2026: 210 Python tests and 34 subtests, 44 React tests, TypeScript compilation and Docker image build passed. The browser walkthrough `scripts/verify-interaction-courses.mjs` checks the four interactions, both languages, keyboard, horizontal swipe, small screens, reduced motion, a long card, explicit confirmations, the result and the certificate.
 
-`scripts/verify-interaction-studio.mjs` contrôle la création, la duplication, le réordre, les traductions, l’aperçu et la publication dans le studio. Ces deux scripts sont limités à une instance Docker isolée sur le port 18004 et ne doivent pas être lancés sur la démo utilisée pour les formations.
+`scripts/verify-interaction-studio.mjs` checks creation, duplication, reordering, translations, preview and publishing in the studio. These two scripts are restricted to an isolated Docker instance on port 18004 and must not be run against the demo used for training sessions.

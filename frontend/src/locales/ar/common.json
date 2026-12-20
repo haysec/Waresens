@@ -2917,6 +2917,19 @@
     "days_zero": "{{count}} يوم",
     "days_two": "{{count}} يومان",
     "days_few": "{{count}} أيام",
-    "days_many": "{{count}} يوماً"
+    "days_many": "{{count}} يوماً",
+    "sendTest": "إرسال بريد إلكتروني تجريبي",
+    "testSent": "تم إرسال البريد الإلكتروني التجريبي",
+    "review": "مراجعة وجدولة",
+    "back": "رجوع",
+    "recapHint": "راجع الحملة قبل جدولتها.",
+    "recipients": "عدد المستلمين",
+    "recipientsCount_one": "{{count}} شخص",
+    "recipientsCount_other": "{{count}} شخص",
+    "confirmStart": "انقر على موافق لتأكيد التاريخ والوقت.",
+    "recipientsCount_zero": "{{count}} شخص",
+    "recipientsCount_two": "{{count}} شخصان",
+    "recipientsCount_few": "{{count}} أشخاص",
+    "recipientsCount_many": "{{count}} شخصًا"
   }
 }

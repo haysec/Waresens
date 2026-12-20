@@ -1,122 +1,122 @@
 # Waresens
 
-Application de cyber-sensibilisation autonome : **React / TypeScript**, **FastAPI**, **PostgreSQL**. Les espaces apprenant, manager et administrateur utilisent la même application et la même session. Aucun LMS, Captivate, Rise ou service IA externe n'est nécessaire au fonctionnement.
+Self-contained cybersecurity awareness application: **React / TypeScript**, **FastAPI**, **PostgreSQL**. The learner, manager and admin spaces share the same application and the same session. No LMS, Captivate, Rise or external AI service is required to run it.
 
-## Essayer avec Docker
+## Try it with Docker
 
 ```bash
 docker compose -f compose.demo.yaml up --build -d
 ```
 
-Ouvrir **http://localhost:8001/learn/**.
+Open **http://localhost:8001/learn/**.
 
-| Rôle | Email | Mot de passe de démonstration |
+| Role | Email | Demo password |
 |---|---|---|
-| Administrateur | admin@sensiapp.local | SensiDemo!2026 |
+| Admin | admin@sensiapp.local | SensiDemo!2026 |
 | Manager | manager@sensiapp.local | SensiDemo!2026 |
-| Apprenant | demo@sensiapp.local | SensiDemo!2026 |
+| Learner | demo@sensiapp.local | SensiDemo!2026 |
 
-Ce mode crée exclusivement une base SQLite de démonstration dans un volume Docker dédié. Il contient dix cours bilingues, vingt modules, une équipe et ses affectations : les cinq cours initiaux, quatre cours complémentaires sur la gestion des mots de passe et un atelier sur la protection des accès. Il n'utilise jamais DATABASE_URL et ne crée aucun compte de démonstration dans PostgreSQL.
+This mode only creates a demo SQLite database in a dedicated Docker volume. It contains ten bilingual courses, twenty modules, one team and its assignments: the five initial courses, four additional password-management courses and an access-protection workshop. It never uses DATABASE_URL and never creates demo accounts in PostgreSQL.
 
-Le port est lié à l'interface locale. Si 8001 est occupé, définir SENSI_PORT, par exemple :
+The port is bound to the local interface. If 8001 is already in use, set SENSI_PORT, for example:
 
 ```bash
 SENSI_PORT=8010 docker compose -f compose.demo.yaml up --build -d
 ```
 
-Arrêter avec `docker compose -f compose.demo.yaml down`. Les données sont conservées dans le volume.
+Stop with `docker compose -f compose.demo.yaml down`. Data is kept in the volume.
 
-## Installation PostgreSQL
+## PostgreSQL installation
 
-Depuis le dossier du projet, générer une configuration locale une seule fois :
+From the project folder, generate a local configuration once:
 
 ```bash
 python3 scripts/configure-local.py
 docker compose up --build -d
 ```
 
-Le script crée `.env` avec des secrets aléatoires et refuse d'écraser une configuration existante. L'identifiant et le mot de passe du premier administrateur sont dans `SENSI_ADMIN_EMAIL` et `SENSI_ADMIN_PASSWORD`. Au redémarrage, un mot de passe existant n'est jamais remplacé.
+The script creates `.env` with random secrets and refuses to overwrite an existing configuration. The first admin's login and password are in `SENSI_ADMIN_EMAIL` and `SENSI_ADMIN_PASSWORD`. On restart, an existing password is never replaced.
 
-PostgreSQL et les médias utilisent deux volumes persistants. PostgreSQL n'expose pas de port sur la machine hôte. L'API tourne sans privilèges root ; son contrôle de santé vérifie aussi la base.
+PostgreSQL and media use two persistent volumes. PostgreSQL does not expose a port on the host machine. The API runs without root privileges; its health check also verifies the database.
 
-Pour une exposition publique, utiliser HTTPS, `SENSI_COOKIE_SECURE=true`, une valeur correcte de `SENSI_PUBLIC_URL` et les seules adresses du reverse proxy dans `SENSI_FORWARDED_ALLOW_IPS`. Voir [le guide de déploiement](docs/deployment.md).
+For public exposure, use HTTPS, `SENSI_COOKIE_SECURE=true`, a correct `SENSI_PUBLIC_URL` value and only the reverse proxy addresses in `SENSI_FORWARDED_ALLOW_IPS`. See [the deployment guide](docs/deployment.md).
 
-## Créer un cours dans l'application
+## Create a course in the application
 
-1. Se connecter en administrateur et ouvrir **Studio de cours**.
-2. Créer un cours en français et en anglais ; choisir son thème et son niveau.
-3. Ajouter et ordonner ses modules.
-4. Assembler des blocs : texte mis en forme, vidéo, PDF, QCM simple ou multiple, vrai/faux, mise en situation, tuiles recto-verso, accordéons, onglets et carrousels. Une simulation d'email phishing possède aussi son éditeur.
-5. Définir les bonnes réponses et les explications pédagogiques. Les vidéos ont une transcription ; les PDF, un résumé accessible.
-6. Prévisualiser, enregistrer, puis publier le cours.
-7. L'affecter à une ou plusieurs équipes, avec une échéance et un caractère obligatoire ou facultatif.
+1. Sign in as an admin and open **Course studio**.
+2. Create a course in French and English; choose its topic and level.
+3. Add and order its modules.
+4. Assemble blocks: formatted text, video, PDF, single or multiple choice questions, true/false, scenario, flip cards, accordions, tabs and carousels. A phishing email simulation also has its own editor.
+5. Define the correct answers and the learning explanations. Videos have a transcript; PDFs have an accessible summary.
+6. Preview, save, then publish the course.
+7. Assign it to one or more teams, with a deadline and as mandatory or optional.
 
-Les corrections restent côté serveur avant la soumission. La progression est sauvegardée et les modifications de contenu invalident les résultats qui ne correspondent plus à la version courante. Un certificat est délivré lorsque tous les modules compatibles du cours sont terminés.
+Answer keys stay on the server until submission. Progress is saved, and content changes invalidate results that no longer match the current version. A certificate is issued once all compatible modules of the course are completed.
 
-Les admins gèrent aussi les utilisateurs et leur import CSV, les équipes (niveau Essentiel/Renforcé/Avancé et managers), les échéances et exceptions de cours, la banque de questions, les paramètres et les journaux d'activité. Les managers consultent uniquement leur périmètre, les indicateurs et les rapports CSV/PDF.
+Admins also manage users and their CSV import, teams (Essential/Reinforced/Advanced level and managers), course deadlines and exceptions, the question bank, settings and activity logs. Managers only see their own scope, indicators and CSV/PDF reports.
 
-## Les cinq cours d'exemple
+## The five sample courses
 
-| Cours | Exemples d'activités |
+| Course | Sample activities |
 |---|---|
-| Phishing : repérer les indices, vérifier la demande | Email à analyser, vidéo locale, décisions en situation |
-| Protéger ses comptes au quotidien | Mots de passe uniques, MFA, cartes et quiz |
-| Déjouer l'ingénierie sociale | Appels inhabituels, demandes pressantes, vérification indépendante |
-| Ransomware : prévenir et réagir sans improviser | Prévention, signaux d'alerte, premières actions |
-| Données et vie privée : partager avec discernement | Partage, destinataires, outils approuvés et usage de l'IA |
+| Phishing: spot the clues, verify the request | Email to analyse, local video, scenario decisions |
+| Protecting your accounts every day | Unique passwords, MFA, cards and quizzes |
+| Outsmarting social engineering | Unusual calls, urgent requests, independent verification |
+| Ransomware: prevent and respond without improvising | Prevention, warning signs, first actions |
+| Data and privacy: share with discernment | Sharing, recipients, approved tools and AI use |
 
-Ces contenus originaux ont été rédigés avec l'IA pendant le développement, puis vérifiés structurellement dans les deux langues. Ils sont éditables dans le studio. Avant un usage interne réel, adapter les contacts, consignes et exemples aux procédures de l'organisation. Voir [contenus et sources](content/README.md).
+This original content was written with AI during development, then structurally checked in both languages. It can be edited in the studio. Before real internal use, adapt the contacts, instructions and examples to the organisation's procedures. See [content and sources](content/README.md).
 
-## Pack Gestion des mots de passe
+## Password management pack
 
-Quatre cours complémentaires sont inclus : vidéo avec narration locale et sous-titres, quiz de huit questions, mission interactive de six décisions et cartes pratiques. Le pack est bilingue et comporte au total vingt questions et onze cartes. Ses affectations de démonstration sont facultatives, sans échéance. Voir [les contenus et leur import](content/password_management.md).
+Four additional courses are included: a video with local narration and subtitles, an eight-question quiz, an interactive six-decision mission and practical cards. The pack is bilingual and contains twenty questions and eleven cards in total. Its demo assignments are optional, with no deadline. See [the content and how to import it](content/password_management.md).
 
-## Interactions à la carte
+## Interactions to choose from
 
-Le studio propose des tuiles recto-verso animées, des accordéons, des onglets et des carrousels manuels. Chaque auteur choisit les formats utiles à son cours ; aucun n'est imposé. L'aperçu utilise les mêmes composants que le lecteur, avec clavier, mobile et réduction des animations.
+The studio offers animated flip cards, accordions, tabs and manual carousels. Each author chooses the formats that suit their course; none is mandatory. The preview uses the same components as the reader, with keyboard, mobile and reduced-motion support.
 
-Le cours facultatif **Atelier — Des accès sous contrôle** permet d'essayer ces quatre interactions puis deux décisions évaluées. Les cours existants conservent leurs contenus et progressions ; leurs cartes bénéficient du nouvel affichage. Voir [le guide des interactions](docs/interactive-components.md).
+The optional course **Workshop — Access under control** lets you try these four interactions followed by two assessed decisions. Existing courses keep their content and progress; their cards benefit from the new display. See [the interactions guide](docs/interactive-components.md).
 
-## IA locale facultative
+## Optional local AI
 
-L'éditeur et les exemples fonctionnent sans modèle. Deux façons de préparer d'autres cours :
+The editor and the examples work without a model. Two ways to prepare other courses:
 
-- **Importer un brouillon JSON** produit par une IA, avec contrôle et aperçu avant import.
-- Configurer un serveur **Ollama hébergé chez vous**, avec `SENSI_OLLAMA_URL` et `SENSI_OLLAMA_MODEL`.
+- **Import a JSON draft** produced by an AI, with validation and preview before import.
+- Configure a **self-hosted Ollama** server, with `SENSI_OLLAMA_URL` and `SENSI_OLLAMA_MODEL`.
 
-Le studio peut alors préparer un cours à partir d'un brief ; la sortie doit respecter le schéma et reste à relire/importer. L'IA ne publie rien. Le même modèle peut servir de tuteur contextuel à l'apprenant et produire une synthèse agrégée pour le manager.
+The studio can then prepare a course from a brief; the output must follow the schema and still has to be reviewed/imported. The AI publishes nothing. The same model can act as a contextual tutor for the learner and produce an aggregated summary for the manager.
 
-Aucun modèle n'est téléchargé automatiquement. La qualité pédagogique d'un modèle local dépend du modèle choisi et nécessite une revue humaine. Voir [architecture et création de contenus](docs/native-learning.md).
+No model is downloaded automatically. The teaching quality of a local model depends on the chosen model and requires human review. See [architecture and content authoring](docs/native-learning.md).
 
-### Connexion IA
+### AI connection
 
-Le superadmin (pour le catalogue) et chaque admin d'organisation (pour ses propres cours) configurent **leur propre connexion IA** dans **Paramètres** : un endpoint compatible OpenAI (OpenRouter, OpenAI, Anthropic, Mistral, DeepSeek, Gemini, Ollama, vLLM…), une clé API facultative et un nom de modèle. La clé et les coûts sont ceux de ce compte. Le bouton **Tester** envoie une petite requête réelle avec les valeurs du formulaire, sans rien enregistrer. La clé est chiffrée, jamais renvoyée au navigateur, et effacée si l'endpoint change. Une ancienne configuration OpenRouter est reprise par `scripts/migrate-integration-endpoint.py`, lancé automatiquement au démarrage Docker.
+The superadmin (for the catalogue) and each organisation admin (for their own courses) configure **their own AI connection** in **Settings**: an OpenAI-compatible endpoint (OpenRouter, OpenAI, Anthropic, Mistral, DeepSeek, Gemini, Ollama, vLLM…), an optional API key and a model name. The key and the costs belong to that account. The **Test** button sends a small real request with the form values, without saving anything. The key is encrypted, never sent back to the browser, and erased if the endpoint changes. A legacy OpenRouter configuration is migrated by `scripts/migrate-integration-endpoint.py`, which runs automatically on Docker startup.
 
-### Connexion SSO
+### SSO sign-in
 
-Les collaborateurs peuvent se connecter avec leur compte professionnel **Microsoft** (Entra ID) ou **Google Workspace**. La plateforme possède une application Microsoft et un client Google (variables `SENSI_SSO_*`) ; chaque admin d'organisation active les fournisseurs, limite les domaines et le tenant Microsoft, et peut rendre le SSO obligatoire dans **Paramètres**. Seuls les comptes existants se connectent. Voir [la mise en place](docs/sso.md).
+Employees can sign in with their **Microsoft** (Entra ID) or **Google Workspace** work account. The platform has a Microsoft application and a Google client (`SENSI_SSO_*` variables); each organisation admin enables providers, restricts domains and the Microsoft tenant, and can make SSO mandatory in **Settings**. Only existing accounts can sign in. See [the setup guide](docs/sso.md).
 
-### Simulations de phishing
+### Phishing simulations
 
-Les admins lancent des **campagnes de phishing simulé** : modèle de la bibliothèque ou de l'organisation, domaine de simulation, équipes visées, envois étalés sur plusieurs jours, et module de rattrapage assigné automatiquement à qui clique. Le suivi mesure ouvertures, clics confirmés et saisies d'identifiants, sans jamais enregistrer ce qui est tapé ; la personne voit aussitôt une page pédagogique avec les indices. Les emails partent d'un serveur Postfix dédié (`SENSI_PHISHING_SMTP_*`). Voir [la mise en place](docs/phishing.md).
+Admins run **phishing simulation campaigns**: a template from the library or the organisation, a simulation domain, target teams, sends spread over several days, and a remedial module automatically assigned to anyone who clicks. Tracking measures opens, confirmed clicks and credential submissions, without ever recording what is typed; the person immediately sees a learning page showing the clues. Emails are sent from a dedicated Postfix server (`SENSI_PHISHING_SMTP_*`). See [the setup guide](docs/phishing.md).
 
-### Cours des organisations
+### Organisation courses
 
-Chaque admin d'organisation dispose d'un **Studio** avec deux onglets : **Mes cours** (cours, simulations et examens privés à son organisation, avec traductions, génération IA et export/import JSON) et **Catalogue partagé** (lecture seule, aperçu, duplication vers « Mes cours »). Les apprenants reçoivent le catalogue et les cours de leur organisation selon les mêmes niveaux. Le superadmin voit seulement le nombre de cours créés par organisation. La centralisation historique du catalogue (`scripts/migrate-centralize-catalog.py`) ne s'exécute plus qu'une fois par base, pour ne jamais déplacer les cours des organisations.
+Each organisation admin has a **Studio** with two tabs: **My courses** (courses, simulations and exams private to their organisation, with translations, AI generation and JSON export/import) and **Shared catalogue** (read-only, preview, duplicate into "My courses"). Learners receive the catalogue and their organisation's courses according to the same levels. The superadmin only sees the number of courses created per organisation. The historical catalogue centralisation (`scripts/migrate-centralize-catalog.py`) now runs only once per database, so it never moves organisation courses.
 
-## Langues
+## Languages
 
-L'interface existe en 13 langues (français, anglais, espagnol, allemand, italien, portugais, néerlandais, polonais, roumain, arabe de droite à gauche, chinois simplifié, japonais, russe). Chaque utilisateur choisit sa langue d'interface et, s'il le souhaite, une autre langue pour ses formations. Le français est la langue source : un texte non traduit s'affiche en français. Le français et l'anglais sont complets ; les autres langues se remplissent avec `scripts/translate-locales.py`. Voir [langues et traductions](docs/i18n.md).
+The interface is available in 13 languages (French, English, Spanish, German, Italian, Portuguese, Dutch, Polish, Romanian, right-to-left Arabic, Simplified Chinese, Japanese, Russian). Each user chooses their interface language and, if they wish, a different language for their training. French is the source language: untranslated text is displayed in French. French and English are complete; the other languages are filled in with `scripts/translate-locales.py`. See [languages and translations](docs/i18n.md).
 
-## Invitations et rappels
+## Invitations and reminders
 
-Les notifications fonctionnent dans l'application. Les emails sont placés dans une boîte d'envoi administrateur. L'envoi SMTP est désactivé par défaut : il faut configurer explicitement les variables `SENSI_SMTP_*`. Les invitations et liens de réinitialisation sont consultables dans cette boîte pour les essais locaux.
+Notifications work inside the application. Emails are placed in an admin outbox. SMTP sending is disabled by default: the `SENSI_SMTP_*` variables must be configured explicitly. Invitations and reset links can be viewed in this outbox for local testing.
 
-Dans le serveur PostgreSQL autonome, un traitement horaire prépare les rappels dus et applique un plafond d'une relance par personne et cours sur sept jours. Les envois restent conditionnés à l'activation du SMTP. Aucun email réel n'est envoyé par les tests.
+On the standalone PostgreSQL server, an hourly job prepares due reminders and caps them at one reminder per person and course over seven days. Sending still requires SMTP to be enabled. Tests never send real emails.
 
-## Développement sans Docker
+## Development without Docker
 
-Sous Linux / WSL, Python 3.12+ et Node 22.12+ :
+On Linux / WSL, with Python 3.12+ and Node 22.12+:
 
 ```bash
 python3 -m venv .venv-native
@@ -128,9 +128,9 @@ cd ..
 .venv-native/bin/python -m api.demo --port 8001
 ```
 
-Pour le développement React, laisser l'API active puis lancer `npm run dev` dans `frontend/` ; Vite relaie les requêtes API et les médias sur la même origine. Sur ce poste, Node Linux est également disponible dans `.tools/node-v24.15.0-linux-x64/bin`.
+For React development, keep the API running then run `npm run dev` in `frontend/`; Vite proxies API and media requests on the same origin. On this workstation, Linux Node is also available in `.tools/node-v24.15.0-linux-x64/bin`.
 
-## Vérification et reprise des données
+## Verification and data migration
 
 ```bash
 .venv-native/bin/python -m pytest tests
@@ -139,28 +139,28 @@ npm test
 npm run build
 ```
 
-Le scénario navigateur complet est dans `scripts/verify-platform.mjs`. Il requiert Playwright/Chrome et une instance de démonstration locale. Voir [les vérifications](docs/verification.md).
+The full browser scenario is in `scripts/verify-platform.mjs`. It requires Playwright/Chrome and a local demo instance. See [the verification guide](docs/verification.md).
 
-Les modèles historiques sont réutilisés ; de nouvelles tables stockent les fonctions natives. Avant de brancher une base existante, travailler sur une copie sauvegardée et lancer `scripts/check-schema.py` avec son DATABASE_URL. Le contrôle ne change aucune donnée. Le démarrage crée les tables absentes, mais n'effectue pas d'ALTER implicite sur les tables existantes.
+The historical models are reused; new tables store the native features. Before connecting an existing database, work on a backed-up copy and run `scripts/check-schema.py` with its DATABASE_URL. The check does not change any data. Startup creates missing tables, but does not perform implicit ALTERs on existing tables.
 
-L'ancienne application Reflex a été retirée du dépôt ; ses tables restent lisibles par l'API. Les exports tiers ne sont pas convertis automatiquement. Les cours dont les contenus ne sont pas compatibles sont signalés aux admins pour reconstruction ; leurs fichiers et historiques sont conservés. Voir [la couverture de migration](docs/migration-coverage.md).
-
-
+The old Reflex application has been removed from the repository; its tables remain readable by the API. Third-party exports are not converted automatically. Courses with incompatible content are flagged to admins for rebuilding; their files and history are kept. See [the migration coverage](docs/migration-coverage.md).
 
 
-## Périmètre du dépôt
 
-Le dépôt comprend l’application React/API, les fichiers Docker, les tests, les cours d’exemple et leurs médias natifs. Les mots de passe présents dans la documentation sont uniquement ceux de la démonstration locale explicite.
 
-Les configurations réelles, bases de données, uploads, résultats d’apprenants, environnements locaux et caches sont exclus de Git. Les anciens exports Captivate/Rise sous `assets/modules_formation/` restent dans l’espace de travail d’origine ; ils ne sont pas nécessaires à la version native et ne sont pas inclus dans ce dépôt.
+## Repository scope
 
-## Licence
+The repository includes the React/API application, Docker files, tests, sample courses and their native media. The only passwords in the documentation are those of the explicit local demo.
 
-Waresens est distribué sous licence **GNU Affero General Public License v3.0** (AGPL-3.0-only) : voir [LICENSE](LICENSE).
-Toute personne qui modifie Waresens et le met à disposition d'utilisateurs à travers un réseau (par exemple en SaaS)
-doit publier le code source de sa version modifiée sous la même licence.
+Real configurations, databases, uploads, learner results, local environments and caches are excluded from Git. The old Captivate/Rise exports under `assets/modules_formation/` remain in the original workspace; they are not needed by the native version and are not included in this repository.
 
-Pour un usage hors de ces conditions (intégration dans un produit propriétaire, hébergement sans publication des
-modifications), une **licence commerciale** est disponible : contact@waresens.com.
+## License
 
-Le nom et le logo « Waresens » ne sont pas couverts par la licence du code.
+Waresens is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0-only): see [LICENSE](LICENSE).
+Anyone who modifies Waresens and makes it available to users over a network (for example as SaaS)
+must publish the source code of their modified version under the same license.
+
+For use outside these terms (integration into a proprietary product, hosting without publishing
+modifications), a **commercial license** is available: contact@waresens.com.
+
+The "Waresens" name and logo are not covered by the code license.

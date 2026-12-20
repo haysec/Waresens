@@ -2668,6 +2668,16 @@
       "failed_other": "{{count}} 件（未配信）"
     },
     "watchEmpty": "報告すべき項目はありません",
-    "watchEmptyHint": "期間内に警告しきい値を超えるキャンペーンはありません。"
+    "watchEmptyHint": "期間内に警告しきい値を超えるキャンペーンはありません。",
+    "searchCampaigns": "キャンペーンを検索",
+    "sendTest": "テストメールを送信",
+    "testSent": "テストメールを送信しました",
+    "review": "確認してスケジュール設定",
+    "back": "戻る",
+    "recapHint": "スケジュール設定前にキャンペーンを確認してください。",
+    "recipients": "受信者数",
+    "recipientsCount_one": "{{count}}人",
+    "recipientsCount_other": "{{count}}人",
+    "confirmStart": "日時を確定するにはOKをクリックしてください。"
   }
 }

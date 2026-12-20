@@ -268,7 +268,16 @@
       "failed_other": "{{count}} non délivrés"
     },
     "watchEmpty": "Rien à signaler",
-    "watchEmptyHint": "Aucune campagne ne dépasse les seuils d'alerte sur la période."
+    "watchEmptyHint": "Aucune campagne ne dépasse les seuils d'alerte sur la période.",
+    "sendTest": "Envoyer un email de test",
+    "testSent": "Email de test envoyé",
+    "review": "Vérifier et programmer",
+    "back": "Retour",
+    "recapHint": "Vérifiez la campagne avant de la programmer.",
+    "recipients": "Nombre de destinataires",
+    "recipientsCount_one": "{{count}} personne",
+    "recipientsCount_other": "{{count}} personnes",
+    "confirmStart": "Cliquez sur OK pour valider la date et l'heure."
   },
   "passwords": "Mots de passe",
   "socialEngineering": "Ingénierie sociale",

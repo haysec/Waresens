@@ -2668,6 +2668,16 @@
       "failed_other": "{{count}} non consegnate"
     },
     "watchEmpty": "Nessuna anomalia da segnalare",
-    "watchEmptyHint": "Nessuna campagna supera le soglie di allarme nel periodo."
+    "watchEmptyHint": "Nessuna campagna supera le soglie di allarme nel periodo.",
+    "searchCampaigns": "Cerca una campagna",
+    "sendTest": "Invia un'email di test",
+    "testSent": "Email di test inviata",
+    "review": "Verifica e pianifica",
+    "back": "Indietro",
+    "recapHint": "Verifica la campagna prima di pianificarla.",
+    "recipients": "Numero di destinatari",
+    "recipientsCount_one": "{{count}} persona",
+    "recipientsCount_other": "{{count}} persone",
+    "confirmStart": "Fai clic su OK per confermare la data e l'ora."
   }
 }

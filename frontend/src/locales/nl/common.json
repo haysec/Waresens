@@ -2669,6 +2669,15 @@
       "failed_other": "{{count}} niet bezorgd"
     },
     "watchEmpty": "Niets te melden",
-    "watchEmptyHint": "Geen enkele campagne overschrijdt de waarschuwingsdrempels in de periode."
+    "watchEmptyHint": "Geen enkele campagne overschrijdt de waarschuwingsdrempels in de periode.",
+    "sendTest": "Test-e-mail verzenden",
+    "testSent": "Test-e-mail verzonden",
+    "review": "Controleren en plannen",
+    "back": "Terug",
+    "recapHint": "Controleer de campagne voordat u deze plant.",
+    "recipients": "Aantal ontvangers",
+    "recipientsCount_one": "{{count}} persoon",
+    "recipientsCount_other": "{{count}} personen",
+    "confirmStart": "Klik op OK om de datum en tijd te bevestigen."
   }
 }

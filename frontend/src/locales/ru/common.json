@@ -2793,6 +2793,17 @@
     "campaignCount_few": "{{count}} кампании",
     "campaignCount_many": "{{count}} кампаний",
     "days_few": "{{count}} дня",
-    "days_many": "{{count}} дней"
+    "days_many": "{{count}} дней",
+    "sendTest": "Отправить тестовое письмо",
+    "testSent": "Тестовое письмо отправлено",
+    "review": "Проверить и запланировать",
+    "back": "Назад",
+    "recapHint": "Проверьте кампанию перед планированием.",
+    "recipients": "Количество получателей",
+    "recipientsCount_one": "{{count}} человек",
+    "recipientsCount_other": "{{count}} человека",
+    "confirmStart": "Нажмите OK, чтобы подтвердить дату и время.",
+    "recipientsCount_few": "{{count}} человека",
+    "recipientsCount_many": "{{count}} человек"
   }
 }

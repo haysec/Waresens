@@ -96,9 +96,9 @@ Technical points checked against official material on 15 September 2026. These a
 - Password managers, MFA and passkeys: [NIST — How Do I Create a Good Password?](https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password).
 - Independent verification of sensitive requests: [FBI — Business Email Compromise](https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/business-email-compromise).
 - Ransomware prevention, reporting, isolation and restoration: [CISA — StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide).
-- Limiting access to authorised needs: [CNIL — Gérer les habilitations](https://www.cnil.fr/fr/securite-gerer-les-habilitations).
-- Controlled file exchanges: [CNIL — Sécuriser les échanges avec l'extérieur](https://www.cnil.fr/fr/securite-securiser-les-echanges-avec-lexterieur).
-- Broader data protection practices: [CNIL — Guide de la sécurité des données personnelles](https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles).
+- Limiting access to authorised needs: [CNIL — Managing access permissions](https://www.cnil.fr/fr/securite-gerer-les-habilitations).
+- Controlled file exchanges: [CNIL — Securing exchanges with external parties](https://www.cnil.fr/fr/securite-securiser-les-echanges-avec-lexterieur).
+- Broader data protection practices: [CNIL — Personal data security guide](https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles).
 
 The data/privacy course teaches practical handling and verification habits. It does not prescribe universal collection lists, legal deadlines or jurisdiction-specific legal conclusions.
 
@@ -117,4 +117,4 @@ Four additional bilingual courses (four modules) are provided in password_manage
 
 `dynamic_interactions.json` adds one bilingual optional course with one module: flip cards, an accordion, comparison tabs, a manual carousel and two assessed decisions. The demo seed adds it without replacing existing content, status or progress. See [interaction authoring](../docs/interactive-components.md).
 
-Références pédagogiques de l’atelier, consultées le 17 septembre 2026 : [CISA — gestionnaires de mots de passe](https://www.cisa.gov/resources-tools/training/cyb3rsmrt-use-password-manager-create-and-remember-strong-passwords), [CISA — authentification multifacteur](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-multifactor-authentication), [FIDO Alliance — passkeys et récupération des comptes](https://fidoalliance.org/white-paper-passkeys-the-journey-to-prevent-phishing-attacks/). Les exemples sont originaux ; les procédures de récupération et de signalement sont à adapter à l’organisation.
+Workshop learning references, consulted on 17 September 2026: [CISA — password managers](https://www.cisa.gov/resources-tools/training/cyb3rsmrt-use-password-manager-create-and-remember-strong-passwords), [CISA — multifactor authentication](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-multifactor-authentication), [FIDO Alliance — passkeys and account recovery](https://fidoalliance.org/white-paper-passkeys-the-journey-to-prevent-phishing-attacks/). The examples are original; recovery and reporting procedures should be adapted to the organisation.

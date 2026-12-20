@@ -2792,6 +2792,18 @@
     "campaignCount_few": "{{count}} kampanii",
     "campaignCount_many": "{{count}} kampanii",
     "days_few": "{{count}} dni",
-    "days_many": "{{count}} dni"
+    "days_many": "{{count}} dni",
+    "searchCampaigns": "Szukaj kampanii",
+    "sendTest": "Wyślij testowy e-mail",
+    "testSent": "Wysłano testowy e-mail",
+    "review": "Sprawdź i zaplanuj",
+    "back": "Wróć",
+    "recapHint": "Sprawdź kampanię przed jej zaplanowaniem.",
+    "recipients": "Liczba odbiorców",
+    "recipientsCount_one": "{{count}} osoba",
+    "recipientsCount_other": "{{count}} osoby",
+    "confirmStart": "Kliknij OK, aby potwierdzić datę i godzinę.",
+    "recipientsCount_few": "{{count}} osoby",
+    "recipientsCount_many": "{{count}} osób"
   }
 }

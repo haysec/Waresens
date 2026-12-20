@@ -1,59 +1,58 @@
-# Architecture native et création de cours
+# Native architecture and course authoring
 
-## Décision
+## Decision
 
-Waresens possède maintenant ses propres écrans React pour les trois rôles, son API FastAPI et son modèle de contenus. Les outils auteurs externes ne sont plus nécessaires pour créer les nouveaux cours. Cette approche apporte un contrôle direct sur l'affichage responsive, la navigation par module, les réponses, la complétion et la reprise.
+Waresens now has its own React screens for all three roles, its own FastAPI API and its own content model. External authoring tools are no longer needed to create new courses. This approach gives direct control over responsive display, per-module navigation, answers, completion and resume.
 
-Le coût est assumé dans l'application : maintenir un éditeur, un lecteur, la validation, les traductions et les tests de chaque type de bloc. Pour des formations de sensibilisation composées de texte, médias, quiz et mises en situation, un moteur de blocs structuré constitue un périmètre réalisable et testable.
+The cost is borne by the application: maintaining an editor, a player, validation, translations and tests for each block type. For awareness training made of text, media, quizzes and real-life scenarios, a structured block engine is a feasible and testable scope.
 
-## Organisation
+## Layout
 
-- `frontend/src/App.tsx` : session, navigation par rôle et routes.
-- `Management.tsx` / `CourseEditor.tsx` : administration, suivi manager et studio visuel.
-- `LearnerPages.tsx` / `Lesson.tsx` : catalogue, parcours, historique et lecteur.
-- `api/main.py` : authentification, progression et soumission des évaluations.
-- `api/platform.py` : comptes, équipes, cours, affectations, rapports, notifications et médias.
-- `api/learning_schema.py` : schéma auteur versionné et projection publique.
-- `api/assistance.py` : assistance locale Ollama facultative.
-- `models/` : modèles historiques conservés ; `api/*models.py` contient les extensions.
+- `frontend/src/App.tsx`: session, role-based navigation and routes.
+- `Management.tsx` / `CourseEditor.tsx`: administration, manager tracking and visual studio.
+- `LearnerPages.tsx` / `Lesson.tsx`: catalog, learning path, history and player.
+- `api/main.py`: authentication, progress and assessment submission.
+- `api/platform.py`: accounts, teams, courses, assignments, reports, notifications and media.
+- `api/learning_schema.py`: versioned authoring schema and public projection.
+- `api/assistance.py`: optional local Ollama assistance.
+- `models/`: retained legacy models; `api/*models.py` contains the extensions.
 
-React est compilé et servi par l'API sur `/learn/`. Les requêtes JSON passent sous `/api/native/`. Les fichiers d'apprentissage sont servis sur la même origine. Le déploiement standard utilise PostgreSQL ; la démo explicite utilise une base SQLite isolée.
+React is compiled and served by the API at `/learn/`. JSON requests go under `/api/native/`. Learning files are served from the same origin. The standard deployment uses PostgreSQL; the explicit demo uses an isolated SQLite database.
 
-## Format pédagogique
+## Learning format
 
-Un cours contient des modules ordonnés, chaque module peut être ouvert indépendamment. Un module `learning_blocks` contient `schema_version: 2` et une liste de blocs identifiés de façon stable.
+A course contains ordered modules, and each module can be opened independently. A `learning_blocks` module contains `schema_version: 2` and a list of blocks with stable identifiers.
 
-Types : `text`, `video`, `pdf`, `mcq_single`, `mcq_multiple`, `true_false`, `scenario`, `flashcards`, `accordion`, `tabs`, `carousel`. Les interactions sont facultatives et décrites dans [le guide des composants](interactive-components.md). Le bloc `scenario` porte une liste `steps` (chaque étape a une situation, des décisions dont une seule correcte, et un débrief) ; seule `steps[0]` est jouée cette version, la structure prépare un futur parcours ramifié.
+Types: `text`, `video`, `pdf`, `mcq_single`, `mcq_multiple`, `true_false`, `scenario`, `flashcards`, `accordion`, `tabs`, `carousel`. Interactions are optional and described in [the components guide](interactive-components.md). The `scenario` block holds a `steps` list (each step has a situation, decisions of which only one is correct, and a debrief); only `steps[0]` is played in this version, and the structure prepares for a future branching path.
 
-Le français est la langue canonique de rédaction : chaque champ texte (titre, contenu, choix, explication…) n'existe qu'une fois, en français. Les autres langues (30 et plus) vivent dans une table `translations` séparée plutôt que dans des colonnes ou des clés JSON dupliquées par langue — voir `models/translation.py`. Le studio affiche un panneau de traduction par cours : statut par champ (manquante / générée / validée / obsolète), génération IA en un clic (un appel par langue cible, jamais par champ) et correction manuelle. Modifier le français marque automatiquement les traductions dépendantes comme obsolètes, sans jamais supprimer leur contenu. Un QCM multiple doit fournir l'ensemble exact des réponses attendues. Le texte riche utilise un sous-ensemble Markdown sûr (titres, listes, gras et italique), sans exécution de HTML. Les médias peuvent être importés localement ; les URL HTTPS restent possibles pour une ressource choisie par l'administrateur.
+French is the canonical authoring language: each text field (title, content, choice, explanation…) exists only once, in French. The other languages (30 or more) live in a separate `translations` table rather than in columns or JSON keys duplicated per language — see `models/translation.py`. The studio shows a translation panel per course: status per field (missing / generated / reviewed / outdated), one-click AI generation (one call per target language, never per field) and manual correction. Editing the French text automatically marks dependent translations as outdated, without ever deleting their content. A multiple-choice question must provide the exact set of expected answers. Rich text uses a safe Markdown subset (headings, lists, bold and italic), with no HTML execution. Media can be uploaded locally; HTTPS URLs remain possible for a resource chosen by the admin.
 
-Le serveur valide les titres, les champs requis, les identifiants, les choix, les indices et les médias avant publication. Le lecteur n'obtient pas les bonnes réponses avant soumission.
+The server validates titles, required fields, identifiers, choices, indices and media before publishing. The player does not receive the correct answers before submission.
 
-## Évaluation et suivi
+## Assessment and tracking
 
-- Les champs de progression appartiennent à l'utilisateur authentifié.
-- Un compteur de révision protège les sauvegardes concurrentes.
-- Une empreinte du contenu évite de réutiliser les réponses d'une version antérieure.
-- La soumission est idempotente et le score est calculé sur le serveur.
-- Les étapes informatives demandent une confirmation explicite ; elles ne sont pas présentées comme des évaluations réussies.
-- Les certificats tiennent compte de la version courante et de l'ensemble du cours.
-- Les historiques d'évaluation sont conservés. Les scores moyens excluent l'absence d'évaluation.
+- Progress fields belong to the authenticated user.
+- A revision counter protects concurrent saves.
+- A content fingerprint prevents reusing answers from an earlier version.
+- Submission is idempotent and the score is computed on the server.
+- Informational steps require explicit confirmation; they are not presented as passed assessments.
+- Certificates take into account the current version and the whole course.
+- Assessment history is retained. Average scores exclude the absence of assessment.
 
-La confirmation d'une lecture ou d'une vidéo est déclarative ; elle n'établit pas que la personne a assimilé le contenu. Ajouter des questions pertinentes permet de mesurer une compréhension observable.
+Confirming that a text or video was viewed is declarative; it does not establish that the person has understood the content. Adding relevant questions makes it possible to measure observable understanding.
 
-## IA : faisabilité démontrée, publication contrôlée
+## AI: feasibility demonstrated, controlled publishing
 
-Les cinq cours d'exemple montrent que l'IA peut produire du texte, des distracteurs, des explications et des scénarios dans ce format. La vérification de structure est automatisable ; la justesse des conseils et l'adaptation au contexte de l'entreprise restent à revoir.
+The five sample courses show that AI can produce text, distractors, explanations and scenarios in this format. Structural checks can be automated; the accuracy of the advice and its fit with the company's context still need review.
 
-Le studio accepte un import JSON et un brief pour un modèle Ollama optionnel. Le résultat généré est soumis à la même validation structurelle, affiché comme un brouillon à relire et n'est jamais publié automatiquement. L'assistant contextuel utilise la projection publique du module, sans récupérer le corrigé privé.
+The studio accepts a JSON import and a brief for an optional Ollama model. The generated result goes through the same structural validation, is shown as a draft to review and is never published automatically. The contextual assistant uses the module's public projection, without retrieving the private answer key.
 
-Le connecteur utilise [les sorties structurées d'Ollama](https://docs.ollama.com/capabilities/structured-outputs). Aucun modèle réel n'est imposé, téléchargé ou simulé. Les tests du connecteur utilisent un transport simulé et vérifient les droits, le format et l'absence de sauvegarde/publication automatique.
+The connector uses [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs). No real model is required, downloaded or simulated. The connector tests use a mocked transport and check permissions, format and the absence of automatic saving/publishing.
 
-## Migration depuis Reflex
+## Migration from Reflex
 
-L'ancienne documentation décrivait une migration limitée au lecteur apprenant. Ce document la remplace : les écrans admin et manager sont maintenant React, et le serveur Reflex n'est plus requis.
+The previous documentation described a migration limited to the learner player. This document replaces it: the admin and manager screens are now React, and the Reflex server is no longer required.
 
-Les articles, vidéos, PDF, simulations phishing et diapositives compatibles restent exploitables. Les exports HTML5 tiers nécessitent une reconstruction pédagogique dans le studio ; ils ne sont pas transformés automatiquement. Les données et fichiers sources restent disponibles pour cette reprise. Aucun fichier interne des exports n'est réécrit.
+Compatible articles, videos, PDFs, phishing simulations and slides remain usable. Third-party HTML5 exports require an instructional rebuild in the studio; they are not converted automatically. The source data and files remain available for this rework. No internal file of the exports is rewritten.
 
-La matrice détaillée et les limites restantes sont dans [migration-coverage.md](migration-coverage.md).
-
+The detailed matrix and remaining limitations are in [migration-coverage.md](migration-coverage.md).
