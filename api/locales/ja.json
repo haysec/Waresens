@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "あなたの組織",
+    "invitation": {
+      "subject": "Waresens へようこそ",
+      "body": "{name} 様\n\n{organization} のアカウントが、サイバーセキュリティ啓発プラットフォーム Waresens に作成されました。\n\nパスワードを設定してトレーニングを開始してください：\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Waresens へようこそ",
+      "body": "{name} 様\n\n{organization} の管理者アカウントが、サイバーセキュリティ啓発プラットフォーム Waresens に作成されました。\n\nパスワードを設定してアカウントを有効化してください：\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "パスワードのリセット",
+      "body": "こんにちは。\n\nWaresens アカウントのパスワードリセットがリクエストされました。\n\nこのリンクは 1 時間有効で、1 回限りご利用いただけます：\n\n{link}"
+    },
+    "button": {
+      "setPassword": "パスワードを設定",
+      "openCourse": "トレーニングを開く",
+      "viewTeam": "チームを表示",
+      "openApp": "Waresens を開く"
+    },
+    "fallbackLink": "ボタンが機能しない場合は、このリンクをブラウザにコピーしてください：",
+    "footer": "Waresens — サイバーセキュリティ啓発プラットフォーム",
+    "ignore": "このリクエストに心当たりがない場合は、このメールを無視してください。",
+    "layout": {
+      "tip": "正しい対応",
+      "fallback": "ボタンが機能しない場合は、このリンクをお使いのブラウザにコピーしてください：",
+      "signature": "Waresensチーム",
+      "team": "サイバーセキュリティ意識向上",
+      "footer": "Waresens — サイバーセキュリティ意識向上プラットフォーム。",
+      "preferences": "メール配信設定を管理",
+      "badge": {
+        "account": "あなたのアカウント",
+        "training": "研修",
+        "team": "あなたのチーム"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "修了証明書が利用可能です",
+    "newTraining": "新しいトレーニング",
+    "trainingReminder": "トレーニングのリマインダー",
+    "overdueTraining": "期限超過のトレーニング"
+  },
+  "report": {
+    "title": "トレーニングレポート",
+    "completion": "進捗状況：{value}%",
+    "score": "スコア：{value}%",
+    "members": "メンバー：{value}"
+  },
+  "certificate": {
+    "documentTitle": "トレーニング修了証明書 - {course}",
+    "heading": "トレーニング修了証明書",
+    "tagline": "新たな習慣を身につけました。",
+    "awardedTo": "この証明書は次の方に授与されます",
+    "forCompleting": "以下の学習パスを修了したことを証明します",
+    "completionDate": "修了日",
+    "averageScore": "評価の平均スコア",
+    "pathReviewed": "学習パス確認済み",
+    "footer": "社内啓発トレーニング | 学習パスのすべてのモジュールを修了しています",
+    "disclaimer": "本書は公的な資格を証明するものではありません。"
+  },
+  "capsule": {
+    "kind": {
+      "tip": "ヒント",
+      "news": "セキュリティニュース",
+      "reminder": "リマインダー"
+    },
+    "readTime": "{minutes}分で読めます",
+    "reflex": "正しい対応",
+    "reviewCourse": "モジュールを復習する",
+    "learnMore": "詳しく見る",
+    "signature": "{organization}のセキュリティチーム",
+    "footer": "この意識向上カプセルは、{organization}からWaresensを通じて配信されています。",
+    "preferences": "メール配信設定を管理",
+    "team": "サイバーセキュリティ意識向上"
+  },
+  "phishing": {
+    "loading": "文書を読み込んでいます…",
+    "continue": "次へ",
+    "signInTitle": "サインイン — {company}",
+    "signInHint": "続行するには、認証情報を入力してください。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "signIn": "サインイン",
+    "learnTitle": "これはセキュリティ意識向上の訓練でした。",
+    "learnClicked": "このメールは、お客様の会社が主催したフィッシングのシミュレーションです。ご安心ください。深刻な事態は起こっておらず、この機会に学びましょう。",
+    "learnSubmitted": "このメールは、お客様の会社が主催したフィッシングのシミュレーションです。フォームを送信しました。入力された情報は送信も保存もされません。実際の攻撃が行われていれば、認証情報が盗まれてしまったでしょう。",
+    "cluesTitle": "気づくべきサイン",
+    "reflexTitle": "正しい対応",
+    "reflex": "少しでも疑わしい場合はクリックしないでください。別の手段（公式ウェブサイト、同僚、サポート）で確認し、そのメッセージを報告してください。",
+    "courseAssigned": "正しい対応を再確認するための短いモジュールがあなたに割り当てられました。",
+    "openCourse": "モジュールを開く",
+    "remediationTitle": "リマインダーモジュールが割り当てられました",
+    "remediationBody": "フィッシング訓練を受けましたので、「{course}」で正しい対応を復習してください。"
+  }
+}

@@ -1,0 +1,17 @@
+/* Activity log — layout details only; visuals come from the UI library and tokens. */
+.logs-date{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.logs-date strong{font-size:13.5px;font-weight:600;color:var(--color-text)}
+.logs-date small{font-size:12px;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.logs-date-inline{flex-direction:row;align-items:baseline;gap:var(--space-2)}
+.logs-target{display:flex;flex-direction:column;gap:2px;min-width:0;max-width:220px}
+.logs-target strong{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logs-target small{font-size:12px;color:var(--color-text-muted)}
+.ui-table td.logs-summary{max-width:340px;color:var(--color-text-secondary)}
+.ui-table .ui-identity{min-width:180px}
+.logs-system-avatar{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--color-surface-muted);color:var(--color-text-muted)}
+.logs-drawer-action{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.logs-drawer-action>span:last-child{font-size:13.5px;color:var(--color-text-secondary)}
+.logs-details>div{grid-template-columns:140px minmax(0,1fr);align-items:start}
+.logs-details .ui-identity{min-width:0}
+.logs-actor{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+@media(max-width:1100px){.logs-details-text{display:none}}

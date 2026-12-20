@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5f8" />
+    <meta name="description" content="Waresens — Développez les bons réflexes de cybersécurité avec des formations interactives." />
+    <title>Waresens — Mes formations</title>
+    <link rel="icon" type="image/png" href="/learn/favicon.png" />
+    <link rel="apple-touch-icon" href="/learn/apple-touch-icon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('sensi-learning-appearance') === 'dark') document.documentElement.dataset.appearance = 'dark';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

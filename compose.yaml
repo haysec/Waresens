@@ -1,0 +1,79 @@
+name: sensiapp
+services:
+  app:
+    build: .
+    ports:
+      - "${SENSI_BIND_ADDRESS:-127.0.0.1}:${SENSI_PORT:-8001}:8001"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://sensi:${POSTGRES_PASSWORD:?Run python scripts/configure-local.py first}@db:5432/sensiapp
+      SENSI_SECRET_KEY: ${SENSI_SECRET_KEY:?Run python scripts/configure-local.py first}
+      SENSI_COOKIE_SECURE: ${SENSI_COOKIE_SECURE:-false}
+      SENSI_PUBLIC_URL: ${SENSI_PUBLIC_URL:-http://localhost:8001}
+      SENSI_ADMIN_EMAIL: ${SENSI_ADMIN_EMAIL:-admin@sensiapp.local}
+      SENSI_ADMIN_PASSWORD: ${SENSI_ADMIN_PASSWORD:?Set SENSI_ADMIN_PASSWORD in .env}
+      SENSI_ADMIN_NAME: ${SENSI_ADMIN_NAME:-Administration}
+      SENSI_REMINDERS_ENABLED: "true"
+      # Trusts X-Forwarded-* only from this app's own reverse proxy. "*" is the sane default for a
+      # container deployment (Traefik/Coolify, Docker Compose behind nginx, ...): the proxy connects
+      # over the container network, not from 127.0.0.1, and the app port itself is not meant to be
+      # reachable except through that proxy (see the "ports" mapping above). Narrow this to the
+      # proxy's actual address if you expose the app port more broadly.
+      SENSI_FORWARDED_ALLOW_IPS: ${SENSI_FORWARDED_ALLOW_IPS:-*}
+      # Resend (https://resend.com), used in place of SMTP whenever RESEND_API_KEY is set — see
+      # api/mail.py for the provider precedence. SENSI_MAIL_FROM falls back to SENSI_SMTP_FROM.
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      SENSI_MAIL_FROM: ${SENSI_MAIL_FROM:-}
+      # Single sign-on (api/sso.py): the platform's Microsoft Entra app and Google OAuth client. A provider
+      # appears on the sign-in page once both its values are set; each organization then turns it on.
+      SENSI_SSO_MICROSOFT_CLIENT_ID: ${SENSI_SSO_MICROSOFT_CLIENT_ID:-}
+      SENSI_SSO_MICROSOFT_CLIENT_SECRET: ${SENSI_SSO_MICROSOFT_CLIENT_SECRET:-}
+      SENSI_SSO_GOOGLE_CLIENT_ID: ${SENSI_SSO_GOOGLE_CLIENT_ID:-}
+      SENSI_SSO_GOOGLE_CLIENT_SECRET: ${SENSI_SSO_GOOGLE_CLIENT_SECRET:-}
+      # Phishing simulations (api/phishing.py): the dedicated Postfix relay, never the platform's mail.
+      SENSI_PHISHING_SMTP_HOST: ${SENSI_PHISHING_SMTP_HOST:-}
+      SENSI_PHISHING_SMTP_PORT: ${SENSI_PHISHING_SMTP_PORT:-25}
+      SENSI_PHISHING_SMTP_TLS: ${SENSI_PHISHING_SMTP_TLS:-false}
+      SENSI_PHISHING_SMTP_USER: ${SENSI_PHISHING_SMTP_USER:-}
+      SENSI_PHISHING_SMTP_PASSWORD: ${SENSI_PHISHING_SMTP_PASSWORD:-}
+      SENSI_PHISHING_HEADER: ${SENSI_PHISHING_HEADER:-}
+      # Local time of the weekly awareness capsules (api/capsules.py).
+      SENSI_TIMEZONE: ${SENSI_TIMEZONE:-Europe/Paris}
+      SENSI_SMTP_ENABLED: ${SENSI_SMTP_ENABLED:-false}
+      SENSI_SMTP_HOST: ${SENSI_SMTP_HOST:-}
+      SENSI_SMTP_PORT: ${SENSI_SMTP_PORT:-587}
+      SENSI_SMTP_USER: ${SENSI_SMTP_USER:-}
+      SENSI_SMTP_PASSWORD: ${SENSI_SMTP_PASSWORD:-}
+      SENSI_SMTP_FROM: ${SENSI_SMTP_FROM:-sensiapp@localhost}
+      SENSI_SMTP_TLS: ${SENSI_SMTP_TLS:-true}
+      SENSI_DATA_DIR: /data
+      SENSI_UPLOAD_DIR: /data/uploads
+      SENSI_OLLAMA_URL: ${SENSI_OLLAMA_URL:-}
+      SENSI_OLLAMA_MODEL: ${SENSI_OLLAMA_MODEL:-}
+    volumes:
+      - sensi_media:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: sensiapp
+      POSTGRES_USER: sensi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/configure-local.py first}
+    volumes:
+      - sensi_database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sensi -d sensiapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+volumes:
+  sensi_media:
+  sensi_database:
+
+

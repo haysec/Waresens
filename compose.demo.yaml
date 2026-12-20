@@ -1,0 +1,22 @@
+name: sensiapp-demo
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${SENSI_PORT:-8001}:8001"
+    environment:
+      SENSI_DEMO: "true"
+      SENSI_DATA_DIR: /data
+      SENSI_UPLOAD_DIR: /data/uploads
+      SENSI_PUBLIC_URL: http://localhost:${SENSI_PORT:-8001}
+      SENSI_OLLAMA_URL: ${SENSI_OLLAMA_URL:-}
+      SENSI_OLLAMA_MODEL: ${SENSI_OLLAMA_MODEL:-}
+    volumes:
+      - demo_data:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  demo_data:
+

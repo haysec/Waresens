@@ -1,0 +1,25 @@
+/* Right-to-left layout (Arabic…): applied when <html dir="rtl"> (see i18n.ts). Only mirrors what the
+   layout positions physically; text alignment and flex order already follow the direction. */
+[dir="rtl"] .sb{inset:0 0 0 auto;border-right:0;border-left:1px solid var(--sb-border)}
+[dir="rtl"] .sb-pill::before{left:auto;right:0;border-radius:3px 0 0 3px}
+[dir="rtl"] .main-shell{margin-left:0;margin-right:248px}
+@media(max-width:1180px){[dir="rtl"] .main-shell{margin-right:232px}}
+@media(max-width:960px){[dir="rtl"] .main-shell{margin-right:0}}
+@media(max-width:900px){
+  [dir="rtl"] .main-shell,[dir="rtl"] .portal-shell .main-shell{margin-right:0}
+  [dir="rtl"] .portal-shell .sb{transform:translateX(100%)}
+  [dir="rtl"] .portal-shell.menu-open .sb{transform:none}
+}
+/* Direction-carrying icons and side accents */
+[dir="rtl"] .ui-breadcrumb-sep,[dir="rtl"] .back-link svg,[dir="rtl"] .ce-back svg{transform:scaleX(-1)}
+[dir="rtl"] .ui-step.is-current>button::before,[dir="rtl"] .ui-step.is-current>.ui-step-static::before,
+[dir="rtl"] .ce-outline-item.is-active::before{left:auto;right:-1px;border-radius:3px 0 0 3px}
+[dir="rtl"] .ui-step>button:hover{transform:translateX(-2px)}
+/* Floating layers anchored to a side */
+[dir="rtl"] .ui-menu-end{right:auto;left:0}
+[dir="rtl"] .ui-menu-start{left:auto;right:0}
+[dir="rtl"] .ui-toasts,[dir="rtl"] .ui-toasts[popover]{inset:80px auto auto var(--space-6)}
+[dir="rtl"] .app-topbar .topbar-bell .notif-badge{right:auto;left:4px}
+[dir="rtl"] .ui-course-hero-back svg{transform:scaleX(-1)}
+[dir="rtl"] .ui-course-hero-back:hover svg{transform:scaleX(-1) translateX(-2px)}
+[dir="rtl"] .ui-course-hero-back{margin:-6px -10px 0 0}

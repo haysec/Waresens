@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "organizația dumneavoastră",
+    "invitation": {
+      "subject": "Bine ați venit pe Waresens",
+      "body": "Bună ziua {name},\n\nContul dumneavoastră tocmai a fost creat pentru {organization} pe Waresens, platforma de conștientizare privind securitatea cibernetică.\n\nAlegeți-vă parola pentru a începe formarea:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Bine ați venit pe Waresens",
+      "body": "Bună ziua {name},\n\nContul dumneavoastră de administrator pentru {organization} tocmai a fost creat pe Waresens, platforma dumneavoastră de conștientizare privind securitatea cibernetică.\n\nAlegeți-vă parola pentru a vă activa contul:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Resetarea parolei dumneavoastră",
+      "body": "Bună ziua,\n\nAți solicitat resetarea parolei contului dumneavoastră Waresens.\n\nAcest link este valabil o oră și poate fi utilizat o singură dată:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Setează-ți parola",
+      "openCourse": "Deschide formarea",
+      "viewTeam": "Vezi echipa mea",
+      "openApp": "Deschide Waresens"
+    },
+    "fallbackLink": "Dacă butonul nu funcționează, copiați acest link în browserul dumneavoastră:",
+    "footer": "Waresens — platformă de conștientizare privind securitatea cibernetică.",
+    "ignore": "Dacă nu ați făcut această solicitare, ignorați acest e-mail.",
+    "layout": {
+      "tip": "Reflexul corect",
+      "fallback": "Dacă butonul nu funcționează, copiați acest link în browserul dumneavoastră:",
+      "signature": "Echipa Waresens",
+      "team": "Conștientizare privind securitatea cibernetică",
+      "footer": "Waresens — platformă de conștientizare privind securitatea cibernetică.",
+      "preferences": "Gestionați preferințele de e-mail",
+      "badge": {
+        "account": "Contul dvs.",
+        "training": "Instruire",
+        "team": "Echipa dvs."
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "Certificatul dumneavoastră este disponibil",
+    "newTraining": "Formare nouă",
+    "trainingReminder": "Reamintire de formare",
+    "overdueTraining": "Formare în întârziere"
+  },
+  "report": {
+    "title": "Raport de formare",
+    "completion": "Progres: {value}%",
+    "score": "Scor: {value}%",
+    "members": "Colaboratori: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Certificat de formare - {course}",
+    "heading": "CERTIFICAT DE FORMARE",
+    "tagline": "Un nou reflex dobândit.",
+    "awardedTo": "Acest certificat se acordă",
+    "forCompleting": "pentru finalizarea parcursului",
+    "completionDate": "Data reușitei",
+    "averageScore": "Scor mediu al evaluărilor",
+    "pathReviewed": "Parcurs consultat",
+    "footer": "Formare internă de conștientizare | Toate modulele parcursului sunt validate",
+    "disclaimer": "Acest document nu constituie o certificare profesională."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Sfat",
+      "news": "Noutăți securitate",
+      "reminder": "Memento"
+    },
+    "readTime": "{minutes} min de citit",
+    "reflex": "Reflexul corect",
+    "reviewCourse": "Revedeți modulul",
+    "learnMore": "Aflați mai multe",
+    "signature": "Echipa de securitate a {organization}",
+    "footer": "Primiți această capsulă de conștientizare din partea {organization} prin Waresens.",
+    "preferences": "Gestionați preferințele de e-mail",
+    "team": "Conștientizare privind securitatea cibernetică"
+  },
+  "phishing": {
+    "loading": "Se încarcă documentul…",
+    "continue": "Continuă",
+    "signInTitle": "Conectare — {company}",
+    "signInHint": "Introduceți datele de autentificare pentru a continua.",
+    "email": "Adresă de email",
+    "password": "Parolă",
+    "signIn": "Conectare",
+    "learnTitle": "A fost un exercițiu de conștientizare",
+    "learnClicked": "Acest email a fost o simulare de phishing organizată de compania dvs. Nu vă faceți griji: nu s-a întâmplat nimic grav și este exact momentul potrivit să învățați.",
+    "learnSubmitted": "Acest email a fost o simulare de phishing organizată de compania dvs. Ați trimis formularul: nimic din ce ați introdus nu a fost trimis sau înregistrat. Într-un atac real, datele dvs. de autentificare ar fi fost furate.",
+    "cluesTitle": "Indiciile care ar fi trebuit să vă alerteze",
+    "reflexTitle": "Reflexul corect",
+    "reflex": "La cea mai mică îndoială, nu dați clic: verificați prin alt canal (site oficial, coleg, asistență) și raportați mesajul.",
+    "courseAssigned": "Vi s-a atribuit un modul scurt pentru a recapitula reflexele corecte.",
+    "openCourse": "Deschideți modulul",
+    "remediationTitle": "Vi s-a atribuit un modul de reamintire",
+    "remediationBody": "În urma exercițiului de phishing, recapitulați reflexele corecte cu « {course} »."
+  }
+}

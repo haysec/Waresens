@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "a sua organização",
+    "invitation": {
+      "subject": "Bem-vindo à Waresens",
+      "body": "Olá {name},\n\nA sua conta acabou de ser criada para {organization} na Waresens, a plataforma de sensibilização para a cibersegurança.\n\nEscolha a sua palavra-passe para começar a sua formação:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Bem-vindo à Waresens",
+      "body": "Olá {name},\n\nA sua conta de administrador para {organization} acabou de ser criada na Waresens, a sua plataforma de sensibilização para a cibersegurança.\n\nEscolha a sua palavra-passe para ativar a sua conta:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Redefinição da sua palavra-passe",
+      "body": "Olá,\n\nPediu a redefinição da palavra-passe da sua conta Waresens.\n\nEste link é válido durante uma hora e de utilização única:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Definir a minha palavra-passe",
+      "openCourse": "Abrir a formação",
+      "viewTeam": "Ver a minha equipa",
+      "openApp": "Abrir Waresens"
+    },
+    "fallbackLink": "Se o botão não funcionar, copie este link no seu navegador:",
+    "footer": "Waresens — plataforma de sensibilização para a cibersegurança.",
+    "ignore": "Se não efetuou este pedido, ignore este email.",
+    "layout": {
+      "tip": "O reflexo certo",
+      "fallback": "Se o botão não funcionar, copie este link no seu navegador:",
+      "signature": "A equipa Waresens",
+      "team": "Sensibilização para a cibersegurança",
+      "footer": "Waresens — plataforma de sensibilização para a cibersegurança.",
+      "preferences": "Gerir as minhas preferências de email",
+      "badge": {
+        "account": "A sua conta",
+        "training": "Formação",
+        "team": "A sua equipa"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "O seu certificado está disponível",
+    "newTraining": "Nova formação",
+    "trainingReminder": "Lembrete de formação",
+    "overdueTraining": "Formação em atraso"
+  },
+  "report": {
+    "title": "Relatório de formação",
+    "completion": "Progresso: {value} %",
+    "score": "Pontuação: {value} %",
+    "members": "Colaboradores: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Certificado de formação - {course}",
+    "heading": "CERTIFICADO DE FORMAÇÃO",
+    "tagline": "Um novo reflexo adquirido.",
+    "awardedTo": "Este certificado é atribuído a",
+    "forCompleting": "por ter concluído o percurso",
+    "completionDate": "Data de conclusão",
+    "averageScore": "Pontuação média das avaliações",
+    "pathReviewed": "Percurso consultado",
+    "footer": "Formação interna de sensibilização | Todos os módulos do percurso estão validados",
+    "disclaimer": "Este documento não constitui uma certificação profissional."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Dica",
+      "news": "Notícias de segurança",
+      "reminder": "Lembrete"
+    },
+    "readTime": "{minutes} min de leitura",
+    "reflex": "O reflexo certo",
+    "reviewCourse": "Rever o módulo",
+    "learnMore": "Saber mais",
+    "signature": "A equipa de segurança da {organization}",
+    "footer": "Esta cápsula de sensibilização é enviada pela {organization} via Waresens.",
+    "preferences": "Gerir as minhas preferências de email",
+    "team": "Sensibilização para a cibersegurança"
+  },
+  "phishing": {
+    "loading": "A carregar o documento…",
+    "continue": "Continuar",
+    "signInTitle": "Início de sessão — {company}",
+    "signInHint": "Introduza as suas credenciais para continuar.",
+    "email": "Endereço de email",
+    "password": "Palavra-passe",
+    "signIn": "Iniciar sessão",
+    "learnTitle": "Foi um exercício de sensibilização",
+    "learnClicked": "Este email era uma simulação de phishing organizada pela sua empresa. Não se preocupe: nada de grave aconteceu, e este é o momento certo para aprender.",
+    "learnSubmitted": "Este email era uma simulação de phishing organizada pela sua empresa. Submeteu o formulário: nada do que introduziu foi enviado nem registado. Num ataque real, as suas credenciais teriam sido roubadas.",
+    "cluesTitle": "Os indícios que o deviam ter alertado",
+    "reflexTitle": "O reflexo certo",
+    "reflex": "Em caso de dúvida, não clique: confirme através de outro canal (site oficial, colega, suporte) e comunique a mensagem.",
+    "courseAssigned": "Foi-lhe atribuído um módulo curto para rever os bons reflexos.",
+    "openCourse": "Abrir o módulo",
+    "remediationTitle": "Foi-lhe atribuído um módulo de reciclagem",
+    "remediationBody": "Na sequência do exercício de phishing, reveja os bons reflexos com « {course} »."
+  }
+}

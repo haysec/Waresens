@@ -1,0 +1,11 @@
+Faire une pause
+Une urgence inhabituelle ou une demande de secret doit vous faire ralentir. Ne cliquez pas et n'envoyez rien sous pression.
+
+Vérifier autrement
+Contactez la personne par un canal déjà connu : annuaire interne ou application habituelle. N'utilisez pas le numéro fourni dans le message suspect.
+
+Protéger son accès
+Utilisez un mot de passe unique, un gestionnaire approuvé et l'authentification multifacteur. Ne communiquez jamais un code de validation à un interlocuteur.
+
+Signaler rapidement
+Signalez le message ou l'incident par le canal interne prévu. Si vous avez cliqué, dites-le : une alerte rapide aide l'équipe à réagir.

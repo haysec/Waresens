@@ -1,0 +1,8 @@
+/* Mes notifications — layout only; rows come from NotificationRow (components/shared). */
+.notifications-page{max-width:920px}
+.notifications-toolbar{border-radius:15px 15px 0 0;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-border);background:var(--color-bg);overflow-x:auto}
+.notifications-tab-count{margin-left:6px;font-size:11.5px;color:var(--color-text-faint);font-variant-numeric:tabular-nums}
+.notifications-skeleton{display:flex;flex-direction:column;gap:var(--space-2);flex:1}
+@media(max-width:720px){.notifications-toolbar{padding:10px var(--space-3)}}
+.notifications-card .ui-notification:last-child{border-radius:0 0 15px 15px}
+.notifications-card>.ui-notification-list:first-child .ui-notification:first-child{border-radius:15px 15px 0 0}

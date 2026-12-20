@@ -1,0 +1,15 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+sqlmodel>=0.0.22,<0.1
+psycopg2-binary>=2.9,<3
+python-jose[cryptography]>=3.3,<4
+bcrypt>=4,<6
+httpx>=0.27,<1
+pytest>=8,<10
+
+python-multipart>=0.0.9,<1
+reportlab>=4,<6
+resend>=2,<3
+# Arabic certificates: letter joining and right-to-left ordering for PDF text.
+arabic-reshaper>=3,<4
+python-bidi>=0.6,<1

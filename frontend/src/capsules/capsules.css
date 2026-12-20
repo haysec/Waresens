@@ -1,0 +1,32 @@
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-4)}
+.cp-card{display:flex;flex-direction:column;gap:var(--space-2)}
+.cp-card h3{margin:0;font-size:16px;font-weight:600;line-height:1.35}
+.cp-card-head{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.cp-minutes{margin-left:auto;color:var(--color-text-muted);font-size:12.5px}
+.cp-excerpt{margin:0;color:var(--color-text-muted);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cp-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:var(--space-2)}
+.cp-card-actions .ui-button-primary{margin-left:auto}
+.cp-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
+.cp-editor-preview{position:sticky;top:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.cp-preview-label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.cp-frame{border:1px solid var(--color-border);border-radius:14px;overflow:hidden;background:#F1F5F9}
+.cp-frame iframe{display:block;width:100%;height:560px;border:0;background:#F1F5F9}
+.cp-frame-empty{height:560px}
+.cp-ai{display:flex;align-items:flex-end;gap:var(--space-2);padding:var(--space-3);border:1px dashed var(--color-border);border-radius:12px}
+.cp-ai .ui-field{flex:1;min-width:0}
+.cp-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-2)}
+.cp-schedule{display:grid;gap:var(--space-4)}
+.cp-history{list-style:none;margin:0;padding:0}
+.cp-history li{display:grid;grid-template-columns:auto 1fr;gap:4px var(--space-2);align-items:center;padding:var(--space-3) 0;border-top:1px solid var(--color-border)}
+.cp-history li:first-child{border-top:0}
+.cp-history .ui-hint{grid-column:2}
+.cp-feed{display:grid;gap:var(--space-4);max-width:760px}
+.cp-tip{display:flex;flex-direction:column;gap:var(--space-3)}
+.cp-tip h2{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.cp-tip-body p,.cp-tip-body li{font-size:15.5px;line-height:1.7}
+.cp-reflex{border-left:4px solid var(--color-success);background:var(--color-success-soft);border-radius:0 12px 12px 0;padding:var(--space-3) var(--space-4)}
+.cp-reflex strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-success);margin-bottom:4px}
+.cp-reflex-text p{margin:0}
+@media(max-width:860px){.cp-editor{grid-template-columns:1fr}.cp-editor-preview{position:static}.cp-frame iframe,.cp-frame-empty{height:460px}}
+.cp-illustration{display:block;width:100%;aspect-ratio:5/2;object-fit:cover;border-radius:12px;background:var(--color-surface-muted,#eaf0fb)}
+.cp-card-image{margin-bottom:var(--space-1)}

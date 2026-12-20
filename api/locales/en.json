@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "your organization",
+    "invitation": {
+      "subject": "Welcome to Waresens",
+      "body": "Hello {name},\n\nYour account has just been created for {organization} on Waresens, the cybersecurity awareness platform.\n\nChoose your password to start your training:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Welcome to Waresens",
+      "body": "Hello {name},\n\nYour administrator account for {organization} has just been created on Waresens, your cybersecurity awareness platform.\n\nChoose your password to activate your account:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Reset your password",
+      "body": "Hello,\n\nYou requested a password reset for your Waresens account.\n\nThis link is valid for one hour and can only be used once:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Set my password",
+      "openCourse": "Open the course",
+      "viewTeam": "View my team",
+      "openApp": "Open Waresens"
+    },
+    "fallbackLink": "If the button doesn’t work, copy this link into your browser:",
+    "footer": "Waresens — cybersecurity awareness platform.",
+    "ignore": "If you didn’t request this, you can safely ignore it.",
+    "layout": {
+      "tip": "The right reflex",
+      "fallback": "If the button does not work, copy this link into your browser:",
+      "signature": "The Waresens team",
+      "team": "Cybersecurity awareness",
+      "footer": "Waresens — cybersecurity awareness platform.",
+      "preferences": "Manage my email preferences",
+      "badge": {
+        "account": "Your account",
+        "training": "Training",
+        "team": "Your team"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "Your certificate is available",
+    "newTraining": "New training assignment",
+    "trainingReminder": "Training reminder",
+    "overdueTraining": "Overdue training"
+  },
+  "report": {
+    "title": "Training report",
+    "completion": "Completion: {value}%",
+    "score": "Score: {value}%",
+    "members": "Members: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Training certificate - {course}",
+    "heading": "CERTIFICATE OF COMPLETION",
+    "tagline": "A new habit to build on.",
+    "awardedTo": "This certificate is awarded to",
+    "forCompleting": "for completing the training course",
+    "completionDate": "Completion date",
+    "averageScore": "Average assessment score",
+    "pathReviewed": "Learning path reviewed",
+    "footer": "Internal awareness training | All course modules completed",
+    "disclaimer": "This document is not a professional qualification."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Tip",
+      "news": "Security news",
+      "reminder": "Reminder"
+    },
+    "readTime": "{minutes} min read",
+    "reflex": "The right reflex",
+    "reviewCourse": "Review the module",
+    "learnMore": "Learn more",
+    "signature": "The {organization} security team",
+    "footer": "You receive this awareness capsule from {organization} through Waresens.",
+    "preferences": "Manage my email preferences",
+    "team": "Cybersecurity awareness"
+  },
+  "phishing": {
+    "loading": "Loading the document…",
+    "continue": "Continue",
+    "signInTitle": "Sign in — {company}",
+    "signInHint": "Enter your credentials to continue.",
+    "email": "Email address",
+    "password": "Password",
+    "signIn": "Sign in",
+    "learnTitle": "This was an awareness exercise",
+    "learnClicked": "This email was a phishing simulation run by your company. Don't worry: nothing bad happened, and it is the right moment to learn.",
+    "learnSubmitted": "This email was a phishing simulation run by your company. You submitted the form: nothing you typed was sent or stored. In a real attack, your credentials would have been stolen.",
+    "cluesTitle": "The clues that should have alerted you",
+    "reflexTitle": "The right reflex",
+    "reflex": "When in doubt, don't click: check through another channel (official website, colleague, support) and report the message.",
+    "courseAssigned": "A short module was assigned to you to review the right reflexes.",
+    "openCourse": "Open the module",
+    "remediationTitle": "A refresher module was assigned to you",
+    "remediationBody": "After the phishing exercise, review the right reflexes with “{course}”."
+  }
+}

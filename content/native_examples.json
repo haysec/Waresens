@@ -1,0 +1,963 @@
+{
+  "courses": [
+    {
+      "title_fr": "Phishing : repérer les indices, vérifier la demande",
+      "title_en": "Phishing: spot the clues, verify the request",
+      "description_fr": "Repérez les demandes trompeuses, analysez un email, puis entraînez-vous à vérifier et à signaler. Trois modules : simulation, capsule vidéo et décisions en situation.",
+      "description_en": "Recognise deceptive requests, inspect an email, then practise verification and reporting. Three modules combine simulation, a short video and scenario decisions.",
+      "category": "phishing",
+      "modules": [
+        {
+          "title_fr": "Un compte à débloquer en urgence ?",
+          "title_en": "An account to unlock urgently?",
+          "content_type": "phishing_sim",
+          "content": {
+            "type": "phishing_sim",
+            "email_from_fr": "Assistance Atelier <support@support-atelier.invalid>",
+            "email_from_en": "Atelier Help Desk <support@support-atelier.invalid>",
+            "from_is_element": true,
+            "from_is_suspicious": true,
+            "from_explanation_fr": "Dans cet exercice, votre entreprise utilise atelier.example. Le domaine support-atelier.invalid est différent. Le nom « Assistance Atelier » ne prouve pas l'identité de l'expéditeur : vérifiez par l'annuaire interne.",
+            "from_explanation_en": "In this exercise, your company uses atelier.example. The domain support-atelier.invalid is different. The display name “Atelier Help Desk” does not prove who sent the message: verify through your internal directory.",
+            "email_subject_fr": "Action requise : suspension de votre compte dans 15 minutes",
+            "email_subject_en": "Action required: your account will be suspended in 15 minutes",
+            "subject_is_element": true,
+            "subject_is_suspicious": true,
+            "subject_explanation_fr": "L'urgence et la menace de suspension cherchent à déclencher une action précipitée. Ce sont des indices, pas une preuve isolée de fraude. Faites une pause et vérifiez la demande par un canal connu.",
+            "subject_explanation_en": "Urgency and the threat of suspension pressure you to act quickly. These are warning signs, not standalone proof of fraud. Pause and verify through a channel you already trust.",
+            "body_markup_fr": "Exercice fictif : votre entreprise utilise le domaine atelier.example. Aucun lien de cet email ne doit être ouvert.\n\n[[Bonjour Camille,|safe:Un message personnalisé peut aussi être frauduleux. Ce prénom est un élément neutre et ne suffit pas à authentifier le message.]]\n\nUne activité inhabituelle a été détectée. Pour conserver votre accès, ouvrez [[https://atelier.example.support-atelier.invalid/verification|suspicious:Le domaine se termine par support-atelier.invalid ; atelier.example n'est ici qu'un sous-domaine trompeur. HTTPS ne prouve pas la légitimité. Ouvrez le portail depuis votre favori habituel pour vérifier.]].\n\n[[Saisissez votre mot de passe et le code de validation reçu sur votre téléphone.|suspicious:Une demande de mot de passe ou de code MFA dans un parcours imposé par un email peut permettre une prise de contrôle. Ne partagez aucun code avec un interlocuteur et n'approuvez pas une connexion que vous n'avez pas initiée.]]\n\n[[Merci, l'équipe informatique.|safe:Une signature professionnelle se copie facilement. Elle n'est ni une preuve de fraude ni une preuve d'authenticité.]]\n\nAprès l'analyse : ne répondez pas à ce message. Vérifiez auprès du support via l'annuaire ou le portail habituel, puis signalez-le avec le bouton de signalement prévu par votre organisation. Si vous avez saisi un secret, contactez immédiatement le support par ce canal connu.",
+            "body_markup_en": "Fictional exercise: your company uses the domain atelier.example. Do not open any link in this email.\n\n[[Hello Camille,|safe:A fraudulent message can also be personalized. Your name is a neutral detail and does not authenticate the sender.]]\n\nUnusual activity was detected. To retain access, open [[https://atelier.example.support-atelier.invalid/verification|suspicious:The domain ends in support-atelier.invalid; atelier.example is only a misleading subdomain here. HTTPS does not prove legitimacy. Check through your usual bookmarked portal instead.]].\n\n[[Enter your password and the verification code sent to your phone.|suspicious:A request for a password or MFA code in a flow imposed by an email can enable account takeover. Never share a code with a caller and do not approve a login you did not initiate.]]\n\n[[Thank you, the IT team.|safe:A professional signature can be copied easily. It proves neither fraud nor authenticity.]]\n\nAfter reviewing: do not reply to this message. Verify with support through your internal directory or usual portal, then use your organization's reporting button. If you entered a secret, contact support immediately through that known channel."
+          }
+        },
+        {
+          "title_fr": "Les indices ne sont pas des preuves",
+          "title_en": "Clues are not proof",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "clues",
+                "kind": "text",
+                "title_fr": "Observer la demande avant de cliquer",
+                "title_en": "Inspect the request before clicking",
+                "body_fr": "Objectif : distinguer l’apparence d’un message de l’action qu’il demande.\n\nUn email soigné peut tromper. Une faute de frappe peut aussi apparaître dans un message légitime. Regardez surtout ce qui change : un nouveau domaine, une connexion imposée, une pièce jointe inattendue ou une pression à agir vite. Aucun indice isolé ne suffit à authentifier l’expéditeur.\n\nDans votre travail, partez du contexte : attendiez-vous ce document ? Cette personne peut-elle demander cette action ? Retrouvez le service depuis votre favori ou l’annuaire déjà connu. Un code QR transporte lui aussi une adresse : il ne constitue pas une preuve de confiance.",
+                "body_en": "Goal: distinguish how a message looks from what it asks you to do.\n\nA polished email can deceive. A legitimate message may also contain a typo. Focus on what changed: an unfamiliar domain, an imposed sign-in, an unexpected attachment or pressure to hurry. No isolated clue authenticates the sender.\n\nStart with your work context: were you expecting this document? Is this person authorised to request this action? Reach the service through an existing bookmark or trusted directory. A QR code also carries a destination address; it is not evidence of trust."
+              },
+              {
+                "id": "pause-video",
+                "kind": "video",
+                "title_fr": "Quatre réflexes en 36 secondes",
+                "title_en": "Four habits in 36 seconds",
+                "body_fr": "",
+                "body_en": "",
+                "url_fr": "/media/native/reflexes-fr.mp4",
+                "url_en": "/media/native/reflexes-en.mp4",
+                "transcript_fr": "Faire une pause\nUne urgence inhabituelle ou une demande de secret doit vous faire ralentir. Ne cliquez pas et n'envoyez rien sous pression.\n\nVérifier autrement\nContactez la personne par un canal déjà connu : annuaire interne ou application habituelle. N'utilisez pas le numéro fourni dans le message suspect.\n\nProtéger son accès\nUtilisez un mot de passe unique, un gestionnaire approuvé et l'authentification multifacteur. Ne communiquez jamais un code de validation à un interlocuteur.\n\nSignaler rapidement\nSignalez le message ou l'incident par le canal interne prévu. Si vous avez cliqué, dites-le : une alerte rapide aide l'équipe à réagir.",
+                "transcript_en": "Pause before acting\nUnusual urgency or a request for secrecy is a reason to slow down. Do not click or send information under pressure.\n\nVerify independently\nContact the person through a channel you already trust: your internal directory or usual app. Do not use the number in the suspicious message.\n\nProtect your access\nUse a unique password, an approved password manager and multifactor authentication. Never give a verification code to someone who asks for it.\n\nReport promptly\nReport the message or incident through your internal reporting channel. If you clicked, say so: early reporting helps your team respond."
+              },
+              {
+                "id": "independent-check",
+                "kind": "mcq_multiple",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Camille reçoit une invitation de partage inattendue, avec un logo habituel. Quelles actions permettent de vérifier sans suivre le parcours imposé par le message ?",
+                "body_en": "Camille receives an unexpected sharing invitation with a familiar logo. Which actions verify it without following the route imposed by the message?",
+                "choices_fr": [
+                  "Ouvrir le service avec son favori habituel",
+                  "Appeler l’expéditeur avec le numéro de l’annuaire interne",
+                  "Se fier uniquement au logo",
+                  "Utiliser le QR code de l’email pour éviter son lien"
+                ],
+                "choices_en": [
+                  "Open the service using an existing bookmark",
+                  "Call the sender using the number in the internal directory",
+                  "Rely only on the logo",
+                  "Use the email’s QR code to avoid its link"
+                ],
+                "correct_answer": [
+                  0,
+                  1
+                ],
+                "explanation_fr": "Le favori et l’annuaire apportent un point de départ indépendant. Le logo est copiable ; un QR code peut diriger vers la même destination trompeuse. Vérifier le contexte ne remplace pas les validations prévues pour une action sensible.",
+                "explanation_en": "The bookmark and directory provide independent starting points. A logo can be copied; a QR code can lead to the same deceptive destination. Checking context does not replace required approvals for a sensitive action."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Après le doute ou le clic : agir utilement",
+          "title_en": "After doubt or a click: respond usefully",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "already-clicked",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Vous avez saisi votre mot de passe dans une page ouverte depuis un email. Une seconde demande apparaît. Quelle est votre priorité ?",
+                "body_en": "You entered your password on a page opened from an email. A second request appears. What is your priority?",
+                "choices_fr": [
+                  "Continuer pour voir si le site fonctionne",
+                  "Arrêter l’échange et contacter immédiatement le support par le canal connu",
+                  "Attendre une activité anormale avant de prévenir"
+                ],
+                "choices_en": [
+                  "Continue to see whether the site works",
+                  "Stop the interaction and immediately contact support through the known channel",
+                  "Wait for unusual activity before reporting"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Interrompez la saisie et signalez ce qui s’est passé, sans inclure votre secret. L’équipe compétente pourra guider le changement de mot de passe depuis le vrai service et vérifier les sessions. Un signalement rapide aide même si vous avez déjà cliqué.",
+                "explanation_en": "Stop entering information and report what happened without including your secret. The responsible team can guide a password change through the real service and review sessions. Prompt reporting helps even after a click."
+              },
+              {
+                "id": "useful-report",
+                "kind": "text",
+                "title_fr": "Un signalement précis, sans diffusion inutile",
+                "title_en": "A useful report without unnecessary distribution",
+                "body_fr": "Préparez trois informations : quand le message est arrivé, quelle action vous avez effectuée et quel équipement ou compte est concerné. Dites clairement si vous avez seulement ouvert un lien, lancé un fichier, saisi un secret ou accepté une notification.\n\nUtilisez le bouton de signalement ou le canal prévu par votre organisation. Évitez de redistribuer le fichier à toute l’équipe. Ne supprimez pas les éléments utiles avant les instructions du support. L’objectif est de limiter les conséquences, pas de chercher un responsable.",
+                "body_en": "Prepare three facts: when the message arrived, what you did and which device or account is involved. Explain whether you only opened a link, ran a file, entered a secret or approved a notification.\n\nUse your organisation’s reporting button or designated channel. Avoid distributing the attachment to the whole team. Keep useful evidence until support gives instructions. The goal is to limit the consequences, not to find someone to blame."
+              },
+              {
+                "id": "field-memo",
+                "kind": "pdf",
+                "title_fr": "Aide-mémoire : pause, vérification, protection, signalement",
+                "title_en": "Quick reference: pause, verify, protect, report",
+                "body_fr": "Retenez ces quatre étapes : faites une pause ; vérifiez par un canal indépendant ; ne partagez aucun secret ; signalez rapidement. Le document joint est une fiche pratique à conserver. La procédure interne de votre organisation reste la référence.",
+                "body_en": "Remember these four steps: pause; verify through an independent channel; never share a secret; report promptly. The attached document is a practical reference to keep. Your organisation’s internal procedure remains the reference.",
+                "url_fr": "/media/native/memo-fr.pdf",
+                "url_en": "/media/native/memo-en.pdf"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title_fr": "Protéger ses comptes au quotidien",
+      "title_en": "Protect your everyday accounts",
+      "description_fr": "Choisissez des secrets uniques, utilisez un gestionnaire approuvé et réagissez correctement aux demandes MFA.",
+      "description_en": "Choose unique credentials, use an approved password manager, and respond safely to MFA requests.",
+      "category": "passwords",
+      "modules": [
+        {
+          "title_fr": "Mots de passe, MFA et clés d'accès",
+          "title_en": "Passwords, MFA and passkeys",
+          "content_type": "interactive_slides",
+          "content": {
+            "type": "interactive_slides",
+            "slides": [
+              {
+                "title_fr": "Un compte, un mot de passe unique",
+                "title_en": "One account, one unique password",
+                "body_fr": "Un mot de passe réutilisé permet à une fuite sur un service de menacer vos autres comptes. Créez un mot de passe long, aléatoire et unique avec le gestionnaire approuvé par votre organisation. Ne saisissez aucun vrai mot de passe dans cet exercice.",
+                "body_en": "Reusing a password lets a leak at one service threaten your other accounts. Use your organization's approved manager to generate a long, random, unique password. Never enter a real password in this exercise.",
+                "question": {
+                  "text_fr": "Vous créez un compte professionnel. Quel choix limite le risque de réutilisation ?",
+                  "text_en": "You are creating a work account. Which choice limits password reuse risk?",
+                  "choices_fr": [
+                    "Reprendre mon mot de passe habituel avec l'année",
+                    "Générer un mot de passe unique dans le gestionnaire approuvé",
+                    "Utiliser le même mot de passe que ma messagerie"
+                  ],
+                  "choices_en": [
+                    "Add the year to my usual password",
+                    "Generate a unique password in the approved manager",
+                    "Use the same password as my email"
+                  ],
+                  "correct_index": 1,
+                  "explanation_fr": "Un mot de passe unique évite qu'une fuite sur un autre site permette de se connecter ici. Une variation prévisible ne suffit pas. Le gestionnaire évite d'avoir à tous les mémoriser.",
+                  "explanation_en": "A unique password prevents a leak on another site from granting access here. A predictable variation is not enough. A manager removes the need to memorize every password."
+                }
+              },
+              {
+                "title_fr": "Renforcer l'authentification",
+                "title_en": "Strengthen sign-in protection",
+                "body_fr": "Activez l'authentification multifacteur (MFA) lorsqu'elle est disponible. Lorsque votre organisation le propose, privilégiez une clé d'accès (passkey) ou une clé de sécurité FIDO : leur authentification résiste au phishing. Protégez aussi vos appareils et vos moyens de récupération.",
+                "body_en": "Enable multifactor authentication (MFA) where available. When supported by your organization, prefer a passkey or a FIDO security key: their authentication resists phishing. Also protect your devices and recovery methods.",
+                "question": {
+                  "text_fr": "Quelle affirmation est correcte ?",
+                  "text_en": "Which statement is correct?",
+                  "choices_fr": [
+                    "Tous les moyens MFA résistent également au phishing",
+                    "Avec une passkey, il n'est plus nécessaire de protéger mon appareil",
+                    "Une passkey résiste au phishing, mais le compte et sa récupération doivent rester protégés"
+                  ],
+                  "choices_en": [
+                    "All MFA methods are equally resistant to phishing",
+                    "With a passkey, I no longer need to protect my device",
+                    "A passkey resists phishing, but the account and its recovery still need protection"
+                  ],
+                  "correct_index": 2,
+                  "explanation_fr": "Les codes temporaires peuvent être récupérés par phishing ; une passkey est liée au service. Elle ne rend pas tout le compte invulnérable : l'appareil, les sessions et la récupération comptent aussi.",
+                  "explanation_en": "One-time codes can be phished; a passkey is bound to the service. It does not make the entire account invulnerable: devices, sessions and recovery still matter."
+                }
+              },
+              {
+                "title_fr": "Une demande MFA inattendue",
+                "title_en": "An unexpected MFA request",
+                "body_fr": "Votre téléphone demande d'approuver une connexion alors que vous ne vous connectez pas. Un appelant se présente comme le support et insiste pour que vous validiez « un test ». Ni son assurance ni l'urgence ne prouvent son identité.",
+                "body_en": "Your phone asks you to approve a login while you are not signing in. A caller claims to be support and insists that you approve “a test”. Confidence and urgency do not prove the caller's identity.",
+                "question": {
+                  "text_fr": "Quelle est votre première réaction ?",
+                  "text_en": "What should you do first?",
+                  "choices_fr": [
+                    "Refuser la demande et contacter le support par un canal connu",
+                    "Approuver pour faire cesser les notifications",
+                    "Dicter le code reçu à l'appelant"
+                  ],
+                  "choices_en": [
+                    "Reject the request and contact support through a known channel",
+                    "Approve to stop the notifications",
+                    "Read the received code to the caller"
+                  ],
+                  "correct_index": 0,
+                  "explanation_fr": "Refusez les validations que vous n'avez pas initiées. Ne communiquez ni mot de passe ni code à un interlocuteur. Signalez la situation depuis le portail ou l'annuaire officiel et suivez la procédure interne.",
+                  "explanation_en": "Reject approvals you did not initiate. Do not share a password or code with a caller. Report through the official portal or directory and follow your internal procedure."
+                }
+              },
+              {
+                "title_fr": "Votre prochain geste",
+                "title_en": "Your next step",
+                "body_fr": "Après ce module : vérifiez que votre messagerie professionnelle utilise la méthode d'authentification recommandée, choisissez des mots de passe uniques lorsque nécessaires et conservez vos moyens de récupération selon la politique interne. Si un secret a été exposé, signalez-le rapidement ; changez les mots de passe concernés depuis le vrai service avec le support.",
+                "body_en": "After this module: check that work email uses the recommended authentication method, choose unique passwords where required, and store recovery methods according to company policy. If a secret was exposed, report it promptly; change affected passwords on the genuine service with support."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Du mot de passe réutilisé au compte mieux protégé",
+          "title_en": "From reused passwords to safer accounts",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "password-habits",
+                "kind": "text",
+                "title_fr": "Réduire l’effet domino",
+                "title_en": "Reduce the domino effect",
+                "body_fr": "Objectif : éviter qu’une fuite sur un service ouvre plusieurs comptes.\n\nImaginez deux clés identiques : perdre l’une expose aussi la seconde porte. Réutiliser un mot de passe crée un effet similaire entre services. Choisissez des secrets longs et uniques, générés et conservés dans le gestionnaire approuvé par votre organisation.\n\nLe coffre lui-même mérite une protection forte et une méthode de récupération prévue. Ne copiez pas de vrais mots de passe dans cet exercice, un chat ou un ticket d’assistance. Pour un accès partagé, demandez une solution d’équipe autorisée plutôt que d’envoyer un secret dans la messagerie.",
+                "body_en": "Goal: prevent a leak at one service from opening several accounts.\n\nImagine two identical keys: losing one exposes the second door too. Reusing a password creates a similar connection between services. Choose long, unique credentials generated and stored in your organisation’s approved password manager.\n\nThe vault itself needs strong protection and a planned recovery method. Never paste real passwords into this exercise, a chat or a support ticket. For shared access, ask for an authorised team solution rather than messaging a secret."
+              },
+              {
+                "id": "account-cards",
+                "kind": "flashcards",
+                "title_fr": "Trois situations à reconnaître",
+                "title_en": "Three situations to recognise",
+                "body_fr": "",
+                "body_en": "",
+                "cards": [
+                  {
+                    "front_fr": "Le gestionnaire ne propose pas le mot de passe attendu.",
+                    "front_en": "The manager does not offer the expected password.",
+                    "back_fr": "Faites une pause et vérifiez l’adresse du service. Cela peut signaler une mauvaise destination, mais aussi un simple changement de configuration. N’en déduisez pas seul que le site est frauduleux ou sûr.",
+                    "back_en": "Pause and check the service address. It can indicate a wrong destination, but also a configuration change. Do not treat it alone as proof that a site is fraudulent or safe."
+                  },
+                  {
+                    "front_fr": "Un collègue a besoin d’un accès pendant votre absence.",
+                    "front_en": "A colleague needs access while you are away.",
+                    "back_fr": "Demandez une délégation ou un compte nominatif selon la procédure. Partager votre mot de passe empêche de distinguer les actions et expose votre compte.",
+                    "back_en": "Request delegation or an individual account through the approved process. Sharing your password obscures who performed an action and exposes your account."
+                  },
+                  {
+                    "front_fr": "Un secret a été communiqué par erreur.",
+                    "front_en": "A secret was shared by mistake.",
+                    "back_fr": "Signalez-le sans republier le secret. Changez-le depuis le service connu en suivant les instructions et mentionnez les autres comptes où il aurait été réutilisé.",
+                    "back_en": "Report it without reposting the secret. Change it through the known service following instructions, and mention any other accounts where it was reused."
+                  }
+                ]
+              },
+              {
+                "id": "vault-share",
+                "kind": "true_false",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Il est acceptable de coller le mot de passe du coffre dans un ticket interne pour accélérer l’assistance.",
+                "body_en": "It is acceptable to paste the vault password into an internal ticket to speed up support.",
+                "choices_fr": [],
+                "choices_en": [],
+                "correct_answer": false,
+                "explanation_fr": "Le ticket peut être accessible à plusieurs personnes et conserver l’information longtemps. Le support doit diagnostiquer le problème sans votre secret.",
+                "explanation_en": "A ticket may be visible to several people and retain information for a long time. Support should diagnose the issue without your secret."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Notifications MFA : garder le contrôle",
+          "title_en": "MFA notifications: stay in control",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "mfa-fatigue",
+                "kind": "mcq_multiple",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Votre téléphone affiche trois demandes de connexion alors que vous ne vous connectez pas. Quelles réponses sont adaptées ?",
+                "body_en": "Your phone shows three sign-in requests while you are not signing in. Which responses are appropriate?",
+                "choices_fr": [
+                  "Refuser les demandes inattendues",
+                  "Les approuver pour arrêter les notifications",
+                  "Signaler le problème au support par le canal prévu",
+                  "Donner le code à la personne qui téléphone ensuite"
+                ],
+                "choices_en": [
+                  "Reject unexpected requests",
+                  "Approve them to stop the notifications",
+                  "Report the issue through the designated support channel",
+                  "Give the code to someone who calls afterwards"
+                ],
+                "correct_answer": [
+                  0,
+                  2
+                ],
+                "explanation_fr": "Une approbation valide parfois l’action d’une autre personne. Refusez la demande et signalez-la. Un appel qui suit ne prouve pas que votre interlocuteur appartient au support.",
+                "explanation_en": "An approval can authorise someone else’s action. Reject the request and report it. A subsequent call does not prove that the caller belongs to support."
+              },
+              {
+                "id": "passkey-context",
+                "kind": "text",
+                "title_fr": "Comprendre les clés d’accès",
+                "title_en": "Understand passkeys",
+                "body_fr": "Une clé d’accès peut remplacer la saisie d’un mot de passe sur les services compatibles. Elle associe l’authentification au service attendu, ce qui renforce la résistance au phishing. Utilisez les méthodes approuvées et protégez les appareils qui les hébergent.\n\nUne méthode plus forte ne rend pas toutes les demandes sûres : vous devez toujours vérifier l’action que vous autorisez, comme l’ajout d’un appareil ou une modification du compte. Conservez vos moyens de récupération selon la procédure et demandez de l’aide avant de supprimer votre dernier moyen d’accès.",
+                "body_en": "A passkey can replace entering a password on compatible services. It binds authentication to the expected service, improving phishing resistance. Use approved methods and protect the devices that hold them.\n\nA stronger method does not make every request safe: still check the action you authorise, such as adding a device or changing an account. Keep recovery methods according to the approved process, and ask for help before removing your last way to sign in."
+              },
+              {
+                "id": "enroll-device",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Un interlocuteur propose d’enregistrer son téléphone comme méthode de secours sur votre compte professionnel. Que faites-vous ?",
+                "body_en": "A caller offers to register their phone as a recovery method on your work account. What do you do?",
+                "choices_fr": [
+                  "Accepter, puisque cela crée une sécurité supplémentaire",
+                  "Refuser et vérifier la procédure de récupération avec le support connu",
+                  "Accepter uniquement si la personne connaît votre prénom"
+                ],
+                "choices_en": [
+                  "Accept, because it adds security",
+                  "Refuse and check the recovery process with known support",
+                  "Accept only if the caller knows your first name"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Une méthode de secours donne un pouvoir réel sur le compte. Elle doit être maîtrisée par la personne ou l’organisation autorisée, selon une procédure connue.",
+                "explanation_en": "A recovery method grants real control over an account. It must remain under the authorised person’s or organisation’s control through a known process."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title_fr": "Déjouer l'ingénierie sociale",
+      "title_en": "Resist social engineering",
+      "description_fr": "Trois situations pour interrompre la pression, vérifier l'identité et signaler une demande inhabituelle.",
+      "description_en": "Three situations to interrupt pressure, verify identity, and report unusual requests.",
+      "category": "social_engineering",
+      "modules": [
+        {
+          "title_fr": "Faire une pause et vérifier",
+          "title_en": "Pause and verify",
+          "content_type": "interactive_slides",
+          "content": {
+            "type": "interactive_slides",
+            "slides": [
+              {
+                "title_fr": "Le message du directeur",
+                "title_en": "The director's message",
+                "body_fr": "Une personne utilisant le nom de votre directeur vous écrit sur la messagerie : « Je suis en réunion. Achète des cartes cadeaux, c'est confidentiel et urgent. » Le compte peut être usurpé ou compromis, même si la photo et le style vous semblent familiers.",
+                "body_en": "Someone using your director's name messages you: “I'm in a meeting. Buy gift cards; this is confidential and urgent.” The account could be impersonated or compromised even if the photo and writing style seem familiar.",
+                "question": {
+                  "text_fr": "Comment vérifier cette demande ?",
+                  "text_en": "How should you verify this request?",
+                  "choices_fr": [
+                    "Répondre au message pour demander confirmation",
+                    "Appeler le directeur au numéro de l'annuaire interne et suivre la procédure d'achat",
+                    "Utiliser le nouveau numéro fourni dans le message"
+                  ],
+                  "choices_en": [
+                    "Reply to the message to ask for confirmation",
+                    "Call the director using the internal directory and follow purchasing procedures",
+                    "Use the new number provided in the message"
+                  ],
+                  "correct_index": 1,
+                  "explanation_fr": "Utilisez un canal indépendant que vous connaissiez avant le message. Une réponse dans la même conversation peut revenir à l'attaquant. L'urgence et la hiérarchie ne remplacent pas les validations habituelles.",
+                  "explanation_en": "Use an independent channel you knew before receiving the message. A reply in the same conversation may reach the attacker. Urgency and seniority do not replace normal approvals."
+                }
+              },
+              {
+                "title_fr": "Le faux support technique",
+                "title_en": "The fake support call",
+                "body_fr": "Un appelant connaît votre nom et votre équipe. Il annonce une panne et demande d'installer un outil de prise en main à distance, puis de lire un code de connexion. Ces informations personnelles peuvent provenir de sources publiques ou d'un compte compromis.",
+                "body_en": "A caller knows your name and team. They announce an outage and ask you to install remote access software, then read out a login code. These personal details may come from public sources or a compromised account.",
+                "question": {
+                  "text_fr": "Que faites-vous ?",
+                  "text_en": "What do you do?",
+                  "choices_fr": [
+                    "Installer l'outil puisqu'il connaît mon équipe",
+                    "Lui envoyer une capture du code plutôt que de le lire",
+                    "Interrompre l'appel et joindre le support via le portail ou le numéro officiel"
+                  ],
+                  "choices_en": [
+                    "Install the tool because the caller knows my team",
+                    "Send a screenshot of the code instead of reading it out",
+                    "End the call and contact support through the official portal or number"
+                  ],
+                  "correct_index": 2,
+                  "explanation_fr": "Un nom, un numéro affiché ou un vocabulaire technique ne prouvent pas l'identité. Faites vérifier la demande avant toute installation ou partage. Ne transmettez pas de secret d'authentification.",
+                  "explanation_en": "A name, displayed number, or technical vocabulary does not prove identity. Verify the request before installing or sharing anything. Do not disclose authentication secrets."
+                }
+              },
+              {
+                "title_fr": "Un fournisseur change ses coordonnées",
+                "title_en": "A supplier changes payment details",
+                "body_fr": "Un email dans une conversation habituelle demande de modifier les coordonnées bancaires d'un fournisseur avant la prochaine facture. Le ton est normal et aucun lien ne semble suspect. Une boîte mail ou une conversation existante peut pourtant être compromise.",
+                "body_en": "An email in an existing conversation asks you to change a supplier's bank details before the next invoice. The tone is normal and no link looks suspicious. An existing mailbox or conversation can still be compromised.",
+                "question": {
+                  "text_fr": "Quel contrôle est adapté ?",
+                  "text_en": "Which check is appropriate?",
+                  "choices_fr": [
+                    "Vérifier auprès du contact fournisseur déjà enregistré et appliquer la double validation interne",
+                    "Se fier au fil d'email puisque nous avons déjà échangé",
+                    "Appeler le numéro indiqué dans la nouvelle signature"
+                  ],
+                  "choices_en": [
+                    "Verify with the supplier contact already on file and apply internal dual approval",
+                    "Trust the email thread because we have communicated before",
+                    "Call the number in the new signature"
+                  ],
+                  "correct_index": 0,
+                  "explanation_fr": "Un changement sensible doit suivre la procédure prévue. Utilisez les coordonnées déjà vérifiées, pas celles de la demande. Même un compte légitime peut être compromis.",
+                  "explanation_en": "A sensitive change must follow the established procedure. Use previously verified contact details, not those in the request. Even a legitimate account may be compromised."
+                }
+              },
+              {
+                "title_fr": "Signaler sans attendre",
+                "title_en": "Report promptly",
+                "body_fr": "Faites une pause, vérifiez par un canal indépendant, puis signalez selon la procédure interne. Si vous avez déjà partagé une information ou effectué une action, dites précisément quoi et quand au support. Un signalement rapide aide à limiter les conséquences ; ne cherchez pas à enquêter seul sur l'auteur.",
+                "body_en": "Pause, verify through an independent channel, then report according to internal procedures. If you already shared information or took action, tell support exactly what happened and when. Prompt reporting helps limit the impact; do not investigate the sender on your own."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Un appel convaincant ne suffit pas",
+          "title_en": "A convincing call is not enough",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "human-pressure",
+                "kind": "text",
+                "title_fr": "Repérer la pression sociale",
+                "title_en": "Recognise social pressure",
+                "body_fr": "Objectif : préserver une vérification normale même lorsqu’une demande paraît urgente ou vient d’une personne influente.\n\nL’ingénierie sociale exploite des réflexes utiles : aider, respecter la hiérarchie, éviter un retard. L’attaquant peut connaître un dossier ou utiliser une voix familière. La bonne question n’est pas seulement « est-ce bien cette personne ? », mais aussi « cette action suit-elle notre procédure ? ».\n\nPréparez une phrase simple : « Je vérifie par notre canal habituel puis je reviens vers vous. » Vous pouvez rester courtois sans ouvrir une session distante, communiquer un code ou faire entrer une personne non attendue.",
+                "body_en": "Goal: preserve normal verification even when a request seems urgent or comes from someone influential.\n\nSocial engineering exploits useful habits: helping, respecting authority and avoiding delays. The attacker may know a project or use a familiar voice. The question is not only “is this really that person?” but also “does this action follow our process?”.\n\nPrepare a simple phrase: “I will verify through our usual channel and get back to you.” You can stay polite without opening remote access, revealing a code or admitting an unexpected visitor."
+              },
+              {
+                "id": "fake-support",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Une personne se présente comme le support, connaît votre nom et affirme qu’il faut installer immédiatement un outil de prise en main. Aucun ticket n’a été ouvert par vous. Quelle action choisissez-vous ?",
+                "body_en": "A caller claims to be support, knows your name and says you must immediately install a remote-access tool. You did not open a ticket. What do you choose?",
+                "choices_fr": [
+                  "Installer l’outil, car votre nom est correct",
+                  "Raccrocher courtoisement et rappeler le support avec l’annuaire",
+                  "Demander à l’appelant de confirmer son propre numéro"
+                ],
+                "choices_en": [
+                  "Install the tool because the caller knows your name",
+                  "Politely end the call and contact support through the directory",
+                  "Ask the caller to confirm their own number"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Le nom et le numéro annoncé ne sont pas des preuves indépendantes. Retrouvez le support avec des coordonnées déjà fiables et vérifiez l’existence de l’intervention avant toute installation.",
+                "explanation_en": "Your name and the number supplied by the caller are not independent evidence. Reach support using already trusted contact details and verify the intervention before installing anything."
+              },
+              {
+                "id": "social-cards",
+                "kind": "flashcards",
+                "title_fr": "Des réponses prêtes à utiliser",
+                "title_en": "Responses you can use",
+                "body_fr": "",
+                "body_en": "",
+                "cards": [
+                  {
+                    "front_fr": "« C’est confidentiel, ne prévenez personne. »",
+                    "front_en": "“This is confidential; do not tell anyone.”",
+                    "back_fr": "« Je respecte la confidentialité, et je garde les validations prévues. » Une demande de secret ne supprime pas la procédure.",
+                    "back_en": "“I will respect confidentiality and keep the required approvals.” A secrecy request does not cancel the process."
+                  },
+                  {
+                    "front_fr": "« Je suis devant la porte, laissez-moi passer. »",
+                    "front_en": "“I am at the door; let me through.”",
+                    "back_fr": "Orientez la personne vers l’accueil ou le contrôle prévu. Ne prêtez pas votre badge et ne confrontez pas physiquement un visiteur.",
+                    "back_en": "Direct the person to reception or the designated check. Do not lend your badge or physically confront a visitor."
+                  },
+                  {
+                    "front_fr": "« Vous allez bloquer toute l’équipe. »",
+                    "front_en": "“You will hold up the entire team.”",
+                    "back_fr": "Une vérification courte peut éviter une interruption plus longue. Expliquez que vous confirmez la demande avant d’autoriser une action sensible.",
+                    "back_en": "A short verification can prevent a much longer interruption. Explain that you are confirming the request before authorising a sensitive action."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Changer un RIB, changer de canal",
+          "title_en": "New bank details, independent verification",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "bank-change",
+                "kind": "mcq_multiple",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Une conversation fournisseur habituelle contient soudain un nouveau RIB et une consigne de paiement immédiat. Quels contrôles gardez-vous ?",
+                "body_en": "A familiar supplier conversation suddenly contains new bank details and an instruction to pay immediately. Which checks do you keep?",
+                "choices_fr": [
+                  "Vérification auprès d’un contact déjà enregistré",
+                  "Double validation prévue pour un changement de coordonnées",
+                  "Confiance automatique parce que l’historique est complet",
+                  "Appel au numéro ajouté dans le nouvel email"
+                ],
+                "choices_en": [
+                  "Verification with an already registered contact",
+                  "The required second approval for changing details",
+                  "Automatic trust because the full conversation history is present",
+                  "A call to the number added in the new email"
+                ],
+                "correct_answer": [
+                  0,
+                  1
+                ],
+                "explanation_fr": "Une boîte mail ou une conversation peut être compromise. Le contexte exact ne suffit pas. Le contrôle indépendant et la séparation des validations réduisent le risque de suivre une instruction frauduleuse.",
+                "explanation_en": "An inbox or conversation can be compromised. Accurate context is not enough. Independent verification and separate approvals reduce the risk of following a fraudulent instruction."
+              },
+              {
+                "id": "approval-note",
+                "kind": "text",
+                "title_fr": "Vérifier la demande et l’autorisation",
+                "title_en": "Verify both the request and the authority",
+                "body_fr": "Votre contact confirme que le fournisseur change de banque. Il reste à vérifier que la modification est autorisée par votre procédure : justificatif attendu, personnes habilitées et validation avant paiement. L’identité du contact et son droit à donner l’instruction sont deux questions distinctes.\n\nSi un paiement a déjà été lancé, prévenez immédiatement le circuit interne compétent. Il pourra coordonner les démarches avec la banque et les autres interlocuteurs. N’attendez pas la prochaine réunion et ne promettez pas qu’une récupération sera possible.",
+                "body_en": "Your contact confirms that the supplier is changing banks. You still need to verify that the change is authorised under your process: expected evidence, authorised people and approval before payment. The contact’s identity and their authority to issue the instruction are separate questions.\n\nIf payment has already been initiated, immediately notify the responsible internal team. They can coordinate with the bank and other parties. Do not wait for the next meeting or promise that recovery will be possible."
+              },
+              {
+                "id": "voice-trust",
+                "kind": "true_false",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Une voix familière suffit à autoriser une exception à la procédure de paiement.",
+                "body_en": "A familiar voice is sufficient to authorise an exception to the payment process.",
+                "choices_fr": [],
+                "choices_en": [],
+                "correct_answer": false,
+                "explanation_fr": "La voix est un élément de contexte, pas une autorisation. Gardez les validations habituelles et vérifiez une instruction inhabituelle par une voie indépendante.",
+                "explanation_en": "A voice is context, not authorisation. Keep normal approvals and independently verify an unusual instruction."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title_fr": "Ransomware : prévenir et réagir sans improviser",
+      "title_en": "Ransomware: prevent and respond without improvising",
+      "description_fr": "Comprenez les signes possibles, adoptez des habitudes de prévention et choisissez les premières actions utiles. Trois modules avec cartes, scénarios et quiz.",
+      "description_en": "Understand possible warning signs, practise preventive habits and choose useful first actions. Three modules combine cards, scenarios and questions.",
+      "category": "ransomware",
+      "modules": [
+        {
+          "title_fr": "Réduire les occasions d’infection",
+          "title_en": "Reduce opportunities for infection",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "ransom-basics",
+                "kind": "text",
+                "title_fr": "Plus qu’un écran de rançon",
+                "title_en": "More than a ransom screen",
+                "body_fr": "Objectif : reconnaître les conséquences possibles sans chercher à diagnostiquer seul une attaque.\n\nUn rançongiciel peut rendre des fichiers indisponibles. Certaines attaques s’accompagnent aussi de vol de données et de menaces de diffusion. Une indisponibilité n’est pas forcément un rançongiciel : un problème technique peut produire un symptôme similaire. L’enjeu pour vous est de remarquer le changement et de le signaler.\n\nAu quotidien, installez les mises à jour prévues, utilisez les logiciels autorisés et protégez vos accès. Un logiciel offert gratuitement dans une publicité ou une mise à jour imposée par une page inconnue ne remplace pas le canal officiel.",
+                "body_en": "Goal: recognise possible consequences without trying to diagnose an attack alone.\n\nRansomware can make files unavailable. Some attacks also involve data theft and threats to publish it. Unavailability does not necessarily mean ransomware: a technical fault can look similar. Your role is to notice the change and report it.\n\nIn daily work, apply scheduled updates, use authorised software and protect your accounts. Free software in an advertisement or an update imposed by an unknown page is not a substitute for the official channel."
+              },
+              {
+                "id": "prevention-cards",
+                "kind": "flashcards",
+                "title_fr": "Les habitudes qui réduisent l’exposition",
+                "title_en": "Habits that reduce exposure",
+                "body_fr": "",
+                "body_en": "",
+                "cards": [
+                  {
+                    "front_fr": "Une mise à jour attend votre redémarrage.",
+                    "front_en": "An update is waiting for a restart.",
+                    "back_fr": "Organisez le redémarrage dans le délai prévu et demandez de l’aide si une contrainte métier l’empêche. Reporter indéfiniment laisse les corrections inappliquées.",
+                    "back_en": "Schedule the restart within the required window and seek help if work constraints prevent it. Repeated postponement leaves fixes unapplied."
+                  },
+                  {
+                    "front_fr": "Un document demande d’activer un contenu inhabituel.",
+                    "front_en": "A document asks to enable unusual content.",
+                    "back_fr": "N’activez pas une fonction uniquement parce que le document l’exige. Vérifiez l’origine et la nécessité par le circuit habituel.",
+                    "back_en": "Do not enable a feature simply because the document requests it. Verify the source and need through your normal process."
+                  },
+                  {
+                    "front_fr": "Votre travail n’existe que sur votre ordinateur.",
+                    "front_en": "Your work exists only on your computer.",
+                    "back_fr": "Utilisez les espaces de stockage approuvés et la procédure de sauvegarde prévue. Ne créez pas un compte cloud personnel pour contourner les règles.",
+                    "back_en": "Use approved storage and the designated backup process. Do not create a personal cloud account to bypass the rules."
+                  }
+                ]
+              },
+              {
+                "id": "update-route",
+                "kind": "mcq_single",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Une page web affiche « Votre lecteur vidéo est obsolète » et propose un exécutable. Quel est le bon point de départ ?",
+                "body_en": "A webpage says “Your video player is outdated” and offers an executable. What is the right starting point?",
+                "choices_fr": [
+                  "Télécharger l’exécutable de la page",
+                  "Vérifier via l’outil de mise à jour approuvé ou le support",
+                  "Désactiver la protection si le téléchargement est bloqué"
+                ],
+                "choices_en": [
+                  "Download the page’s executable",
+                  "Check through the approved update tool or support",
+                  "Disable protection if the download is blocked"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "La page peut créer un prétexte. Le canal approuvé permet de vérifier ce qui doit réellement être installé et d’éviter un programme imposé par une source inconnue.",
+                "explanation_en": "The page may be inventing a pretext. The approved channel verifies what actually needs installing and avoids software imposed by an unknown source."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Une anomalie apparaît : les premières minutes",
+          "title_en": "An anomaly appears: the first few minutes",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "unexpected-encryption",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Plusieurs documents deviennent illisibles et un message exige un paiement. Vous êtes sur un poste de travail professionnel. Que faites-vous en premier ?",
+                "body_en": "Several documents become unreadable and a message demands payment. You are using a work computer. What do you do first?",
+                "choices_fr": [
+                  "Essayer plusieurs outils de déchiffrement trouvés en ligne",
+                  "Prévenir immédiatement le support par le canal connu et suivre le plan d’incident",
+                  "Payer une petite somme pour tester"
+                ],
+                "choices_en": [
+                  "Try several decryption tools found online",
+                  "Immediately contact known support and follow the incident plan",
+                  "Pay a small amount as a test"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Signalez sans attendre. Suivez les instructions d’isolement prévues par votre organisation, par exemple déconnecter le réseau si cela fait partie de votre consigne. Ne tentez pas une réparation qui pourrait supprimer des traces ou aggraver la situation.",
+                "explanation_en": "Report immediately. Follow your organisation’s isolation instructions, such as disconnecting networking when that is part of your procedure. Avoid repairs that could remove evidence or worsen the situation."
+              },
+              {
+                "id": "report-ransom",
+                "kind": "text",
+                "title_fr": "Transmettre ce que vous observez",
+                "title_en": "Report what you observe",
+                "body_fr": "Décrivez les faits : heure approximative, texte visible, applications ou fichiers touchés et action qui a précédé le problème. Ne joignez pas de documents confidentiels à un canal non prévu. Si le poste semble compromis, utilisez un autre moyen connu pour joindre l’équipe compétente.\n\nÉvitez d’effacer des fichiers, de brancher une sauvegarde ou de redémarrer en boucle. L’équipe d’intervention décide des actions techniques et de la préservation des traces. Ne contactez pas l’attaquant et ne négociez pas au nom de l’organisation.",
+                "body_en": "Describe facts: approximate time, visible text, affected applications or files, and what happened just before the problem. Do not attach confidential documents through an unapproved channel. If the device appears compromised, contact the responsible team through another known means.\n\nAvoid deleting files, connecting a backup or repeatedly restarting. The response team decides on technical actions and preservation of evidence. Do not contact the attacker or negotiate on the organisation’s behalf."
+              },
+              {
+                "id": "silent-delay",
+                "kind": "true_false",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Attendre la fin de la journée évite d’alarmer inutilement l’équipe face à une demande de rançon.",
+                "body_en": "Waiting until the end of the day avoids unnecessarily alarming the team about a ransom demand.",
+                "choices_fr": [],
+                "choices_en": [],
+                "correct_answer": false,
+                "explanation_fr": "Une alerte rapide permet à l’équipe d’évaluer et de limiter l’impact. Signalez une suspicion comme telle : vous n’avez pas à fournir un diagnostic certain.",
+                "explanation_en": "An early alert lets the team assess and limit the impact. Report a suspicion as a suspicion; you do not need a definitive diagnosis."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Sauvegardes et reprise : connaître son rôle",
+          "title_en": "Backups and recovery: know your role",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "recovery",
+                "kind": "text",
+                "title_fr": "Préparer la reprise avant l’incident",
+                "title_en": "Prepare recovery before an incident",
+                "body_fr": "Une sauvegarde est utile si elle peut être restaurée dans des conditions maîtrisées. Les équipes techniques organisent sa protection et les tests de restauration. De votre côté, sachez où enregistrer les documents de travail et comment signaler un échec de synchronisation ou de sauvegarde.\n\nPendant une reprise, attendez les consignes avant de réutiliser un poste ou de recopier des fichiers. Retrouver l’accès à un dossier ne prouve pas à lui seul que toute l’infrastructure est saine. Le retour normal est une décision coordonnée.",
+                "body_en": "A backup is useful when it can be restored under controlled conditions. Technical teams organise its protection and restoration tests. Your part is to know where to save work and how to report a failed sync or backup.\n\nDuring recovery, wait for instructions before reusing a device or copying files back. Regaining access to a folder does not by itself prove that the whole infrastructure is healthy. Returning to normal is a coordinated decision."
+              },
+              {
+                "id": "backup-choice",
+                "kind": "mcq_multiple",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Quelles habitudes soutiennent une reprise fiable sans dépasser votre rôle ?",
+                "body_en": "Which habits support reliable recovery without overstepping your role?",
+                "choices_fr": [
+                  "Enregistrer les fichiers dans les espaces approuvés",
+                  "Prévenir lorsqu’une sauvegarde ou synchronisation signale une erreur",
+                  "Brancher immédiatement toutes les sauvegardes sur le poste suspect",
+                  "Suivre les instructions de retour en service"
+                ],
+                "choices_en": [
+                  "Save files in approved storage",
+                  "Report a backup or sync error",
+                  "Immediately connect every backup to the suspicious device",
+                  "Follow return-to-service instructions"
+                ],
+                "correct_answer": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation_fr": "Le stockage prévu, les anomalies signalées et une reprise coordonnée sont utiles. Une sauvegarde ne doit pas être exposée sans contrôle à un système potentiellement compromis.",
+                "explanation_en": "Approved storage, reported errors and coordinated recovery help. A backup should not be exposed without control to a potentially compromised system."
+              },
+              {
+                "id": "ransom-action",
+                "kind": "text",
+                "title_fr": "Votre engagement concret",
+                "title_en": "Your practical commitment",
+                "body_fr": "Avant de quitter ce cours, repérez le canal interne de signalement et l’emplacement approuvé de vos documents. Si vous ne connaissez pas la consigne d’isolement d’un poste, demandez-la avant un incident. Confirmez ensuite cette étape pour terminer le module.",
+                "body_en": "Before leaving this course, identify the internal reporting channel and approved location for your documents. If you do not know the device isolation instructions, ask before an incident occurs. Then confirm this step to finish the module."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title_fr": "Données et vie privée : partager avec discernement",
+      "title_en": "Data and privacy: share with care",
+      "description_fr": "Choisissez les informations nécessaires, vérifiez les destinataires et utilisez les outils approuvés, y compris l’IA. Trois modules de décisions concrètes et de bonnes habitudes.",
+      "description_en": "Choose necessary information, verify recipients and use approved tools, including AI. Three modules practise practical decisions and good habits.",
+      "category": "rgpd",
+      "modules": [
+        {
+          "title_fr": "Le bon fichier contient le nécessaire",
+          "title_en": "The right file contains what is needed",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "minimum-data",
+                "kind": "text",
+                "title_fr": "Partir de l’objectif, puis choisir les données",
+                "title_en": "Start with the purpose, then choose the data",
+                "body_fr": "Objectif : éviter de transmettre davantage d’informations que la tâche ne le demande.\n\nAvant un export, formulez le besoin : qui doit réaliser quelle action ? Pour organiser un atelier, une liste des personnes inscrites peut suffire ; un historique complet des échanges clients n’a pas automatiquement sa place dans le même fichier. Retirez les colonnes inutiles et vérifiez aussi les onglets masqués, commentaires et pièces annexes.\n\nUne donnée n’est pas forcément anonyme parce que le nom a été remplacé. Un identifiant stable, un détail rare ou un rapprochement avec une autre liste peut permettre de retrouver une personne. Appliquez les règles de classification et demandez conseil en cas de doute.",
+                "body_en": "Goal: avoid sending more information than the task requires.\n\nBefore exporting, define the need: who must perform which action? To organise a workshop, a participant list may be sufficient; a complete history of customer conversations does not automatically belong in the same file. Remove unnecessary columns and also check hidden sheets, comments and attachments.\n\nData is not necessarily anonymous just because a name was replaced. A stable identifier, a rare detail or a match with another list may identify someone. Apply classification rules and seek advice when unsure."
+              },
+              {
+                "id": "registration-export",
+                "kind": "mcq_multiple",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Vous préparez une feuille pour l’accueil d’un atelier. Il faut vérifier les inscriptions et les besoins d’accessibilité déjà prévus par le circuit autorisé. Quels réflexes sont adaptés ?",
+                "body_en": "You are preparing a workshop reception sheet. The team must check registrations and accessibility arrangements already handled through the authorised process. Which habits are appropriate?",
+                "choices_fr": [
+                  "Limiter les colonnes aux informations nécessaires à l’accueil",
+                  "Réutiliser sans tri l’export complet du CRM",
+                  "Vérifier qui aura accès au fichier",
+                  "Demander au responsable de confirmer un besoin sensible ambigu"
+                ],
+                "choices_en": [
+                  "Limit columns to information needed for reception",
+                  "Reuse the complete CRM export without reviewing it",
+                  "Check who will have access",
+                  "Ask the responsible person to clarify an ambiguous sensitive need"
+                ],
+                "correct_answer": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation_fr": "Le besoin opérationnel guide le choix des informations et des destinataires. L’exemple ne fixe pas une liste universelle de données à collecter : un besoin ambigu doit être confirmé dans le circuit prévu.",
+                "explanation_en": "The operational need determines both information and recipients. This example does not prescribe a universal collection list; an ambiguous need should be confirmed through the established process."
+              },
+              {
+                "id": "data-cards",
+                "kind": "flashcards",
+                "title_fr": "Trois vérifications avant l’envoi",
+                "title_en": "Three checks before sending",
+                "body_fr": "",
+                "body_en": "",
+                "cards": [
+                  {
+                    "front_fr": "Le fichier a plusieurs onglets.",
+                    "front_en": "The file has several sheets.",
+                    "back_fr": "Vérifiez l’ensemble du classeur, y compris les onglets masqués et commentaires. Une vue filtrée n’enlève pas nécessairement les données du fichier.",
+                    "back_en": "Review the whole workbook, including hidden sheets and comments. A filtered view does not necessarily remove data from the file."
+                  },
+                  {
+                    "front_fr": "Le destinataire demande « toutes les données ».",
+                    "front_en": "The recipient asks for “all the data”.",
+                    "back_fr": "Faites préciser l’usage, le périmètre et les personnes habilitées avant de transmettre. Une demande large ne définit pas à elle seule un besoin légitime.",
+                    "back_en": "Clarify the purpose, scope and authorised people before sending. A broad request does not by itself establish a legitimate need."
+                  },
+                  {
+                    "front_fr": "Le nom a été remplacé par un numéro.",
+                    "front_en": "The name was replaced with a number.",
+                    "back_fr": "Traitez toujours le risque de rapprochement avec d’autres informations. Le numéro peut conserver un lien avec une personne.",
+                    "back_en": "Still consider the possibility of linking it with other information. The number may retain a connection to a person."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Un partage limité et vérifié",
+          "title_en": "A limited, verified share",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "sharing-link",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Un partenaire autorisé doit relire un dossier pendant une semaine. L’outil approuvé propose un lien accessible à toute personne qui le possède, ou un accès nominatif. Que privilégiez-vous ?",
+                "body_en": "An authorised partner needs to review a file for one week. The approved tool offers a link accessible to anyone who has it, or named access. Which do you prefer?",
+                "choices_fr": [
+                  "Le lien public, puisqu’il sera plus rapide à ouvrir",
+                  "L’accès nominatif limité au besoin, avec expiration si prévue par l’outil",
+                  "L’envoi sur votre messagerie personnelle"
+                ],
+                "choices_en": [
+                  "The public link because it opens faster",
+                  "Named access limited to the need, with expiry where the tool provides it",
+                  "Sending it through your personal email"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Un accès nominatif limite les destinataires et permet de retirer le partage. Vérifiez l’identité du compte, les droits nécessaires et la durée avant de confirmer. L’outil approuvé ne dispense pas de configurer correctement les accès.",
+                "explanation_en": "Named access limits recipients and allows access to be withdrawn. Check the account’s identity, necessary permissions and duration before confirming. An approved tool still needs correctly configured access."
+              },
+              {
+                "id": "recipient-review",
+                "kind": "text",
+                "title_fr": "Le dernier contrôle compte",
+                "title_en": "The final check matters",
+                "body_fr": "Relisez le destinataire réel, pas seulement le nom affiché. L’autocomplétion peut choisir une personne homonyme ou une ancienne adresse. Contrôlez les pièces jointes, les droits du lien et la présence d’informations qui ne concernent pas le destinataire.\n\nSi vous avez envoyé au mauvais endroit, signalez-le rapidement avec les faits utiles. Utilisez les possibilités de retrait d’accès selon la procédure, mais ne supposez pas qu’un rappel de message efface toutes les copies. L’équipe compétente évaluera les mesures à prendre.",
+                "body_en": "Review the actual recipient, not only the displayed name. Autocomplete can choose a namesake or an old address. Check attachments, link permissions and information that does not concern the recipient.\n\nIf you sent something to the wrong place, report it promptly with useful facts. Use access withdrawal where the procedure allows, but do not assume that recalling a message erases every copy. The responsible team will assess the next steps."
+              },
+              {
+                "id": "recall-proof",
+                "kind": "true_false",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Un message rappelé garantit que le destinataire n’a pas conservé de copie.",
+                "body_en": "Recalling a message guarantees that the recipient kept no copy.",
+                "choices_fr": [],
+                "choices_en": [],
+                "correct_answer": false,
+                "explanation_fr": "Un rappel dépend du service et de la situation. Il ne remplace ni le signalement ni l’évaluation de ce qui a réellement été exposé.",
+                "explanation_en": "A recall depends on the service and circumstances. It does not replace reporting or assessing what was actually exposed."
+              }
+            ]
+          }
+        },
+        {
+          "title_fr": "Outils d’IA : choisir ce que l’on transmet",
+          "title_en": "AI tools: choose what you share",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "ai-boundary",
+                "kind": "text",
+                "title_fr": "Une requête est aussi un partage de données",
+                "title_en": "A prompt is also a data transfer",
+                "body_fr": "Objectif : profiter d’un outil utile sans envoyer des informations dans un environnement non autorisé.\n\nAvant de coller un document dans un assistant, vérifiez que l’outil, le compte utilisé et l’usage sont approuvés pour cette catégorie d’information. Un service accessible depuis le navigateur n’est pas automatiquement autorisé pour des dossiers internes. Une formule commerciale rassurante ne remplace pas les règles de votre organisation.\n\nPour travailler un style ou une structure, utilisez d’abord un exemple fictif réduit au nécessaire. Remplacer seulement les noms peut laisser des montants, dates ou détails reconnaissables. Relisez le résultat : une réponse plausible peut être fausse ou reprendre des informations qu’il ne fallait pas diffuser.",
+                "body_en": "Goal: benefit from a useful tool without sending information into an unauthorised environment.\n\nBefore pasting a document into an assistant, check that the tool, account and use are approved for that information category. A service available in a browser is not automatically authorised for internal files. Reassuring marketing does not replace your organisation’s rules.\n\nTo work on style or structure, start with a fictional example limited to what is needed. Replacing names alone can leave recognisable amounts, dates or details. Review the output: a plausible answer may be wrong or repeat information that should not be distributed."
+              },
+              {
+                "id": "ai-draft",
+                "kind": "scenario",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Vous voulez améliorer la formulation d’un compte rendu confidentiel avec un outil d’IA dont l’usage professionnel n’est pas validé. Quelle action choisissez-vous ?",
+                "body_en": "You want to improve the wording of a confidential meeting report using an AI tool whose work use has not been approved. What do you choose?",
+                "choices_fr": [
+                  "Coller le compte rendu en retirant seulement les noms",
+                  "Demander l’outil ou le circuit autorisé ; à défaut travailler sur un exemple entièrement fictif sans données internes",
+                  "Envoyer une capture d’écran plutôt que le texte"
+                ],
+                "choices_en": [
+                  "Paste the report after removing names only",
+                  "Ask for an approved tool or process; otherwise work with an entirely fictional example without internal data",
+                  "Send a screenshot instead of text"
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Le format image ne protège pas la confidentialité. Le choix du service et des données transmis doit précéder le gain de temps recherché. Un exemple fictif peut servir à la forme, puis vous réappliquez vous-même la structure dans l’environnement autorisé.",
+                "explanation_en": "An image format does not protect confidentiality. Decide on the service and information before pursuing a time saving. A fictional example can help with form; then apply the structure yourself in the authorised environment."
+              },
+              {
+                "id": "ai-check",
+                "kind": "true_false",
+                "title_fr": "À vous de décider",
+                "title_en": "Your decision",
+                "body_fr": "Un résumé bien rédigé doit être relu avant d’être utilisé ou partagé.",
+                "body_en": "A well-written summary must be reviewed before use or sharing.",
+                "choices_fr": [],
+                "choices_en": [],
+                "correct_answer": true,
+                "explanation_fr": "Vérifiez les faits, les omissions et les informations sensibles. La qualité du style n’assure ni l’exactitude ni le respect du périmètre de partage.",
+                "explanation_en": "Check facts, omissions and sensitive information. Polished wording does not guarantee accuracy or appropriate sharing."
+              },
+              {
+                "id": "data-action",
+                "kind": "text",
+                "title_fr": "Votre prochain partage",
+                "title_en": "Your next share",
+                "body_fr": "Pour votre prochain fichier, préparez cette vérification en trois questions : est-ce nécessaire ? Est-ce le bon destinataire avec les bons droits ? Est-ce le bon outil ? Si une réponse manque, utilisez le circuit interne de validation avant l’envoi.",
+                "body_en": "For your next file, use three questions: is it necessary? Is this the right recipient with the right permissions? Is this the right tool? If an answer is missing, use the internal approval process before sending."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

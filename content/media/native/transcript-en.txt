@@ -1,0 +1,11 @@
+Pause before acting
+Unusual urgency or a request for secrecy is a reason to slow down. Do not click or send information under pressure.
+
+Verify independently
+Contact the person through a channel you already trust: your internal directory or usual app. Do not use the number in the suspicious message.
+
+Protect your access
+Use a unique password, an approved password manager and multifactor authentication. Never give a verification code to someone who asks for it.
+
+Report promptly
+Report the message or incident through your internal reporting channel. If you clicked, say so: early reporting helps your team respond.

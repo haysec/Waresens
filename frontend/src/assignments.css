@@ -1,0 +1,9 @@
+/* Échéances et exceptions — layout details only; visuals come from the UI library and tokens. */
+.assign-card{overflow:visible}
+.assign-card .ui-card-header h2{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.assign-course{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.assign-course strong{font-size:14px;font-weight:600;color:var(--color-text)}
+.assign-course small{font-size:12.5px;color:var(--color-text-muted)}
+.assign-deadline{display:inline-flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;white-space:nowrap}
+.assign-person{min-width:0}
+.assign-nowrap{white-space:nowrap}

@@ -1,0 +1,17 @@
+/* Mon profil — layout only; visuals come from the UI library and tokens. */
+.profile-email{font-size:14px;color:var(--color-text-muted);margin-right:4px}
+.profile-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
+.profile-section-head .ui-section-title{margin:0}
+/* Two cards side by side, same height; their action bars line up at the bottom. */
+.profile-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5);align-items:stretch}
+.profile-card{display:flex;flex-direction:column}
+.profile-form{flex:1}
+.profile-form>.ui-card-footer{margin-top:auto}
+.profile-team{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:var(--space-3);row-gap:2px;padding:var(--space-3) 14px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg)}
+.profile-team-icon{grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-md);background:var(--color-primary-soft);color:var(--color-primary)}
+.profile-team span{font-size:12px;color:var(--color-text-muted)}
+.profile-team strong{font-size:14px;font-weight:600;color:var(--color-text)}
+.profile-team small{grid-column:2;font-size:12px;color:var(--color-text-faint)}
+.profile-team>div{display:flex;flex-direction:column;gap:2px}
+@media(max-width:1100px){.profile-columns{grid-template-columns:1fr}}
+@media(max-width:720px){.profile-page .ui-page-header.has-media{flex-direction:column;align-items:flex-start}}

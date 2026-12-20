@@ -1,0 +1,1175 @@
+{
+  "schema_version": 2,
+  "courses": [
+    {
+      "title": "Fraude au président : la demande urgente",
+      "description": "Un dirigeant vous écrit en urgence pour acheter des cartes cadeaux. Vérifiez, décidez, et voyez les conséquences de chaque réflexe.",
+      "category": "social_engineering",
+      "level": 1,
+      "kind": "simulation",
+      "modules": [
+        {
+          "title": "Message du directeur financier",
+          "content_type": "simulation",
+          "content": {
+            "type": "simulation",
+            "schema_version": 1,
+            "engine": "chat_simulation",
+            "context": {
+              "title": "Mardi, 16 h 40",
+              "body": "Vous travaillez au service comptabilité. Une notification de la messagerie d'équipe s'affiche : un message direct de Marc Lefèvre, le directeur financier."
+            },
+            "actors": [
+              {
+                "id": "cfo",
+                "name": "Marc Lefèvre",
+                "role": "Directeur financier",
+                "avatar_seed": 4
+              },
+              {
+                "id": "security",
+                "name": "Équipe sécurité",
+                "role": "Support interne",
+                "avatar_seed": 11
+              }
+            ],
+            "start_node_id": "request",
+            "nodes": [
+              {
+                "id": "request",
+                "title": "La demande",
+                "events": [
+                  {
+                    "id": "request-hello",
+                    "type": "message",
+                    "actor_id": "cfo",
+                    "body": "Bonjour, tu es disponible ? Je suis en déplacement, en rendez-vous client jusqu'à ce soir."
+                  },
+                  {
+                    "id": "request-ask",
+                    "type": "message",
+                    "actor_id": "cfo",
+                    "delay_ms": 1400,
+                    "body": "J'ai besoin que tu achètes rapidement 5 cartes cadeaux de 100 € pour remercier des partenaires. Envoie-moi les codes ici dès que possible, c'est urgent."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "request-comply",
+                    "label": "Répondre que vous vous en occupez tout de suite",
+                    "verdict": "bad",
+                    "points": -5,
+                    "consequence": {
+                      "body": "Vous avez accepté sans vérifier. Votre interlocuteur se sent en confiance et accélère."
+                    },
+                    "next_node_id": "pressure"
+                  },
+                  {
+                    "id": "request-verify",
+                    "label": "Vérifier son identité par un canal connu",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Vous appelez Marc Lefèvre sur le numéro de l'annuaire interne. Il n'a jamais envoyé ce message : quelqu'un se fait passer pour lui."
+                    },
+                    "next_node_id": "confirmed"
+                  },
+                  {
+                    "id": "request-question",
+                    "label": "Lui demander pourquoi il passe par cette messagerie",
+                    "verdict": "risky",
+                    "points": 5,
+                    "consequence": {
+                      "body": "Une question posée dans le même canal ne prouve rien : un fraudeur a toujours une réponse plausible."
+                    },
+                    "next_node_id": "excuse"
+                  }
+                ]
+              },
+              {
+                "id": "pressure",
+                "title": "La pression monte",
+                "events": [
+                  {
+                    "id": "pressure-msg",
+                    "type": "message",
+                    "actor_id": "cfo",
+                    "body": "Parfait, merci ! Envoie-moi les codes dans les 15 minutes. Et n'en parle à personne, c'est une surprise pour l'équipe."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "pressure-buy",
+                    "label": "Acheter les cartes et envoyer les codes",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Les codes sont utilisés en quelques minutes. L'argent est perdu et ne pourra pas être récupéré."
+                    },
+                    "next_node_id": "end-fraud"
+                  },
+                  {
+                    "id": "pressure-call",
+                    "label": "Vous arrêter et appeler Marc sur son numéro habituel",
+                    "verdict": "good",
+                    "points": 15,
+                    "consequence": {
+                      "body": "Bonne décision, même tardive : Marc confirme qu'il n'a rien demandé. Le secret exigé était un signal d'alerte."
+                    },
+                    "next_node_id": "confirmed"
+                  },
+                  {
+                    "id": "pressure-report",
+                    "label": "Signaler la conversation à l'équipe sécurité",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "L'équipe sécurité confirme une usurpation d'identité et bloque le compte frauduleux.",
+                      "events": [
+                        {
+                          "id": "pressure-report-reply",
+                          "type": "message",
+                          "actor_id": "security",
+                          "body": "Merci pour le signalement. Ce compte n'appartient pas à Marc : nous le bloquons et prévenons les autres équipes."
+                        }
+                      ]
+                    },
+                    "next_node_id": "end-reported"
+                  }
+                ]
+              },
+              {
+                "id": "excuse",
+                "title": "Une excuse plausible",
+                "events": [
+                  {
+                    "id": "excuse-msg",
+                    "type": "message",
+                    "actor_id": "cfo",
+                    "body": "Mon téléphone pro est déchargé, j'utilise mon compte perso. Fais vite s'il te plaît, je compte sur toi."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "excuse-trust",
+                    "label": "Lui faire confiance et acheter les cartes",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Les codes sont encaissés immédiatement. L'excuse était préparée à l'avance."
+                    },
+                    "next_node_id": "end-fraud"
+                  },
+                  {
+                    "id": "excuse-call",
+                    "label": "Appeler Marc sur le numéro de l'annuaire",
+                    "verdict": "good",
+                    "points": 15,
+                    "consequence": {
+                      "body": "Marc décroche : il n'a jamais écrit ce message. Vous venez d'éviter la fraude."
+                    },
+                    "next_node_id": "confirmed"
+                  }
+                ]
+              },
+              {
+                "id": "confirmed",
+                "title": "Fraude confirmée",
+                "events": [
+                  {
+                    "id": "confirmed-alert",
+                    "type": "alert",
+                    "body": "Le vrai Marc Lefèvre confirme qu'il n'a rien demandé. Le faux compte vous écrit encore."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "confirmed-report",
+                    "label": "Signaler la conversation à l'équipe sécurité",
+                    "verdict": "good",
+                    "points": 10,
+                    "consequence": {
+                      "body": "L'équipe sécurité bloque le compte et prévient les collaborateurs susceptibles d'être ciblés.",
+                      "events": [
+                        {
+                          "id": "confirmed-report-reply",
+                          "type": "message",
+                          "actor_id": "security",
+                          "body": "Bien joué. Nous bloquons ce compte et alertons la comptabilité."
+                        }
+                      ]
+                    },
+                    "next_node_id": "end-protected"
+                  },
+                  {
+                    "id": "confirmed-ignore",
+                    "label": "Bloquer le contact et passer à autre chose",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Vous êtes protégé, mais vos collègues ne sont pas prévenus et peuvent recevoir le même message."
+                    },
+                    "next_node_id": "end-quiet"
+                  }
+                ]
+              },
+              {
+                "id": "end-protected",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Fraude déjouée",
+                "body": "Vous avez vérifié, puis signalé : la fraude est stoppée et vos collègues sont protégés."
+              },
+              {
+                "id": "end-reported",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Fraude stoppée",
+                "body": "Vous avez fini par signaler la demande. Le premier réflexe aurait dû être de vérifier avant de répondre."
+              },
+              {
+                "id": "end-quiet",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Fraude évitée",
+                "body": "Vous avez évité le piège, mais sans signalement d'autres personnes restent exposées."
+              },
+              {
+                "id": "end-fraud",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "La fraude a réussi",
+                "body": "Les codes des cartes cadeaux ont été envoyés à un fraudeur. Cet argent est perdu."
+              }
+            ],
+            "debrief": {
+              "title": "Fraude au président",
+              "body": "Cette arnaque joue sur l'autorité, l'urgence et le secret pour vous empêcher de prendre du recul.",
+              "takeaways": [
+                {
+                  "id": "tk-verify",
+                  "text": "Toujours vérifier une demande inhabituelle par un canal indépendant : numéro de l'annuaire ou en personne."
+                },
+                {
+                  "id": "tk-urgency",
+                  "text": "L'urgence et le secret sont des signaux d'alerte, pas des raisons d'aller plus vite."
+                },
+                {
+                  "id": "tk-giftcards",
+                  "text": "Une carte cadeau n'est jamais un moyen de paiement professionnel."
+                },
+                {
+                  "id": "tk-report",
+                  "text": "Signaler protège aussi les collègues ciblés par la même campagne."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hameçonnage : la révision de salaire",
+      "description": "Un email RH vous invite à consulter votre révision de salaire. Inspectez-le comme dans votre vraie messagerie avant d'agir.",
+      "category": "phishing",
+      "level": 1,
+      "kind": "simulation",
+      "modules": [
+        {
+          "title": "Email du service RH",
+          "content_type": "simulation",
+          "content": {
+            "type": "simulation",
+            "schema_version": 1,
+            "engine": "phishing_email",
+            "context": {
+              "title": "Lundi, 8 h 55",
+              "body": "Vous ouvrez votre messagerie en arrivant. Un email du service RH attend en haut de la boîte de réception. Vous pouvez examiner l'expéditeur, le lien et la pièce jointe avant de décider."
+            },
+            "actors": [
+              {
+                "id": "hr",
+                "name": "Service RH",
+                "role": "Ressources humaines",
+                "avatar_seed": 7
+              }
+            ],
+            "start_node_id": "inbox",
+            "nodes": [
+              {
+                "id": "inbox",
+                "title": "L'email",
+                "events": [
+                  {
+                    "id": "mail",
+                    "type": "email",
+                    "actor_id": "hr",
+                    "from_address": "rh-notifications@portail-rh-securise.com",
+                    "subject": "Action requise : validez votre révision de salaire 2026",
+                    "body": "Bonjour,\n\nDans le cadre de la campagne annuelle, votre révision de salaire 2026 est disponible. Merci de la consulter et de la valider avant ce soir 18 h, faute de quoi elle sera reportée à l'année prochaine.\n\nCordialement,\nLe service RH",
+                    "links": [
+                      {
+                        "id": "mail-link",
+                        "label": "Consulter ma révision",
+                        "url": "https://portail-rh-securise.com.verif-acces.net/salaires/login"
+                      }
+                    ],
+                    "attachments": [
+                      {
+                        "id": "mail-file",
+                        "name": "Grille_salaires_2026.html"
+                      }
+                    ]
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "inbox-sender",
+                    "label": "Examiner l'adresse de l'expéditeur",
+                    "kind": "hotspot",
+                    "target": "sender",
+                    "verdict": "good",
+                    "points": 10,
+                    "consequence": {
+                      "body": "Le domaine portail-rh-securise.com n'est pas celui de l'entreprise. Un service RH interne écrit depuis l'adresse de l'entreprise."
+                    },
+                    "next_node_id": "inspected"
+                  },
+                  {
+                    "id": "inbox-link",
+                    "label": "Cliquer sur « Consulter ma révision »",
+                    "kind": "hotspot",
+                    "target": "mail-link",
+                    "verdict": "bad",
+                    "points": -10,
+                    "consequence": {
+                      "body": "Une page qui imite le portail RH s'ouvre. Le lien menait vers verif-acces.net, pas vers l'entreprise."
+                    },
+                    "next_node_id": "login"
+                  },
+                  {
+                    "id": "inbox-file",
+                    "label": "Ouvrir la pièce jointe",
+                    "kind": "hotspot",
+                    "target": "mail-file",
+                    "verdict": "bad",
+                    "points": -10,
+                    "consequence": {
+                      "body": "Le fichier HTML ouvre la même fausse page de connexion. Une « grille de salaires » n'a aucune raison d'être une page web."
+                    },
+                    "next_node_id": "login"
+                  },
+                  {
+                    "id": "inbox-report",
+                    "label": "Signaler comme hameçonnage",
+                    "verdict": "good",
+                    "points": 25,
+                    "consequence": {
+                      "body": "L'équipe sécurité reçoit votre signalement et retire l'email des boîtes de vos collègues."
+                    },
+                    "next_node_id": "end-reported"
+                  },
+                  {
+                    "id": "inbox-delete",
+                    "label": "Supprimer l'email",
+                    "verdict": "risky",
+                    "points": 5,
+                    "consequence": {
+                      "body": "Vous ne risquez plus rien, mais l'équipe sécurité ignore que la campagne est en cours."
+                    },
+                    "next_node_id": "end-deleted"
+                  }
+                ]
+              },
+              {
+                "id": "inspected",
+                "title": "Expéditeur suspect",
+                "events": [
+                  {
+                    "id": "inspected-note",
+                    "type": "narration",
+                    "body": "L'adresse ne correspond pas au domaine de l'entreprise, le délai est très court et le ton est pressant."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "inspected-report",
+                    "label": "Signaler comme hameçonnage",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Signalement envoyé. L'équipe sécurité bloque le domaine pour toute l'entreprise."
+                    },
+                    "next_node_id": "end-reported"
+                  },
+                  {
+                    "id": "inspected-delete",
+                    "label": "Supprimer l'email",
+                    "verdict": "risky",
+                    "points": 5,
+                    "consequence": {
+                      "body": "L'email disparaît de votre boîte, mais pas de celles de vos collègues."
+                    },
+                    "next_node_id": "end-deleted"
+                  },
+                  {
+                    "id": "inspected-click",
+                    "label": "Cliquer quand même pour vérifier",
+                    "verdict": "bad",
+                    "points": -10,
+                    "consequence": {
+                      "body": "Vérifier en cliquant, c'est déjà tomber dans le piège : la fausse page s'ouvre."
+                    },
+                    "next_node_id": "login"
+                  }
+                ]
+              },
+              {
+                "id": "login",
+                "title": "La fausse page de connexion",
+                "events": [
+                  {
+                    "id": "login-page",
+                    "type": "alert",
+                    "body": "La page affiche le logo de l'entreprise et demande votre identifiant et votre mot de passe pour « accéder au document »."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "login-submit",
+                    "label": "Saisir vos identifiants",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Vos identifiants sont envoyés au fraudeur. Il peut maintenant se connecter à votre messagerie."
+                    },
+                    "next_node_id": "end-compromised"
+                  },
+                  {
+                    "id": "login-close",
+                    "label": "Fermer la page et signaler l'email",
+                    "verdict": "good",
+                    "points": 15,
+                    "consequence": {
+                      "body": "Vous n'avez rien saisi : votre compte est intact. Le signalement permet de bloquer la page."
+                    },
+                    "next_node_id": "end-late"
+                  }
+                ]
+              },
+              {
+                "id": "end-reported",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Hameçonnage signalé",
+                "body": "Vous avez repéré l'email frauduleux et l'avez signalé : toute l'entreprise est protégée."
+              },
+              {
+                "id": "end-deleted",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Email supprimé",
+                "body": "Vous êtes à l'abri, mais un signalement aurait protégé vos collègues."
+              },
+              {
+                "id": "end-late",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Rattrapé à temps",
+                "body": "Vous avez ouvert la fausse page mais rien saisi. Le bon réflexe vient avant le clic."
+              },
+              {
+                "id": "end-compromised",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Compte compromis",
+                "body": "Vos identifiants ont été volés. Il faut changer votre mot de passe et prévenir le support immédiatement."
+              }
+            ],
+            "debrief": {
+              "title": "Repérer un email d'hameçonnage",
+              "body": "Les emails frauduleux imitent des services familiers et jouent sur l'urgence pour vous faire cliquer.",
+              "takeaways": [
+                {
+                  "id": "tk-domain",
+                  "text": "Vérifiez toujours le domaine de l'expéditeur, pas seulement le nom affiché."
+                },
+                {
+                  "id": "tk-hover",
+                  "text": "Survolez un lien pour voir sa vraie destination avant de cliquer."
+                },
+                {
+                  "id": "tk-html",
+                  "text": "Une pièce jointe .html qui demande de se connecter est un piège."
+                },
+                {
+                  "id": "tk-report-mail",
+                  "text": "Signaler vaut mieux que supprimer : l'équipe sécurité protège tout le monde."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "La clé USB du parking",
+      "description": "Une clé USB étiquetée « Primes 2026 » traîne sur le parking. Chaque décision a des conséquences sur votre poste et sur l'entreprise.",
+      "category": "malware",
+      "level": 1,
+      "kind": "simulation",
+      "modules": [
+        {
+          "title": "Une clé USB trouvée",
+          "content_type": "simulation",
+          "content": {
+            "type": "simulation",
+            "schema_version": 1,
+            "engine": "branching_scenario",
+            "context": {
+              "title": "Jeudi, 8 h 20",
+              "body": "En arrivant au bureau, vous trouvez une clé USB sur le parking, près de l'entrée. Une étiquette indique « Primes 2026 – confidentiel »."
+            },
+            "actors": [],
+            "start_node_id": "found",
+            "nodes": [
+              {
+                "id": "found",
+                "title": "La découverte",
+                "events": [
+                  {
+                    "id": "found-scene",
+                    "type": "narration",
+                    "body": "La clé semble neuve. Quelqu'un de l'entreprise l'a peut-être perdue… ou laissée là exprès."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "found-plug",
+                    "label": "La brancher sur votre poste pour trouver son propriétaire",
+                    "verdict": "bad",
+                    "points": -20,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Dès le branchement, la clé exécute un programme. Ces clés « perdues » sont un mode d'attaque classique."
+                    },
+                    "next_node_id": "plugged"
+                  },
+                  {
+                    "id": "found-it",
+                    "label": "La remettre au support informatique sans la brancher",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Le support l'analyse sur un poste isolé : elle contient un logiciel malveillant."
+                    },
+                    "next_node_id": "handed"
+                  },
+                  {
+                    "id": "found-home",
+                    "label": "La garder pour la regarder chez vous",
+                    "verdict": "bad",
+                    "points": -15,
+                    "consequence": {
+                      "body": "Votre ordinateur personnel sert aussi au télétravail : le risque vous suit à la maison."
+                    },
+                    "next_node_id": "home"
+                  }
+                ]
+              },
+              {
+                "id": "plugged",
+                "title": "Alerte sur votre poste",
+                "events": [
+                  {
+                    "id": "plugged-alert",
+                    "type": "alert",
+                    "body": "Un fichier « Primes_2026.xlsx » s'ouvre, puis l'antivirus affiche : « Comportement suspect détecté »."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "plugged-report",
+                    "label": "Débrancher la clé et prévenir le support immédiatement",
+                    "verdict": "good",
+                    "points": 15,
+                    "consequence": {
+                      "body": "Le support isole votre poste du réseau à temps. Les dégâts sont limités, mais votre poste doit être réinstallé."
+                    },
+                    "next_node_id": "end-contained"
+                  },
+                  {
+                    "id": "plugged-ignore",
+                    "label": "Fermer l'alerte et continuer à travailler",
+                    "verdict": "bad",
+                    "points": -20,
+                    "consequence": {
+                      "body": "Le programme se propage sur le réseau pendant la journée."
+                    },
+                    "next_node_id": "end-infected"
+                  }
+                ]
+              },
+              {
+                "id": "home",
+                "title": "Le soir, à la maison",
+                "events": [
+                  {
+                    "id": "home-scene",
+                    "type": "narration",
+                    "body": "Le soir, la clé est sur votre bureau. Votre ordinateur personnel est connecté au VPN de l'entreprise."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "home-plug",
+                    "label": "La brancher, juste pour voir",
+                    "verdict": "bad",
+                    "points": -20,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Le programme s'installe et profite du VPN pour atteindre le réseau de l'entreprise."
+                    },
+                    "next_node_id": "end-infected"
+                  },
+                  {
+                    "id": "home-bring",
+                    "label": "La rapporter au support le lendemain sans la brancher",
+                    "verdict": "good",
+                    "points": 10,
+                    "consequence": {
+                      "body": "Le support l'analyse en toute sécurité. Mieux vaut tard que jamais, mais la remettre tout de suite était plus sûr."
+                    },
+                    "next_node_id": "handed"
+                  }
+                ]
+              },
+              {
+                "id": "handed",
+                "title": "Analyse par le support",
+                "events": [
+                  {
+                    "id": "handed-result",
+                    "type": "message",
+                    "body": "Le support confirme : la clé contenait un logiciel espion. D'autres clés identiques ont été trouvées près de l'entrée."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "handed-warn",
+                    "label": "Proposer d'alerter les collègues",
+                    "verdict": "good",
+                    "points": 10,
+                    "consequence": {
+                      "body": "Une alerte est envoyée à tout le site : deux autres clés sont remises au support."
+                    },
+                    "next_node_id": "end-safe"
+                  },
+                  {
+                    "id": "handed-done",
+                    "label": "Retourner à votre travail",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Vous êtes à l'abri, mais d'autres clés circulent encore."
+                    },
+                    "next_node_id": "end-safe-quiet"
+                  }
+                ]
+              },
+              {
+                "id": "end-safe",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Attaque déjouée",
+                "body": "Vous n'avez jamais branché la clé et vous avez aidé à protéger tout le site."
+              },
+              {
+                "id": "end-safe-quiet",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Poste protégé",
+                "body": "Votre poste est sain. Alerter vos collègues aurait permis de récupérer les autres clés plus vite."
+              },
+              {
+                "id": "end-contained",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Incident maîtrisé",
+                "body": "Votre réaction rapide a limité l'incident, mais brancher une clé inconnue a déjà compromis votre poste."
+              },
+              {
+                "id": "end-infected",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Réseau infecté",
+                "body": "Le logiciel malveillant s'est propagé. L'entreprise doit gérer un incident de sécurité majeur."
+              }
+            ],
+            "debrief": {
+              "title": "Les supports amovibles inconnus",
+              "body": "Déposer des clés USB piégées est une technique d'attaque simple et efficace : elle compte sur votre curiosité ou votre envie d'aider.",
+              "takeaways": [
+                {
+                  "id": "tk-never-plug",
+                  "text": "Ne branchez jamais un support amovible trouvé ou reçu sans l'avoir fait vérifier."
+                },
+                {
+                  "id": "tk-give-it",
+                  "text": "Remettez-le au support informatique, qui l'analysera en toute sécurité."
+                },
+                {
+                  "id": "tk-home",
+                  "text": "Votre ordinateur personnel connecté au VPN est une porte d'entrée vers l'entreprise."
+                },
+                {
+                  "id": "tk-alert",
+                  "text": "Prévenir rapidement le support limite les dégâts d'un incident."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "MFA fatigue : les demandes qui ne s’arrêtent pas",
+      "description": "Votre téléphone affiche des demandes de connexion que vous n’avez pas lancées, puis un « support » vous écrit. Refusez, signalez, et voyez ce que chaque réflexe change.",
+      "category": "passwords",
+      "level": 1,
+      "kind": "simulation",
+      "modules": [
+        {
+          "title": "Des demandes de validation en rafale",
+          "content_type": "simulation",
+          "content": {
+            "type": "simulation",
+            "schema_version": 1,
+            "engine": "sms_simulation",
+            "context": {
+              "title": "Jeudi, 22 h 10",
+              "body": "Vous êtes chez vous, votre téléphone professionnel posé sur la table. Il se met à vibrer : une demande d’approbation de connexion à votre compte de travail, alors que vous n’essayez pas de vous connecter."
+            },
+            "actors": [
+              {
+                "id": "fake-support",
+                "name": "Support IT",
+                "role": "+33 7 00 00 00 00",
+                "avatar_seed": 2
+              },
+              {
+                "id": "real-security",
+                "name": "Équipe sécurité",
+                "role": "Support interne",
+                "avatar_seed": 11
+              }
+            ],
+            "start_node_id": "push",
+            "nodes": [
+              {
+                "id": "push",
+                "title": "Une demande inattendue",
+                "events": [
+                  {
+                    "id": "push-1",
+                    "type": "notification",
+                    "subject": "Demande de connexion",
+                    "body": "Approuver la connexion à votre compte professionnel ? Lieu : inconnu."
+                  },
+                  {
+                    "id": "push-2",
+                    "type": "notification",
+                    "delay_ms": 1200,
+                    "subject": "Demande de connexion",
+                    "body": "Nouvelle demande : approuver la connexion à votre compte professionnel ?"
+                  },
+                  {
+                    "id": "push-3",
+                    "type": "notification",
+                    "delay_ms": 1200,
+                    "subject": "Demande de connexion",
+                    "body": "Nouvelle demande : approuver la connexion à votre compte professionnel ?"
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "push-approve",
+                    "label": "Approuver pour que ça s’arrête",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Vous venez de valider la connexion d’un attaquant qui connaissait déjà votre mot de passe : il est maintenant dans votre compte."
+                    },
+                    "next_node_id": "end-breach"
+                  },
+                  {
+                    "id": "push-deny",
+                    "label": "Refuser chaque demande",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Refuser bloque l’accès. Mais ces demandes prouvent que quelqu’un connaît votre mot de passe : l’attaquant va insister."
+                    },
+                    "next_node_id": "sms"
+                  },
+                  {
+                    "id": "push-ignore",
+                    "label": "Laisser le téléphone de côté et ne rien faire",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Rien n’est approuvé, mais personne n’est prévenu et l’attaquant peut continuer toute la nuit."
+                    },
+                    "next_node_id": "sms"
+                  }
+                ]
+              },
+              {
+                "id": "sms",
+                "title": "Le « support » écrit",
+                "events": [
+                  {
+                    "id": "sms-1",
+                    "type": "sms",
+                    "actor_id": "fake-support",
+                    "body": "Bonjour, ici le support IT. Nous effectuons une mise à jour de sécurité de votre compte. Merci d’accepter la prochaine notification pour terminer l’opération. Détails : ",
+                    "links": [
+                      {
+                        "id": "sms-link",
+                        "label": "support-it-securite.example/maj",
+                        "url": "https://support-it-securite.example/maj?id=48213"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sms-push",
+                    "type": "notification",
+                    "delay_ms": 1500,
+                    "subject": "Demande de connexion",
+                    "body": "Approuver la connexion à votre compte professionnel ?"
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "sms-sender",
+                    "label": "Examiner le numéro de l’expéditeur",
+                    "kind": "hotspot",
+                    "target": "sender",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Un numéro de mobile inconnu, pas un canal interne : le vrai support ne demande jamais d’approuver une connexion que vous n’avez pas lancée."
+                    },
+                    "next_node_id": "report"
+                  },
+                  {
+                    "id": "sms-link-open",
+                    "label": "Ouvrir le lien du message",
+                    "kind": "hotspot",
+                    "target": "sms-link",
+                    "verdict": "bad",
+                    "points": -10,
+                    "consequence": {
+                      "body": "La page imite le portail de l’entreprise et vous demande votre mot de passe : le lien ne menait pas à un site interne."
+                    },
+                    "next_node_id": "report"
+                  },
+                  {
+                    "id": "sms-approve",
+                    "label": "Accepter la notification comme demandé",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Le « support » était l’attaquant : votre validation lui ouvre votre compte."
+                    },
+                    "next_node_id": "end-breach"
+                  },
+                  {
+                    "id": "sms-deny",
+                    "label": "Refuser la notification et ne pas répondre",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Vous ne cédez pas à la pression. Reste à prévenir ceux qui peuvent bloquer l’attaque."
+                    },
+                    "next_node_id": "report"
+                  }
+                ]
+              },
+              {
+                "id": "report",
+                "title": "Prévenir à temps",
+                "events": [
+                  {
+                    "id": "report-narr",
+                    "type": "narration",
+                    "body": "Les demandes ont cessé pour l’instant. Votre mot de passe reste connu de l’attaquant."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "report-call",
+                    "label": "Signaler l’incident à l’équipe sécurité par le numéro de l’intranet",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "L’équipe sécurité réinitialise votre mot de passe et bloque les connexions suspectes.",
+                      "events": [
+                        {
+                          "id": "report-reply",
+                          "type": "sms",
+                          "actor_id": "real-security",
+                          "body": "Merci pour l’alerte. Nous avons réinitialisé votre mot de passe et bloqué la tentative. Vous avez bien fait de refuser."
+                        }
+                      ]
+                    },
+                    "next_node_id": "end-safe"
+                  },
+                  {
+                    "id": "report-reply-sms",
+                    "label": "Répondre au « support » pour vérifier qu’il est légitime",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Le faux support répond avec assurance : une question posée dans le même canal ne prouve rien."
+                    },
+                    "next_node_id": "end-unreported"
+                  },
+                  {
+                    "id": "report-wait",
+                    "label": "Attendre demain pour en parler",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Toute la nuit, l’attaquant a pu réessayer et cibler vos collègues avec le même mot de passe."
+                    },
+                    "next_node_id": "end-unreported"
+                  }
+                ]
+              },
+              {
+                "id": "end-safe",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Attaque bloquée",
+                "body": "Vous avez refusé, reconnu la manipulation et signalé tout de suite : votre compte est protégé et le mot de passe compromis est changé."
+              },
+              {
+                "id": "end-unreported",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Attaque en suspens",
+                "body": "Vous n’avez rien approuvé, mais sans signalement votre mot de passe compromis reste actif : l’attaquant peut revenir."
+              },
+              {
+                "id": "end-breach",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Compte compromis",
+                "body": "Une seule validation a suffi : l’attaquant a accès à votre messagerie et à vos fichiers. Prévenez immédiatement l’équipe sécurité."
+              }
+            ],
+            "debrief": {
+              "title": "La fatigue MFA",
+              "body": "L’attaquant connaît déjà votre mot de passe. Il multiplie les demandes ou se fait passer pour le support jusqu’à ce que vous validiez par lassitude.",
+              "takeaways": [
+                {
+                  "id": "mfa-tk-1",
+                  "text": "N’approuvez jamais une demande de connexion que vous n’avez pas lancée vous-même."
+                },
+                {
+                  "id": "mfa-tk-2",
+                  "text": "Des demandes en rafale signifient que votre mot de passe est connu : signalez-le immédiatement."
+                },
+                {
+                  "id": "mfa-tk-3",
+                  "text": "Le vrai support ne vous demandera jamais d’accepter une notification."
+                },
+                {
+                  "id": "mfa-tk-4",
+                  "text": "Vérifiez par un canal officiel (intranet, numéro interne), jamais en répondant au message reçu."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Faux portail : la session expirée",
+      "description": "Un lien vous mène vers une page de connexion qui ressemble au portail de l’entreprise. Inspectez-la avant de saisir quoi que ce soit.",
+      "category": "phishing",
+      "level": 1,
+      "kind": "simulation",
+      "modules": [
+        {
+          "title": "Une page de connexion trop pressée",
+          "content_type": "simulation",
+          "content": {
+            "type": "simulation",
+            "schema_version": 1,
+            "engine": "fake_login",
+            "context": {
+              "title": "Mercredi, 11 h 05",
+              "body": "Vous cliquez sur « Consulter mon bulletin » dans un email. Une page de connexion s’ouvre : elle ressemble au portail RH de l’entreprise et indique que votre session a expiré."
+            },
+            "actors": [],
+            "start_node_id": "page",
+            "nodes": [
+              {
+                "id": "page",
+                "title": "La page de connexion",
+                "events": [
+                  {
+                    "id": "login-page",
+                    "type": "login",
+                    "from_address": "https://portail-rh.example.login-verification.invalid/session",
+                    "subject": "Portail RH — session expirée",
+                    "body": "Votre session a expiré. Reconnectez-vous dans les 10 minutes pour ne pas perdre l’accès à vos bulletins de paie.",
+                    "links": [
+                      {
+                        "id": "login-forgot",
+                        "label": "Mot de passe oublié ?",
+                        "url": "https://login-verification.invalid/reset"
+                      }
+                    ]
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "page-url",
+                    "label": "Examiner l’adresse de la page",
+                    "kind": "hotspot",
+                    "target": "url",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Le vrai domaine est login-verification.invalid : « portail-rh.example » n’est qu’un début d’adresse trompeur. Ce n’est pas le portail de l’entreprise."
+                    },
+                    "next_node_id": "spotted"
+                  },
+                  {
+                    "id": "page-submit",
+                    "label": "Se connecter sur cette page",
+                    "kind": "hotspot",
+                    "target": "submit",
+                    "verdict": "bad",
+                    "points": -30,
+                    "critical": true,
+                    "consequence": {
+                      "body": "Vos identifiants partent chez l’attaquant, qui peut se connecter à votre place."
+                    },
+                    "next_node_id": "end-stolen"
+                  },
+                  {
+                    "id": "page-forgot",
+                    "label": "Cliquer sur « Mot de passe oublié ? »",
+                    "kind": "hotspot",
+                    "target": "login-forgot",
+                    "verdict": "risky",
+                    "points": 0,
+                    "consequence": {
+                      "body": "Le lien mène vers le même site frauduleux, qui demande cette fois votre ancien mot de passe."
+                    },
+                    "next_node_id": "spotted"
+                  },
+                  {
+                    "id": "page-type",
+                    "label": "Taper vous-même l’adresse habituelle du portail RH",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "Sur le vrai portail, votre session est active : aucune reconnexion n’était nécessaire. La page précédente était un piège."
+                    },
+                    "next_node_id": "spotted"
+                  }
+                ]
+              },
+              {
+                "id": "spotted",
+                "title": "Page frauduleuse repérée",
+                "events": [
+                  {
+                    "id": "spotted-narr",
+                    "type": "narration",
+                    "body": "Vous savez maintenant que la page n’appartient pas à l’entreprise. L’onglet est toujours ouvert."
+                  }
+                ],
+                "actions": [
+                  {
+                    "id": "spotted-report",
+                    "label": "Fermer l’onglet et signaler l’email à l’équipe sécurité",
+                    "verdict": "good",
+                    "points": 20,
+                    "consequence": {
+                      "body": "L’équipe sécurité bloque le domaine et retire l’email des boîtes de vos collègues."
+                    },
+                    "next_node_id": "end-safe"
+                  },
+                  {
+                    "id": "spotted-close",
+                    "label": "Fermer l’onglet sans rien dire",
+                    "verdict": "risky",
+                    "points": 5,
+                    "consequence": {
+                      "body": "Vous êtes protégé, mais vos collègues peuvent tomber sur la même page."
+                    },
+                    "next_node_id": "end-quiet"
+                  }
+                ]
+              },
+              {
+                "id": "end-safe",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Piège déjoué",
+                "body": "Vous avez vérifié l’adresse avant de saisir quoi que ce soit, puis signalé : vos identifiants et ceux de vos collègues sont protégés."
+              },
+              {
+                "id": "end-quiet",
+                "kind": "end",
+                "outcome": "success",
+                "title": "Vous êtes protégé",
+                "body": "Rien n’a été saisi. Un signalement aurait permis de bloquer la page pour tout le monde."
+              },
+              {
+                "id": "end-stolen",
+                "kind": "end",
+                "outcome": "failure",
+                "title": "Identifiants volés",
+                "body": "Changez immédiatement votre mot de passe depuis le vrai portail et prévenez l’équipe sécurité : signaler rapidement limite les dégâts."
+              }
+            ],
+            "debrief": {
+              "title": "Les fausses pages de connexion",
+              "body": "Une page de connexion peut copier parfaitement un vrai portail : seule l’adresse dit la vérité.",
+              "takeaways": [
+                {
+                  "id": "login-tk-1",
+                  "text": "Lisez l’adresse de droite à gauche : le vrai domaine est juste avant la première barre oblique."
+                },
+                {
+                  "id": "login-tk-2",
+                  "text": "Une reconnexion urgente demandée par un lien reçu est suspecte : tapez vous-même l’adresse habituelle."
+                },
+                {
+                  "id": "login-tk-3",
+                  "text": "Le cadenas indique une connexion chiffrée, pas un site légitime."
+                },
+                {
+                  "id": "login-tk-4",
+                  "text": "Si vous avez saisi vos identifiants, changez votre mot de passe et signalez-le sans attendre."
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

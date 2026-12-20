@@ -1,0 +1,6 @@
+# Historical false positives (Gitleaks fingerprints), see docs or the security workflow. Each line is a test
+# fixture, never a real secret; the same lines also carry an inline gitleaks:allow with the justification.
+# Fake current password typed in the profile password-change test.
+7954ec7c0ebe9c6453963445bb39ad4b62a8040a:frontend/src/ProfilePage.test.tsx:generic-api-key:51
+# Throwaway JWT signing key of an isolated test database.
+5f7b7f2e4c47a966d2dda7c5a91c717de890ebf2:tests/test_legacy_i18n_columns.py:generic-api-key:16

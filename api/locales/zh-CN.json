@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "您的组织",
+    "invitation": {
+      "subject": "欢迎使用 Waresens",
+      "body": "您好 {name}，\n\n您的 {organization} 账户刚刚在 Waresens 上创建，Waresens 是网络安全意识平台。\n\n请设置您的密码以开始培训：\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "欢迎使用 Waresens",
+      "body": "您好 {name}，\n\n您的 {organization} 管理员账户刚刚在 Waresens 上创建，Waresens 是您的网络安全意识平台。\n\n请设置您的密码以激活账户：\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "重置您的密码",
+      "body": "您好，\n\n您已申请重置您的 Waresens 账户密码。\n\n此链接有效期为 1 小时，且仅可使用一次：\n\n{link}"
+    },
+    "button": {
+      "setPassword": "设置我的密码",
+      "openCourse": "打开培训",
+      "viewTeam": "查看我的团队",
+      "openApp": "打开 Waresens"
+    },
+    "fallbackLink": "如果按钮无法正常工作，请将以下链接复制到浏览器中：",
+    "footer": "Waresens — 网络安全意识平台。",
+    "ignore": "如果您并非此请求的发起人，请忽略此邮件。",
+    "layout": {
+      "tip": "正确做法",
+      "fallback": "如果按钮无法使用，请将以下链接复制到浏览器中：",
+      "signature": "Waresens 团队",
+      "team": "网络安全意识",
+      "footer": "Waresens — 网络安全意识平台。",
+      "preferences": "管理我的电子邮件偏好设置",
+      "badge": {
+        "account": "您的账户",
+        "training": "培训",
+        "team": "您的团队"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "您的证书已可用",
+    "newTraining": "新培训",
+    "trainingReminder": "培训提醒",
+    "overdueTraining": "培训已逾期"
+  },
+  "report": {
+    "title": "培训报告",
+    "completion": "进度：{value}%",
+    "score": "得分：{value}%",
+    "members": "成员：{value}"
+  },
+  "certificate": {
+    "documentTitle": "培训证书 - {course}",
+    "heading": "培训证书",
+    "tagline": "养成一项新的安全习惯。",
+    "awardedTo": "本证书授予",
+    "forCompleting": "以表彰其完成该学习路径",
+    "completionDate": "完成日期",
+    "averageScore": "评估平均得分",
+    "pathReviewed": "学习路径已查看",
+    "footer": "内部安全意识培训 | 学习路径的所有模块均已通过",
+    "disclaimer": "本文件不构成职业认证。"
+  },
+  "capsule": {
+    "kind": {
+      "tip": "小贴士",
+      "news": "安全资讯",
+      "reminder": "提醒"
+    },
+    "readTime": "{minutes} 分钟阅读",
+    "reflex": "正确做法",
+    "reviewCourse": "复习模块",
+    "learnMore": "了解更多",
+    "signature": "{organization} 安全团队",
+    "footer": "您收到由 {organization} 通过 Waresens 发送的这则安全意识内容。",
+    "preferences": "管理我的电子邮件偏好设置",
+    "team": "网络安全意识"
+  },
+  "phishing": {
+    "loading": "正在加载文档…",
+    "continue": "继续",
+    "signInTitle": "登录 — {company}",
+    "signInHint": "请输入您的登录凭据以继续。",
+    "email": "电子邮件地址",
+    "password": "密码",
+    "signIn": "登录",
+    "learnTitle": "这是一次安全意识演练",
+    "learnClicked": "这封电子邮件是由您所在公司组织的一次网络钓鱼模拟。不必担心：没有发生任何严重情况，而这正是学习的好时机。",
+    "learnSubmitted": "这封电子邮件是由您所在公司组织的一次网络钓鱼模拟。您提交了表单：您输入的任何内容都没有被发送或记录。在真实的攻击中，您的凭据会被窃取。",
+    "cluesTitle": "本应引起您警觉的线索",
+    "reflexTitle": "正确的应对方式",
+    "reflex": "如有任何疑问，请勿点击：通过其他渠道（官方网站、同事、支持团队）核实，并举报该邮件。",
+    "courseAssigned": "已为您分配一个简短模块，用于重温正确的应对方式。",
+    "openCourse": "打开模块",
+    "remediationTitle": "已为您分配一个复习模块",
+    "remediationBody": "在完成网络钓鱼演练后，请通过“{course}”重温正确的应对方式。"
+  }
+}

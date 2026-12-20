@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "Ihre Organisation",
+    "invitation": {
+      "subject": "Willkommen bei Waresens",
+      "body": "Hallo {name},\n\nIhr Konto für {organization} wurde soeben auf Waresens erstellt, der Plattform zur Sensibilisierung für Cybersicherheit.\n\nWählen Sie Ihr Passwort, um Ihre Schulung zu beginnen:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Willkommen bei Waresens",
+      "body": "Hallo {name},\n\nIhr Administratorkonto für {organization} wurde soeben auf Waresens erstellt, Ihrer Plattform zur Sensibilisierung für Cybersicherheit.\n\nWählen Sie Ihr Passwort, um Ihr Konto zu aktivieren:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Zurücksetzen Ihres Passworts",
+      "body": "Hallo,\n\nSie haben das Zurücksetzen des Passworts für Ihr Waresens-Konto angefordert.\n\nDieser Link ist eine Stunde gültig und nur einmal verwendbar:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Mein Passwort festlegen",
+      "openCourse": "Schulung öffnen",
+      "viewTeam": "Mein Team ansehen",
+      "openApp": "Waresens öffnen"
+    },
+    "fallbackLink": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
+    "footer": "Waresens — Plattform zur Sensibilisierung für Cybersicherheit.",
+    "ignore": "Wenn Sie diese Anfrage nicht gestellt haben, ignorieren Sie diese E-Mail.",
+    "layout": {
+      "tip": "Der richtige Reflex",
+      "fallback": "Wenn die Schaltfläche nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
+      "signature": "Das Waresens-Team",
+      "team": "Sensibilisierung für Cybersicherheit",
+      "footer": "Waresens — Plattform für Sensibilisierung im Bereich Cybersicherheit.",
+      "preferences": "E-Mail-Präferenzen verwalten",
+      "badge": {
+        "account": "Ihr Konto",
+        "training": "Schulung",
+        "team": "Ihr Team"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "Ihr Zertifikat ist verfügbar",
+    "newTraining": "Neue Schulung",
+    "trainingReminder": "Schulungserinnerung",
+    "overdueTraining": "Überfällige Schulung"
+  },
+  "report": {
+    "title": "Schulungsbericht",
+    "completion": "Fortschritt: {value} %",
+    "score": "Ergebnis: {value} %",
+    "members": "Mitarbeitende: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Schulungszertifikat - {course}",
+    "heading": "SCHULUNGSZERTIFIKAT",
+    "tagline": "Ein neuer Reflex erlernt.",
+    "awardedTo": "Dieses Zertifikat wird verliehen an",
+    "forCompleting": "für den Abschluss des Lernpfads",
+    "completionDate": "Abschlussdatum",
+    "averageScore": "Durchschnittliches Prüfungsergebnis",
+    "pathReviewed": "Lernpfad eingesehen",
+    "footer": "Interne Sensibilisierungsschulung | Alle Module des Lernpfads sind validiert",
+    "disclaimer": "Dieses Dokument stellt keine berufliche Zertifizierung dar."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Tipp",
+      "news": "Sicherheits-News",
+      "reminder": "Erinnerung"
+    },
+    "readTime": "{minutes} Min. Lesezeit",
+    "reflex": "Der richtige Reflex",
+    "reviewCourse": "Modul erneut ansehen",
+    "learnMore": "Mehr erfahren",
+    "signature": "Das Sicherheitsteam von {organization}",
+    "footer": "Sie erhalten diese Sensibilisierungskapsel von {organization} über Waresens.",
+    "preferences": "E-Mail-Präferenzen verwalten",
+    "team": "Sensibilisierung für Cybersicherheit"
+  },
+  "phishing": {
+    "loading": "Dokument wird geladen…",
+    "continue": "Weiter",
+    "signInTitle": "Anmeldung — {company}",
+    "signInHint": "Geben Sie Ihre Anmeldedaten ein, um fortzufahren.",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "signIn": "Anmelden",
+    "learnTitle": "Das war eine Sensibilisierungsübung",
+    "learnClicked": "Diese E-Mail war eine von Ihrem Unternehmen organisierte Phishing-Simulation. Keine Sorge: Es ist nichts Schlimmes passiert, und genau jetzt ist der richtige Moment, daraus zu lernen.",
+    "learnSubmitted": "Diese E-Mail war eine von Ihrem Unternehmen organisierte Phishing-Simulation. Sie haben das Formular abgeschickt: Nichts von dem, was Sie eingegeben haben, wurde gesendet oder gespeichert. Bei einem echten Angriff wären Ihre Anmeldedaten gestohlen worden.",
+    "cluesTitle": "Die Hinweise, die Ihnen hätten auffallen müssen",
+    "reflexTitle": "Das richtige Verhalten",
+    "reflex": "Wenn Sie auch nur den geringsten Zweifel haben, klicken Sie nicht: Prüfen Sie über einen anderen Kanal (offizielle Website, Kollege, Support) nach und melden Sie die Nachricht.",
+    "courseAssigned": "Ein kurzes Modul wurde Ihnen zugewiesen, um die richtigen Verhaltensweisen aufzufrischen.",
+    "openCourse": "Modul öffnen",
+    "remediationTitle": "Ihnen wurde ein Auffrischungsmodul zugewiesen",
+    "remediationBody": "Frischen Sie im Anschluss an die Phishing-Übung mit „{course}“ die richtigen Verhaltensweisen auf."
+  }
+}

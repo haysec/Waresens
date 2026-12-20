@@ -1,0 +1,12 @@
+/* Delivery queue (OutboxPanel) — shared by Settings and the SuperAdmin global queue. */
+.outbox-card{overflow:visible}
+.outbox-provider{display:flex;align-items:flex-start;gap:10px;padding:var(--space-3) 14px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-bg);font-size:13px;line-height:1.5;color:var(--color-text-secondary)}
+.outbox-provider svg{flex-shrink:0;margin-top:1px;color:var(--color-text-muted)}
+.outbox-provider.is-on{border-color:var(--color-success-line);background:var(--color-success-soft)}
+.outbox-provider.is-on svg{color:var(--color-success)}
+.outbox-mail-avatar{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--color-surface-muted);color:var(--color-text-muted)}
+.outbox-date{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.outbox-date strong{font-size:13.5px;font-weight:600}
+.outbox-date small{font-size:12px;color:var(--color-text-muted)}
+.outbox-meta>div{grid-template-columns:100px minmax(0,1fr)}
+.outbox-body{max-height:none;font-family:inherit;font-size:13.5px;line-height:1.7}

@@ -1,0 +1,12 @@
+/* Teams page — card composition only; visuals come from the UI library and tokens. */
+.team-card{display:flex;flex-direction:column;gap:18px}
+.team-card-head{display:flex;align-items:flex-start;gap:var(--space-3)}
+.team-card-title{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;min-width:0}
+.team-card-title h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.3;color:var(--color-text);overflow-wrap:anywhere}
+.team-card-progress{display:flex;flex-direction:column;gap:var(--space-2)}
+.team-card-progress>div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);font-size:12.5px;color:var(--color-text-muted)}
+.team-card-progress b{font-size:14px;font-weight:650;color:var(--color-text);font-variant-numeric:tabular-nums}
+.team-card-managers{display:flex;flex-direction:column;gap:var(--space-2);margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--color-border)}
+.team-card-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--color-text-muted)}
+.team-card-label>b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-pill);background:var(--color-surface-muted);font-size:11px;color:var(--color-text-secondary)}
+.team-members{max-height:320px;overflow-y:auto;padding:2px}

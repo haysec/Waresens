@@ -1,0 +1,66 @@
+{
+  "type": "simulation",
+  "schema_version": 1,
+  "engine": "branching_scenario",
+  "context": {
+    "title": "Contexte",
+    "body": "Décrivez la situation de départ."
+  },
+  "actors": [],
+  "start_node_id": "step-1",
+  "nodes": [
+    {
+      "id": "step-1",
+      "title": "Étape 1",
+      "events": [
+        {
+          "id": "event-1",
+          "type": "narration",
+          "body": "Ce qui se passe."
+        }
+      ],
+      "actions": [
+        {
+          "id": "action-good",
+          "label": "Le bon réflexe",
+          "verdict": "good",
+          "points": 10,
+          "consequence": {
+            "body": "Ce que ce choix provoque."
+          },
+          "next_node_id": "end-success"
+        },
+        {
+          "id": "action-bad",
+          "label": "Le mauvais réflexe",
+          "verdict": "bad",
+          "points": -10,
+          "critical": true,
+          "consequence": {
+            "body": "Ce que ce choix provoque."
+          },
+          "next_node_id": "end-failure"
+        }
+      ]
+    },
+    {
+      "id": "end-success",
+      "kind": "end",
+      "outcome": "success",
+      "title": "Réussite",
+      "body": ""
+    },
+    {
+      "id": "end-failure",
+      "kind": "end",
+      "outcome": "failure",
+      "title": "Échec",
+      "body": ""
+    }
+  ],
+  "debrief": {
+    "title": "À retenir",
+    "body": "",
+    "takeaways": []
+  }
+}

@@ -1,0 +1,98 @@
+.ib-interaction{--ib-bg:var(--surface-2);--ib-panel:var(--surface-3);--ib-line:var(--line-strong);--ib-accent:var(--blue);--ib-accent-bg:var(--blue-bg);--ib-text:var(--text);--ib-muted:var(--muted);color:var(--ib-text);min-width:0;margin:22px 0;overflow-wrap:anywhere}
+.ib-interaction *, .ib-interaction *::before,.ib-interaction *::after{box-sizing:border-box}
+.ib-interaction button{font:inherit;color:inherit;min-width:44px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.ib-interaction button:focus-visible,.ib-tab-panel:focus-visible{outline:3px solid var(--blue);outline-offset:4px;position:relative;z-index:3}
+.ib-interaction button:disabled{cursor:default;opacity:.4}
+.ib-instruction{display:flex;align-items:center;gap:9px;color:var(--ib-muted);font-size:13px;line-height:1.65;margin:0 0 16px}
+.ib-instruction svg{flex-shrink:0;color:var(--ib-accent)}
+.ib-prose{font-size:15px;line-height:1.8;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.ib-prose>*+*{margin-top:14px}.ib-prose p{white-space:pre-line;margin-bottom:0}.ib-prose ul,.ib-prose ol{padding-left:1.3em}.ib-prose li+li{margin-top:8px}.ib-prose h3{font-size:17px;line-height:1.5;margin-bottom:0}.ib-prose strong{font-weight:700;color:var(--text)}
+.ib-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));align-items:start;gap:20px;list-style:none!important;margin:0!important;padding:0!important}.ib-card-grid>li{min-width:0;padding:0;margin:0}
+.ib-flip-card{border:1px solid var(--ib-line);border-radius:16px;background:var(--panel);cursor:pointer;box-shadow:0 1px 2px color-mix(in srgb,var(--text) 4%,transparent),0 14px 34px -14px color-mix(in srgb,#1e3a8a 16%,transparent);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.ib-flip-card:hover{border-color:var(--blue-border);box-shadow:0 14px 34px -10px color-mix(in srgb,var(--ib-accent) 22%,transparent),0 4px 12px color-mix(in srgb,var(--text) 6%,transparent);transform:translateY(-4px)}.ib-flip-card:focus-within{border-color:var(--ib-accent)}
+/* rotationY/scale during the flip are driven by GSAP (see FlipCard), not by a CSS transition. */
+.ib-flip-perspective{perspective:1400px;min-width:0}.ib-flip-rotor{position:relative;transform-style:preserve-3d}
+.ib-flip-face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;min-height:250px;padding:32px 26px;border-radius:16px 16px 0 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow-wrap:anywhere;background:var(--panel)}
+.ib-flip-face:not(.ib-active-face){position:absolute;inset:0;pointer-events:none}.ib-flip-back{transform:rotateY(180deg)}
+.ib-face-meta{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:999px;background:var(--ib-accent-bg);color:var(--ib-accent);font-size:11.5px;font-weight:500}
+.ib-flip-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ib-accent-bg);color:var(--ib-accent)}
+.ib-flip-icon-back{width:40px;height:40px}
+.ib-front-copy{font-size:18px;line-height:1.5;font-weight:600}.ib-face-hint{display:block;color:var(--ib-muted);font-size:12px;font-weight:400}
+.ib-flip-toggle{display:flex;width:100%;gap:8px;align-items:center;justify-content:center;background:transparent;border:0;border-top:1px solid var(--ib-line);padding:14px;border-radius:0 0 16px 16px;font-size:13px!important;font-weight:500!important;color:var(--ib-muted);transition:background-color .18s ease,color .18s ease}
+.ib-flip-toggle:hover{background:var(--ib-accent-bg);color:var(--ib-accent)}
+.ib-flip-toggle svg{transition:transform .3s ease}.ib-flip-toggle:hover svg{transform:rotate(180deg)}
+.is-flipped .ib-flip-toggle{color:var(--ib-accent)}
+.ib-accordion-list{display:grid;gap:12px;overflow-anchor:none}.ib-accordion-item{border:1px solid var(--ib-line);border-radius:16px;background:var(--panel);overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.ib-accordion-item:hover{border-color:var(--blue-border);box-shadow:0 6px 16px color-mix(in srgb,var(--text) 6%,transparent);transform:translateY(-1px)}
+.ib-accordion-item.is-open{border-color:var(--blue-border);box-shadow:0 4px 14px color-mix(in srgb,var(--ib-accent) 10%,transparent)}.ib-accordion-item h3{margin:0}
+.ib-accordion-item h3>button{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;border-radius:15px;background:none;text-align:left;line-height:1.5;font-size:16px;font-weight:600;transition:background-color .18s ease,border-radius .2s ease}
+.ib-accordion-item:hover h3>button{background:color-mix(in srgb,var(--ib-accent) 6%,transparent)}
+.ib-accordion-item.is-open h3>button{background:var(--ib-accent-bg);border-radius:15px 15px 0 0;border-bottom:1px solid var(--ib-line)}
+.ib-item-title{flex:1;min-width:0}
+.ib-item-icon{width:34px;height:34px;border-radius:9px;background:var(--ib-accent-bg);color:var(--ib-accent);display:grid;place-items:center;flex-shrink:0}.ib-item-icon svg{width:17px;height:17px}
+.ib-chevron-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--ib-line);display:grid;place-items:center;flex-shrink:0;color:var(--ib-muted);transition:border-color .2s,color .2s}
+.ib-chevron-btn svg{transition:transform .45s cubic-bezier(.16,1,.3,1);width:15px;height:15px}
+.ib-accordion-item.is-open .ib-chevron-btn{border-color:var(--ib-accent);color:var(--ib-accent);background:var(--panel)}
+.ib-accordion-item.is-open .ib-chevron-btn svg{transform:rotate(180deg)}
+/* No padding on the animated element: at height 0 padding would keep it 48px tall, freezing the first frames of the open. */
+.ib-accordion-panel{overflow:hidden;height:0;background:var(--panel)}.ib-accordion-panel>.ib-prose{padding:24px 28px}.ib-accordion-panel[hidden],.ib-tab-panel[hidden]{display:none}
+.ib-accordion-panel .ib-prose>*+*{margin-top:18px}
+/* The same blue/border tokens as every other block (Accordion, Carousel, Flip cards) — Tabs is the
+   visual reference for the design system, so it must share its colors, not define its own. */
+.ib-tabs-card{background:var(--panel);border:1px solid var(--ib-line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px color-mix(in srgb,var(--text) 4%,transparent),0 14px 34px -14px color-mix(in srgb,#1e3a8a 16%,transparent)}
+.ib-tab-list{position:relative;display:flex;flex-wrap:wrap;gap:6px;min-width:0;padding:10px;border-bottom:1px solid var(--ib-line);background:color-mix(in srgb,var(--ib-accent-bg) 40%,var(--panel))}
+.ib-tab-indicator{position:absolute;top:0;left:0;width:0;height:0;border-radius:11px;background:var(--ib-accent-bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ib-accent) 16%,transparent);z-index:1;pointer-events:none}
+.ib-tab-indicator::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ib-accent)}
+.ib-tab-list>button{position:relative;z-index:2;flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;max-width:100%;padding:14px 18px;border:0;border-radius:11px;background:transparent;font-size:14px;font-weight:500;line-height:1.35;color:var(--ib-muted);transition:background-color .2s ease,color .2s ease,transform .15s ease}
+.ib-tab-list>button[aria-selected=false]:hover{background:color-mix(in srgb,var(--ib-accent) 6%,transparent);color:var(--text)}
+.ib-tab-list>button:active{transform:scale(.97)}
+.ib-tab-list>button[aria-selected=true]{color:var(--ib-accent);font-weight:600}
+.ib-tab-icon{flex-shrink:0;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--surface-2);color:var(--ib-muted);transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.ib-tab-list>button:hover .ib-tab-icon{color:var(--ib-accent);transform:scale(1.06)}
+.ib-tab-list>button[aria-selected=true] .ib-tab-icon{background:var(--panel);color:var(--ib-accent);box-shadow:0 2px 6px color-mix(in srgb,var(--ib-accent) 22%,transparent)}
+.ib-tab-label{min-width:0;text-align:left}
+.ib-tab-panel-wrap{position:relative;min-height:120px;container-type:inline-size}
+.ib-tab-panel{position:absolute;top:0;left:0;right:0;padding:30px 32px 32px;min-width:0}
+.ib-tab-panel[hidden]{display:none}
+.ib-tab-layout{display:grid;gap:24px}
+@container (min-width:600px){.ib-tab-layout{grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:start}}
+.ib-tab-main{min-width:0}
+.ib-tab-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--ib-accent-bg);color:var(--ib-accent);font-size:12px;font-weight:500;letter-spacing:.3px}
+.ib-tab-badge>b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--ib-accent);color:#fff;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.ib-tab-title{margin:14px 0 10px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.3px;color:var(--text)}
+.ib-tab-body{font-weight:400;color:var(--text-secondary)}
+.ib-tab-aside{display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid var(--ib-line);border-radius:14px;background:linear-gradient(160deg,var(--ib-accent-bg),var(--panel) 78%)}
+.ib-tab-art{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:var(--panel);color:var(--ib-accent);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--ib-accent) 50%,transparent)}
+.ib-tab-steps{display:flex;gap:5px}.ib-tab-steps>span{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,var(--ib-accent) 15%,transparent);transition:background-color .3s ease}.ib-tab-steps>span.is-done{background:var(--ib-accent)}
+.ib-tab-aside-label{margin:0;font-size:13px;font-weight:500;line-height:1.5;color:var(--ib-muted)}.ib-tab-aside-label strong{color:var(--text);font-weight:600}
+.ib-tabs .ib-tab-next{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--ib-accent) 25%,transparent);border-radius:10px;background:var(--panel);color:var(--ib-accent);font-size:13px;font-weight:600;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .15s ease}
+.ib-tabs .ib-tab-next svg{flex-shrink:0;transition:transform .2s ease}
+.ib-tabs .ib-tab-next:hover{background:var(--ib-accent);border-color:var(--ib-accent);color:#fff}.ib-tabs .ib-tab-next:hover svg{transform:translateX(3px)}.ib-tabs .ib-tab-next:active{transform:scale(.98)}
+.ib-carousel-stage{touch-action:pan-y pinch-zoom;min-width:0}
+.ib-carousel-slide{padding:28px 30px;border:1px solid var(--ib-line);border-radius:16px;background:var(--panel);box-shadow:0 1px 2px color-mix(in srgb,var(--text) 4%,transparent),0 14px 34px -14px color-mix(in srgb,#1e3a8a 16%,transparent);animation:ib-reveal .22s ease}
+.ib-carousel-title{margin:14px 0 10px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.3px;color:var(--text);overflow-wrap:anywhere}
+.ib-carousel-body{font-weight:400;color:var(--text-secondary)}
+.ib-carousel-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+.ib-arrow{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--ib-line);border-radius:50%;background:var(--ib-panel);color:var(--ib-accent);transition:border-color .2s ease,background-color .2s ease,transform .15s ease,box-shadow .2s ease}
+.ib-arrow:not(:disabled):hover{border-color:var(--ib-accent);background:var(--ib-accent-bg);transform:scale(1.06);box-shadow:0 4px 12px color-mix(in srgb,var(--ib-accent) 22%,transparent)}
+.ib-arrow:not(:disabled):active{transform:scale(.95)}
+.ib-arrow:disabled{color:var(--ib-muted)}
+.ib-carousel-position{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.ib-carousel-position>span{color:var(--ib-muted);font-weight:450}
+.ib-carousel-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:4px 0}.ib-carousel-dots>button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;background:none;border:0;border-radius:50%}.ib-carousel-dots>button>span{display:block;width:7px;height:7px;border-radius:20px;background:var(--muted);transition:width .2s,background .2s}.ib-carousel-dots>button[aria-current=true]>span{width:24px;background:var(--ib-accent)}
+.ib-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes ib-reveal{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.ib-interaction{margin:18px 0}.ib-card-grid{gap:16px}.ib-flip-face{padding:24px 20px;min-height:220px}.ib-flip-icon{width:52px;height:52px}.ib-front-copy{font-size:17px}.ib-prose{font-size:14px;line-height:1.8}.ib-flip-toggle{padding:14px 18px}.ib-accordion-item h3>button{padding:16px;gap:11px;font-size:15px}.ib-accordion-panel>.ib-prose{padding:20px}.ib-tab-list{padding:8px}.ib-tab-list>button{flex:1 1 130px;min-height:50px;padding:10px 12px;gap:8px;font-size:13px}.ib-tab-panel{padding:22px 20px 24px}.ib-tab-title{font-size:19px}.ib-carousel-slide{padding:20px}.ib-carousel-title{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.ib-interaction *,.ib-interaction *::before,.ib-interaction *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Crop only the inactive/outgoing surfaces; the active surface sets natural height. */
+.ib-flip-perspective{overflow:hidden;border-radius:16px 16px 0 0}
+.ib-carousel-stage{position:relative;overflow:hidden;border-radius:16px}
+.ib-carousel-slide.ib-slide-forward{animation:ib-slide-next .36s cubic-bezier(.22,.7,.28,1)}
+.ib-carousel-slide.ib-slide-backward{animation:ib-slide-previous .36s cubic-bezier(.22,.7,.28,1)}
+.ib-carousel-outgoing{position:absolute;inset:0;pointer-events:none}
+.ib-carousel-outgoing.ib-slide-forward{transform:translateX(-100%);animation:ib-slide-out-next .36s cubic-bezier(.22,.7,.28,1)}
+.ib-carousel-outgoing.ib-slide-backward{transform:translateX(100%);animation:ib-slide-out-previous .36s cubic-bezier(.22,.7,.28,1)}
+@keyframes ib-slide-next{from{transform:translateX(100%);opacity:.55}to{transform:translateX(0);opacity:1}}
+@keyframes ib-slide-previous{from{transform:translateX(-100%);opacity:.55}to{transform:translateX(0);opacity:1}}
+@keyframes ib-slide-out-next{from{transform:translateX(0);opacity:1}to{transform:translateX(-100%);opacity:.4}}
+@keyframes ib-slide-out-previous{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:.4}}
+

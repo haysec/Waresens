@@ -1,0 +1,5 @@
+/* Users page — layout details only; visuals come from the UI library and tokens. */
+.users-actions{display:inline-flex;align-items:center;gap:2px}
+.ui-table-row.is-inactive .ui-identity strong,.ui-table-row.is-inactive .ui-identity small{opacity:.6}
+.users-import-report{display:flex;flex-direction:column;gap:10px;background:var(--color-bg);box-shadow:none}
+.users-import-note{display:flex;align-items:center;gap:6px}

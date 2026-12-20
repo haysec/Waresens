@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "courses": [
+    {
+      "title_fr": "Atelier — Des accès sous contrôle",
+      "title_en": "Workshop — Keep your access under control",
+      "description_fr": "Idées reçues à retourner, réponses à explorer, protections à comparer et gestes à enchaîner. Un atelier de 6 à 8 minutes pour choisir les bons réflexes au quotidien.",
+      "description_en": "Turn over common assumptions, explore answers, compare protections and follow practical steps. A 6–8 minute workshop for better everyday decisions.",
+      "category": "passwords",
+      "level": 1,
+      "modules": [
+        {
+          "title_fr": "Explorer, comparer, décider",
+          "title_en": "Explore, compare, decide",
+          "content_type": "learning_blocks",
+          "content": {
+            "type": "learning_blocks",
+            "schema_version": 1,
+            "blocks": [
+              {
+                "id": "access-workshop-intro",
+                "kind": "text",
+                "title_fr": "Votre mission : garder la main sur vos accès",
+                "title_en": "Your mission: stay in control of your access",
+                "body_fr": "Un compte de travail vous est confié. Comment le protéger sans transformer chaque connexion en obstacle ?\n\nExplorez les idées reçues, comparez les protections et préparez les premiers gestes en cas de doute. Terminez par deux décisions concrètes. Comptez **6 à 8 minutes**.\n\nLes situations sont fictives : aucune saisie de mot de passe n’est demandée.",
+                "body_en": "You have been given a work account. How can you protect it without turning every sign-in into an obstacle?\n\nExplore common assumptions, compare protections and prepare your first actions when something seems wrong. Finish with two practical decisions. Allow **6–8 minutes**.\n\nThese are fictional situations: you will not be asked to enter a password."
+              },
+              {
+                "id": "access-workshop-myths",
+                "kind": "flashcards",
+                "title_fr": "Trois idées reçues à retourner",
+                "title_en": "Turn over three common assumptions",
+                "body_fr": "Formulez votre réponse, puis retournez chaque carte pour découvrir l’explication.",
+                "body_en": "Think of your answer, then turn each card over to reveal the explanation.",
+                "cards": [
+                  {
+                    "front_fr": "« Mon mot de passe est complexe : je peux le réutiliser. »",
+                    "front_en": "“My password is complex, so I can reuse it.”",
+                    "back_fr": "**La réutilisation relie vos comptes.** Si un service expose ce secret, les autres comptes qui l’utilisent sont aussi menacés. Préférez un secret généré indépendamment par service.",
+                    "back_en": "**Reuse links your accounts.** If one service exposes that secret, the other accounts using it are also at risk. Prefer a secret generated independently for each service."
+                  },
+                  {
+                    "front_fr": "« Le coffre ne remplit rien : je dois coller mon secret. »",
+                    "front_en": "“The vault fills nothing in, so I should paste my secret.”",
+                    "back_fr": "**Commencez par vérifier.** Un domaine inattendu peut expliquer l’absence de remplissage. Revenez au portail connu au lieu de contourner ce signal.",
+                    "back_en": "**Start by checking.** An unexpected domain may explain missing autofill. Return to the known portal instead of bypassing that warning sign."
+                  },
+                  {
+                    "front_fr": "« Une passkey règle tous les risques. »",
+                    "front_en": "“A passkey solves every risk.”",
+                    "back_fr": "**Elle résiste à certains scénarios de phishing.** Elle n’élimine pas les risques liés à un appareil compromis, à une session ouverte ou à une récupération mal protégée.",
+                    "back_en": "**It resists certain phishing scenarios.** It does not remove risks from a compromised device, an open session or poorly protected recovery."
+                  }
+                ]
+              },
+              {
+                "id": "access-workshop-faq",
+                "kind": "accordion",
+                "title_fr": "Les questions que l’on n’ose pas poser",
+                "title_en": "Questions people hesitate to ask",
+                "body_fr": "Ouvrez les questions qui vous concernent. Chaque réponse propose une action simple.",
+                "body_en": "Open the questions that matter to you. Each answer offers a practical action.",
+                "items": [
+                  {
+                    "id": "faq-forgot",
+                    "title_fr": "J’ai oublié mon accès au coffre.",
+                    "title_en": "I forgot how to access my vault.",
+                    "body_fr": "Passez par la **procédure de récupération approuvée** ou le support connu. Un outil trouvé dans l’urgence peut exposer vos données. Préparez les moyens de récupération avant d’en avoir besoin.",
+                    "body_en": "Use the **approved recovery procedure** or known support channel. A tool found in a hurry may expose your data. Prepare recovery methods before you need them."
+                  },
+                  {
+                    "id": "faq-share",
+                    "title_fr": "Un collègue a besoin du même outil.",
+                    "title_en": "A colleague needs the same tool.",
+                    "body_fr": "Demandez un **accès nominatif** avec les droits nécessaires. Si un partage exceptionnel est autorisé, utilisez le mécanisme prévu et une durée adaptée. N’envoyez pas votre mot de passe personnel par message.",
+                    "body_en": "Request **named access** with the necessary permissions. If an exceptional shared credential is authorised, use the approved mechanism and an appropriate duration. Do not send your personal account password in a message."
+                  },
+                  {
+                    "id": "faq-breach",
+                    "title_fr": "J’ai peut-être saisi un secret sur un faux site.",
+                    "title_en": "I may have entered a secret on a fake site.",
+                    "body_fr": "**Signalez-le rapidement** par un canal connu. Depuis le vrai service, remplacez le secret compromis et ceux réutilisés ailleurs. Suivez les consignes pour les sessions, les appareils et la récupération ; changer un mot de passe ne suffit pas toujours.",
+                    "body_en": "**Report it promptly** through a known channel. From the genuine service, replace the compromised secret and any reused copies. Follow guidance on sessions, devices and recovery; changing a password is not always enough."
+                  }
+                ]
+              },
+              {
+                "id": "access-workshop-compare",
+                "kind": "tabs",
+                "title_fr": "Trois protections, trois rôles",
+                "title_en": "Three protections, three roles",
+                "body_fr": "Comparez ce que chaque protection apporte. Elles peuvent se compléter selon le service et les règles de votre organisation.",
+                "body_en": "Compare what each protection provides. They may complement each other depending on the service and your organisation’s rules.",
+                "items": [
+                  {
+                    "id": "compare-manager",
+                    "title_fr": "Gestionnaire",
+                    "title_en": "Password manager",
+                    "body_fr": "### Son rôle\nGénérer, conserver et retrouver des secrets différents par service.\n\n### Votre réflexe\nUtiliser le coffre approuvé, vérifier le domaine et protéger l’accès au coffre.\n\n### Sa limite\nIl ne garantit pas que chaque demande ou appareil est sûr.",
+                    "body_en": "### Its role\nGenerate, store and retrieve different secrets for each service.\n\n### Your habit\nUse the approved vault, check the domain and protect access to the vault.\n\n### Its limit\nIt does not guarantee that every request or device is safe."
+                  },
+                  {
+                    "id": "compare-mfa",
+                    "title_fr": "MFA",
+                    "title_en": "MFA",
+                    "body_fr": "### Son rôle\nAjouter une vérification qui ne repose pas seulement sur le mot de passe.\n\n### Votre réflexe\nChoisir la méthode autorisée la plus résistante au phishing disponible. Refuser une demande que vous n’avez pas initiée.\n\n### Sa limite\nLes méthodes ne résistent pas toutes aux mêmes attaques.",
+                    "body_en": "### Its role\nAdd a check that does not rely on the password alone.\n\n### Your habit\nChoose the strongest available approved phishing-resistant method. Reject a request you did not initiate.\n\n### Its limit\nDifferent methods resist different attacks."
+                  },
+                  {
+                    "id": "compare-passkey",
+                    "title_fr": "Passkey",
+                    "title_en": "Passkey",
+                    "body_fr": "### Son rôle\nS’authentifier avec une clé liée au service, au lieu de transmettre un mot de passe.\n\n### Votre réflexe\nL’utiliser quand elle est disponible et autorisée, puis préparer sa récupération.\n\n### Sa limite\nVotre appareil, vos sessions et les procédures de secours restent à protéger.",
+                    "body_en": "### Its role\nAuthenticate with a key bound to the service instead of sending a password.\n\n### Your habit\nUse it when available and approved, then prepare recovery.\n\n### Its limit\nYour device, sessions and fallback procedures still need protection."
+                  }
+                ]
+              },
+              {
+                "id": "access-workshop-actions",
+                "kind": "carousel",
+                "title_fr": "Un accès suspect : les premiers réflexes",
+                "title_en": "Suspicious access: your first actions",
+                "body_fr": "Une notification inattendue arrive sur votre téléphone. Parcourez les étapes à votre rythme.",
+                "body_en": "An unexpected notification appears on your phone. Explore the steps at your own pace.",
+                "items": [
+                  {
+                    "id": "action-pause",
+                    "title_fr": "1. Faire une pause",
+                    "title_en": "1. Pause",
+                    "body_fr": "**Vous n’avez pas lancé de connexion ? Ne validez pas.** Refusez la demande inattendue. Ne partagez aucun code avec un interlocuteur qui vous presse.",
+                    "body_en": "**Did you start this sign-in? If not, do not approve it.** Reject the unexpected request. Do not share a code with someone pressuring you."
+                  },
+                  {
+                    "id": "action-verify",
+                    "title_fr": "2. Vérifier par un canal connu",
+                    "title_en": "2. Verify through a known channel",
+                    "body_fr": "Ouvrez votre portail habituel depuis un favori ou contactez le support via l’annuaire. Le lien ou le numéro reçu dans le message ne sert pas de référence indépendante.",
+                    "body_en": "Open your usual portal from a bookmark or contact support through the directory. A link or number supplied in the message is not an independent reference."
+                  },
+                  {
+                    "id": "action-report",
+                    "title_fr": "3. Signaler les faits",
+                    "title_en": "3. Report what happened",
+                    "body_fr": "Décrivez le message reçu, l’heure approximative et les actions réalisées. Ne transmettez pas votre mot de passe ou un code de récupération comme preuve.",
+                    "body_en": "Describe the message, approximate time and actions you took. Do not send a password or recovery code as evidence."
+                  },
+                  {
+                    "id": "action-recover",
+                    "title_fr": "4. Appliquer les consignes",
+                    "title_en": "4. Follow the agreed steps",
+                    "body_fr": "Selon la situation : remplacer un secret compromis, vérifier les sessions et les moyens de récupération, ou faire contrôler un appareil. Suivez la procédure interne et les indications du support.",
+                    "body_en": "Depending on the situation: replace a compromised secret, review sessions and recovery methods, or have a device checked. Follow your internal procedure and support guidance."
+                  }
+                ]
+              },
+              {
+                "id": "access-workshop-question1",
+                "kind": "scenario",
+                "title_fr": "La demande urgente",
+                "title_en": "The urgent request",
+                "body_fr": "Un appelant se présente comme le support. Il vous demande de valider une notification MFA que vous n’avez pas initiée pour « débloquer votre coffre ». Quelle action choisissez-vous ?",
+                "body_en": "A caller claims to be support. They ask you to approve an MFA notification you did not initiate to “unlock your vault”. What do you do?",
+                "choices_fr": [
+                  "Valider une seule fois, puis changer le mot de passe.",
+                  "Refuser la demande et joindre le support par le canal connu.",
+                  "Lire le code à l’appelant pour éviter de cliquer."
+                ],
+                "choices_en": [
+                  "Approve it once, then change the password.",
+                  "Reject the request and contact support through the known channel.",
+                  "Read the code to the caller to avoid clicking."
+                ],
+                "correct_answer": 1,
+                "explanation_fr": "Une validation ou un code peut autoriser une connexion de l’appelant. Refusez, puis vérifiez par un canal indépendant déjà connu et signalez les faits. Le changement du mot de passe après coup ne justifie pas la validation.",
+                "explanation_en": "An approval or code may authorise the caller’s sign-in. Reject it, then verify through an independent known channel and report what happened. Changing the password afterwards does not justify approval."
+              },
+              {
+                "id": "access-workshop-question2",
+                "kind": "mcq_multiple",
+                "title_fr": "Préparer le prochain accès",
+                "title_en": "Prepare your next sign-in",
+                "body_fr": "Quels choix rendent vos accès plus faciles à gérer sans partager vos secrets personnels ? Sélectionnez toutes les bonnes réponses.",
+                "body_en": "Which choices make access easier to manage without sharing your personal secrets? Select every correct answer.",
+                "choices_fr": [
+                  "Un secret indépendant par service dans le coffre approuvé.",
+                  "La même base de mot de passe suivie du nom de chaque outil.",
+                  "Une récupération préparée selon la procédure interne.",
+                  "Des accès nominatifs et des droits adaptés pour les collègues."
+                ],
+                "choices_en": [
+                  "An independent secret for each service in the approved vault.",
+                  "The same password base followed by each tool’s name.",
+                  "Recovery prepared according to your internal procedure.",
+                  "Named access and appropriate permissions for colleagues."
+                ],
+                "correct_answer": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation_fr": "Unicité, récupération préparée et délégation d’accès répondent à des besoins différents. Une variante prévisible du même secret ne remplace pas un secret généré indépendamment.",
+                "explanation_en": "Uniqueness, prepared recovery and delegated access address different needs. A predictable variation of one secret does not replace an independently generated secret."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

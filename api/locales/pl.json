@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "Twoja organizacja",
+    "invitation": {
+      "subject": "Witamy w Waresens",
+      "body": "Dzień dobry {name},\n\nTwoje konto zostało właśnie utworzone dla {organization} w Waresens, platformie do podnoszenia świadomości w zakresie cyberbezpieczeństwa.\n\nUstaw swoje hasło, aby rozpocząć szkolenie:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Witamy w Waresens",
+      "body": "Dzień dobry {name},\n\nTwoje konto administratora dla {organization} zostało właśnie utworzone w Waresens, Twojej platformie do podnoszenia świadomości w zakresie cyberbezpieczeństwa.\n\nUstaw hasło, aby aktywować konto:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Resetowanie hasła",
+      "body": "Dzień dobry,\n\nOtrzymaliśmy prośbę o zresetowanie hasła do Twojego konta Waresens.\n\nTen link jest ważny przez godzinę i może być użyty tylko raz:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Ustaw moje hasło",
+      "openCourse": "Otwórz szkolenie",
+      "viewTeam": "Zobacz mój zespół",
+      "openApp": "Otwórz Waresens"
+    },
+    "fallbackLink": "Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:",
+    "footer": "Waresens — platforma do podnoszenia świadomości w zakresie cyberbezpieczeństwa.",
+    "ignore": "Jeśli nie jesteś autorem tego żądania, zignoruj tę wiadomość.",
+    "layout": {
+      "tip": "Dobra praktyka",
+      "fallback": "Jeśli przycisk nie działa, skopiuj ten link do przeglądarki:",
+      "signature": "Zespół Waresens",
+      "team": "Świadomość cyberbezpieczeństwa",
+      "footer": "Waresens — platforma do podnoszenia świadomości w zakresie cyberbezpieczeństwa.",
+      "preferences": "Zarządzaj moimi preferencjami e-mail",
+      "badge": {
+        "account": "Twoje konto",
+        "training": "Szkolenie",
+        "team": "Twój zespół"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "Twój certyfikat jest dostępny",
+    "newTraining": "Nowe szkolenie",
+    "trainingReminder": "Przypomnienie o szkoleniu",
+    "overdueTraining": "Zaległe szkolenie"
+  },
+  "report": {
+    "title": "Raport szkoleniowy",
+    "completion": "Postęp: {value}%",
+    "score": "Wynik: {value}%",
+    "members": "Współpracownicy: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Certyfikat szkolenia - {course}",
+    "heading": "CERTYFIKAT SZKOLENIA",
+    "tagline": "Nowy nawyk wyrobiony.",
+    "awardedTo": "Ten certyfikat otrzymuje",
+    "forCompleting": "za ukończenie ścieżki",
+    "completionDate": "Data ukończenia",
+    "averageScore": "Średni wynik ocen",
+    "pathReviewed": "Ścieżka sprawdzona",
+    "footer": "Wewnętrzne szkolenie uświadamiające | Wszystkie moduły ścieżki są zaliczone",
+    "disclaimer": "Ten dokument nie stanowi certyfikacji zawodowej."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Wskazówka",
+      "news": "Aktualności bezpieczeństwa",
+      "reminder": "Przypomnienie"
+    },
+    "readTime": "{minutes} min czytania",
+    "reflex": "Dobra praktyka",
+    "reviewCourse": "Powtórz moduł",
+    "learnMore": "Dowiedz się więcej",
+    "signature": "Zespół ds. bezpieczeństwa {organization}",
+    "footer": "Otrzymujesz ten materiał szkoleniowy dotyczący bezpieczeństwa od {organization} za pośrednictwem Waresens.",
+    "preferences": "Zarządzaj moimi preferencjami e-mail",
+    "team": "Świadomość cyberbezpieczeństwa"
+  },
+  "phishing": {
+    "loading": "Ładowanie dokumentu…",
+    "continue": "Kontynuuj",
+    "signInTitle": "Logowanie — {company}",
+    "signInHint": "Wprowadź dane logowania, aby kontynuować.",
+    "email": "Adres e-mail",
+    "password": "Hasło",
+    "signIn": "Zaloguj się",
+    "learnTitle": "To było ćwiczenie z zakresu świadomości bezpieczeństwa",
+    "learnClicked": "Ten e-mail był symulacją phishingu zorganizowaną przez Twoją firmę. Nie ma się czym martwić: nie stało się nic złego, a to właśnie dobry moment na naukę.",
+    "learnSubmitted": "Ten e-mail był symulacją phishingu zorganizowaną przez Twoją firmę. Zatwierdzono formularz: nic z tego, co wpisano, nie zostało wysłane ani zapisane. W prawdziwym ataku Twoje dane logowania zostałyby skradzione.",
+    "cluesTitle": "Sygnały, które powinny wzbudzić Twoją czujność",
+    "reflexTitle": "Właściwy odruch",
+    "reflex": "W razie najmniejszej wątpliwości nie klikaj: zweryfikuj przez inny kanał (oficjalna strona, współpracownik, dział wsparcia) i zgłoś wiadomość.",
+    "courseAssigned": "Przydzielono Ci krótki moduł, aby przypomnieć sobie właściwe odruchy.",
+    "openCourse": "Otwórz moduł",
+    "remediationTitle": "Moduł przypominający został Ci przydzielony",
+    "remediationBody": "Po ćwiczeniu z zakresu phishingu przypomnij sobie właściwe odruchy dzięki „{course}”."
+  }
+}

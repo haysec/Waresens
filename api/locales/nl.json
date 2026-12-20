@@ -1,0 +1,97 @@
+{
+  "email": {
+    "yourOrganization": "uw organisatie",
+    "invitation": {
+      "subject": "Welkom bij Waresens",
+      "body": "Hallo {name},\n\nUw account is zojuist aangemaakt voor {organization} op Waresens, het platform voor cybersecuritybewustzijn.\n\nKies uw wachtwoord om uw training te starten:\n\n{link}"
+    },
+    "adminInvitation": {
+      "subject": "Welkom bij Waresens",
+      "body": "Hallo {name},\n\nUw beheerdersaccount voor {organization} is zojuist aangemaakt op Waresens, uw platform voor cybersecuritybewustzijn.\n\nKies uw wachtwoord om uw account te activeren:\n\n{link}"
+    },
+    "passwordReset": {
+      "subject": "Uw wachtwoord opnieuw instellen",
+      "body": "Hallo,\n\nU hebt gevraagd om het wachtwoord van uw Waresens-account opnieuw in te stellen.\n\nDeze link is één uur geldig en kan slechts één keer worden gebruikt:\n\n{link}"
+    },
+    "button": {
+      "setPassword": "Mijn wachtwoord instellen",
+      "openCourse": "Training openen",
+      "viewTeam": "Mijn team bekijken",
+      "openApp": "Waresens openen"
+    },
+    "fallbackLink": "Als de knop niet werkt, kopieer deze link dan naar uw browser:",
+    "footer": "Waresens — platform voor cybersecuritybewustzijn.",
+    "ignore": "Als u deze aanvraag niet hebt gedaan, kunt u deze e-mail negeren.",
+    "layout": {
+      "tip": "De juiste reflex",
+      "fallback": "Als de knop niet werkt, kopieer deze link in uw browser:",
+      "signature": "Het Waresens-team",
+      "team": "Cybersecuritybewustzijn",
+      "footer": "Waresens — platform voor cybersecuritybewustzijn.",
+      "preferences": "Mijn e-mailvoorkeuren beheren",
+      "badge": {
+        "account": "Uw account",
+        "training": "Training",
+        "team": "Uw team"
+      }
+    }
+  },
+  "notice": {
+    "certificateAvailable": "Uw certificaat is beschikbaar",
+    "newTraining": "Nieuwe training",
+    "trainingReminder": "Trainingsherinnering",
+    "overdueTraining": "Achterstallige training"
+  },
+  "report": {
+    "title": "Trainingsrapport",
+    "completion": "Voortgang: {value} %",
+    "score": "Score: {value} %",
+    "members": "Medewerkers: {value}"
+  },
+  "certificate": {
+    "documentTitle": "Trainingscertificaat - {course}",
+    "heading": "TRAININGSCERTIFICAAT",
+    "tagline": "Een nieuwe reflex aangeleerd.",
+    "awardedTo": "Dit certificaat wordt toegekend aan",
+    "forCompleting": "voor het voltooien van het traject",
+    "completionDate": "Voltooiingsdatum",
+    "averageScore": "Gemiddelde score van de evaluaties",
+    "pathReviewed": "Traject bekeken",
+    "footer": "Interne bewustzijnstraining | Alle modules van het traject zijn gevalideerd",
+    "disclaimer": "Dit document vormt geen professionele certificering."
+  },
+  "capsule": {
+    "kind": {
+      "tip": "Tip",
+      "news": "Beveiligingsnieuws",
+      "reminder": "Herinnering"
+    },
+    "readTime": "{minutes} min leestijd",
+    "reflex": "De juiste reflex",
+    "reviewCourse": "Module opnieuw bekijken",
+    "learnMore": "Meer informatie",
+    "signature": "Het beveiligingsteam van {organization}",
+    "footer": "U ontvangt deze bewustwordingscapsule van {organization} via Waresens.",
+    "preferences": "Mijn e-mailvoorkeuren beheren",
+    "team": "Cybersecuritybewustzijn"
+  },
+  "phishing": {
+    "loading": "Document laden…",
+    "continue": "Doorgaan",
+    "signInTitle": "Inloggen — {company}",
+    "signInHint": "Voer uw inloggegevens in om door te gaan.",
+    "email": "E-mailadres",
+    "password": "Wachtwoord",
+    "signIn": "Inloggen",
+    "learnTitle": "Dit was een bewustzijnsoefening",
+    "learnClicked": "Deze e-mail was een phishingsimulatie die door uw bedrijf is georganiseerd. Geen zorgen: er is niets ernstigs gebeurd, en dit is juist het moment om te leren.",
+    "learnSubmitted": "Deze e-mail was een phishingsimulatie die door uw bedrijf is georganiseerd. U hebt het formulier ingediend: niets van wat u hebt ingevoerd is verzonden of opgeslagen. Bij een echte aanval zouden uw inloggegevens zijn gestolen.",
+    "cluesTitle": "De signalen die u hadden moeten waarschuwen",
+    "reflexTitle": "De juiste reflex",
+    "reflex": "Bij de minste twijfel: klik niet, controleer via een ander kanaal (officiële website, collega, support) en meld het bericht.",
+    "courseAssigned": "Er is een korte module aan u toegewezen om de juiste reflexen te herzien.",
+    "openCourse": "Module openen",
+    "remediationTitle": "Er is een opfrissingsmodule aan u toegewezen",
+    "remediationBody": "Naar aanleiding van de phishingoefening: herzie de juiste reflexen met « {course} »."
+  }
+}

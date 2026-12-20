@@ -1,0 +1,41 @@
+__pycache__/
+assets/external/
+.states/
+.web/
+*.py[cod]
+*.db
+.venv/
+.claude/
+uploaded_files/
+
+# Native React/API runtime
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+.venv-native/
+.demo/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+playwright-report/
+test-results/
+.tools/
+
+.data/
+.media/
+
+# Local databases, journals and private keys
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
+*.key
+*.pem
+
+# Historical third-party course exports; kept in the original local workspace
+assets/modules_formation/

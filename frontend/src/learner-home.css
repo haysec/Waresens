@@ -1,0 +1,23 @@
+/* Learner home — layout only; visuals come from the UI library and tokens. */
+.learner-focus{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--space-5);align-items:start}
+.learner-focus>:only-child{grid-column:1/-1}
+.learner-continue-head{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
+.learner-continue-head .ui-section-title{margin:0}
+.learner-continue-list{display:grid;gap:var(--space-4)}
+.learner-continue-list.is-multi{grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.learner-continue-item{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);padding:var(--space-5);border:1px solid var(--color-border);border-left:3px solid var(--tone-solid);border-radius:var(--radius-lg);background:linear-gradient(120deg,var(--tone-bg),var(--color-surface) 60%);scroll-snap-align:start}
+.learner-continue-category{font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--tone-fg)}
+.learner-continue-item h3{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--color-text)}
+.learner-continue-item p{margin:0;font-size:13px;color:var(--color-text-muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.learner-continue-progress{display:flex;flex-direction:column;gap:6px;width:100%;margin:var(--space-2) 0}
+.learner-continue-progress>span{font-size:12.5px;color:var(--color-text-muted)}
+.learner-continue-progress b{color:var(--color-text);font-weight:650}
+.learner-library{display:flex;flex-direction:column;gap:var(--space-4)}
+.learner-library-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}
+.learner-library-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--color-text)}
+.learner-library-head p{margin:4px 0 0;font-size:14px;color:var(--color-text-muted)}
+.learner-library-count{flex-shrink:0;padding:4px 12px;border-radius:var(--radius-pill);background:var(--color-primary-soft);color:var(--color-primary);font-size:13px;font-weight:650}
+.learner-library>.ui-segmented{align-self:flex-start;max-width:100%;overflow-x:auto}
+.learner-tab-count{margin-left:6px;font-size:11.5px;color:var(--color-text-faint);font-variant-numeric:tabular-nums}
+.learner-skeleton{display:flex;flex-direction:column;gap:var(--space-3);min-height:260px}
+@media(max-width:1100px){.learner-focus{grid-template-columns:1fr}}

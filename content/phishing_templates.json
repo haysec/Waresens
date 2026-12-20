@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Colis en attente de livraison",
+    "category": "delivery",
+    "difficulty": 1,
+    "sender_name": "Service Livraison",
+    "sender_local": "suivi",
+    "subject": "Votre colis est en attente : frais de réexpédition de 1,99 €",
+    "landing": "credentials",
+    "landing_title": "Suivi de colis — confirmez votre identité",
+    "status": "published",
+    "body_html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:Arial,sans-serif;color:#1f2937\"><tr><td style=\"padding:24px\"><p style=\"font-size:18px;font-weight:bold;color:#b45309\">Livraison interrompue</p><p>Bonjour {{first_name}},</p><p>Votre colis n'a pas pu être livré car l'adresse est incomplète. Pour éviter son retour à l'expéditeur, réglez les frais de réexpédition de <b>1,99 €</b> sous 24 heures.</p><p style=\"margin:24px 0\"><a href=\"{{link}}\" style=\"background:#d97706;color:#ffffff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold\">Reprogrammer la livraison</a></p><p style=\"font-size:12px;color:#6b7280\">Ceci est un message automatique, merci de ne pas y répondre.</p></td></tr></table>",
+    "clues": [
+      "Un transporteur ne demande pas de payer des frais par email ou SMS.",
+      "L'urgence (« sous 24 heures ») pousse à agir sans réfléchir.",
+      "L'expéditeur et le lien ne correspondent pas au site officiel du transporteur.",
+      "Vous n'attendiez peut-être aucun colis à cette adresse professionnelle."
+    ]
+  },
+  {
+    "name": "Facture fournisseur impayée",
+    "category": "invoice",
+    "difficulty": 2,
+    "sender_name": "Comptabilité Fournisseurs",
+    "sender_local": "factures",
+    "subject": "Relance : facture n° 2026-4817 en attente de règlement",
+    "landing": "click",
+    "status": "published",
+    "body_html": "<div style=\"font-family:Arial,sans-serif;color:#111827;font-size:14px;line-height:1.6\"><p>Bonjour {{first_name}},</p><p>Sauf erreur de notre part, la facture n° 2026-4817 adressée à {{company}} reste impayée à ce jour.</p><p>Vous trouverez le document en consultation sécurisée via le lien ci-dessous :</p><p><a href=\"{{link}}\" style=\"color:#1d4ed8\">Consulter la facture 2026-4817 (PDF)</a></p><p>Merci de procéder au règlement dans les meilleurs délais afin d'éviter des pénalités de retard.</p><p>Cordialement,<br>Service comptabilité</p></div>",
+    "clues": [
+      "Une relance pour une facture que vous ne connaissez pas est un grand classique de l'arnaque.",
+      "Le lien mène à un site extérieur au lieu d'une pièce jointe ou de votre outil comptable habituel.",
+      "La menace de pénalités crée une pression pour agir vite.",
+      "Vérifiez toujours auprès de la comptabilité, par un canal connu, avant de cliquer ou de payer."
+    ]
+  },
+  {
+    "name": "Document partagé avec vous",
+    "category": "share",
+    "difficulty": 2,
+    "sender_name": "Partage de documents",
+    "sender_local": "no-reply",
+    "subject": "{{first_name}}, un document vous a été partagé : « Planning et objectifs de l'équipe 2026 »",
+    "landing": "credentials",
+    "landing_title": "Connectez-vous pour ouvrir le document",
+    "status": "published",
+    "body_html": "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"font-family:'Segoe UI',Arial,sans-serif;color:#1f2937\"><tr><td style=\"padding:24px;border:1px solid #e5e7eb;border-radius:8px\"><p style=\"font-size:16px\">Un document a été partagé avec vous.</p><p style=\"font-size:15px;font-weight:bold\">Objectifs_2026_equipe.xlsx</p><p style=\"color:#6b7280\">Ce lien ne fonctionnera que pour {{email}}.</p><p style=\"margin:22px 0\"><a href=\"{{link}}\" style=\"background:#2563eb;color:#ffffff;padding:11px 20px;border-radius:4px;text-decoration:none\">Ouvrir</a></p></td></tr></table>",
+    "clues": [
+      "Le document n'indique pas clairement qui le partage.",
+      "Un sujet qui vous concerne directement (objectifs de l'équipe) attise la curiosité : c'est voulu.",
+      "La page de connexion qui suit n'est pas l'adresse habituelle de votre messagerie.",
+      "Ne saisissez jamais votre mot de passe après avoir cliqué sur un lien reçu par email."
+    ]
+  },
+  {
+    "name": "Mot de passe arrivant à expiration",
+    "category": "account",
+    "difficulty": 3,
+    "sender_name": "Support informatique",
+    "sender_local": "support-it",
+    "subject": "Action requise : votre mot de passe expire aujourd'hui",
+    "landing": "credentials",
+    "landing_title": "Portail de renouvellement du mot de passe",
+    "status": "published",
+    "body_html": "<div style=\"font-family:Arial,sans-serif;color:#111827;font-size:14px;line-height:1.6\"><p>Bonjour {{name}},</p><p>Le mot de passe de votre compte {{email}} expire aujourd'hui à 18h00. Afin de conserver l'accès à votre messagerie et à vos fichiers, conservez votre mot de passe actuel en confirmant votre identité.</p><p><a href=\"{{link}}\" style=\"color:#1d4ed8;font-weight:bold\">Conserver mon mot de passe actuel</a></p><p>Le support informatique de {{company}}</p></div>",
+    "clues": [
+      "Le service informatique ne demande jamais de confirmer votre mot de passe par un lien.",
+      "« Conserver le mot de passe actuel » n'existe pas : c'est une formule pour vous rassurer.",
+      "L'échéance le jour même et la menace de perdre l'accès créent l'urgence.",
+      "En cas de doute, contactez le support par le numéro ou l'outil interne que vous connaissez."
+    ]
+  }
+]
