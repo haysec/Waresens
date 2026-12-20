@@ -128,7 +128,7 @@ cd ..
 .venv-native/bin/python -m api.demo --port 8001
 ```
 
-For React development, keep the API running then run `npm run dev` in `frontend/`; Vite proxies API and media requests on the same origin. On this workstation, Linux Node is also available in `.tools/node-v24.15.0-linux-x64/bin`.
+For React development, keep the API running then run `npm run dev` in `frontend/`; Vite proxies API and media requests on the same origin.
 
 ## Verification and data migration
 
@@ -153,6 +153,11 @@ The old Reflex application has been removed from the repository; its tables rema
 The repository includes the React/API application, Docker files, tests, sample courses and their native media. The only passwords in the documentation are those of the explicit local demo.
 
 Real configurations, databases, uploads, learner results, local environments and caches are excluded from Git. The old Captivate/Rise exports under `assets/modules_formation/` remain in the original workspace; they are not needed by the native version and are not included in this repository.
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
