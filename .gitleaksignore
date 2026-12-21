@@ -4,3 +4,7 @@
 7954ec7c0ebe9c6453963445bb39ad4b62a8040a:frontend/src/ProfilePage.test.tsx:generic-api-key:51
 # Throwaway JWT signing key of an isolated test database.
 5f7b7f2e4c47a966d2dda7c5a91c717de890ebf2:tests/test_legacy_i18n_columns.py:generic-api-key:16
+# Subject prefix argument of the phishing email composer, before it carried an inline gitleaks:allow
+# (first public commit on GitHub).
+8d871f089234ed799d4950f844b1d4c11b4b0e6c:api/phishing.py:generic-api-key:138
+8d871f089234ed799d4950f844b1d4c11b4b0e6c:api/phishing.py:generic-api-key:529
