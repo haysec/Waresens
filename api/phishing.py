@@ -135,7 +135,7 @@ def deliver(message):
         smtp.send_message(message)
 
 
-def compose(source, user, company, domain, token, subject_prefix=""):
+def compose(source, user, company, domain, token, subject_prefix=""):  # gitleaks:allow -- subject prefix, not a secret
     """The simulation email for one person, ready for deliver()."""
     subject, body, text = build_email(source, user, company, domain, token)
     mail = EmailMessage()
@@ -526,7 +526,7 @@ def register_phishing(app, session_dependency, current_user, same_origin):
         company = get_org_config(session, user.organization_id).company_name or ""
         token = test_token(app.state.secret_key, template.id, user.organization_id, data.remediation_course_id or 0)
         try:
-            deliver(compose(template, user, company, domain.domain, token, subject_prefix="[TEST] "))
+            deliver(compose(template, user, company, domain.domain, token, subject_prefix="[TEST] "))  # gitleaks:allow -- subject prefix
         except Exception as exc:
             log.warning("Phishing test email failed: %s", exc)
             raise HTTPException(502, f"The mail server refused the test email: {str(exc)[:200]}")
