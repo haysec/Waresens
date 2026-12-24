@@ -27,6 +27,9 @@
 .sb-workspace-copy small{font-size:11.5px;line-height:1.3;color:var(--sb-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Navigation */
+.sb-switch{margin:14px 0 2px}
+.sb-switch .ui-segmented{display:flex;width:100%}
+.sb-switch .ui-segmented button{flex:1}
 .sb-nav{position:relative;flex:1;min-height:0;overflow-y:auto;margin:0 -4px;padding:0 4px 8px;scrollbar-width:thin}
 .sb-group{margin-top:22px}
 .sb-label{padding:0 12px 8px;font-size:11px;font-weight:600;line-height:1;letter-spacing:.09em;text-transform:uppercase;color:var(--sb-label)}

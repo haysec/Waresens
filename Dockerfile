@@ -6,6 +6,9 @@ COPY frontend/ ./
 RUN npm run build
 
 FROM python:3.12-slim AS runtime
+# Commit being deployed, shown to the SUPERADMIN (Coolify: enable "Include Source Commit in Build").
+ARG SOURCE_COMMIT=
+ENV SOURCE_COMMIT=${SOURCE_COMMIT}
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SENSI_DATA_DIR=/data SENSI_UPLOAD_DIR=/data/uploads
 WORKDIR /app
 RUN groupadd --gid 10001 sensi && useradd --uid 10001 --gid sensi --create-home sensi && mkdir /data && chown sensi:sensi /data

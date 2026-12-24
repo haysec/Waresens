@@ -1051,7 +1051,8 @@
     "simulationNeedsAiConnection": "Die Simulationsgenerierung verwendet die KI-Verbindung: Konfigurieren Sie sie in den Einstellungen.",
     "localGenerationIsOffUseAiConnection": "Keine KI-Verbindung: Konfigurieren Sie sie in den Einstellungen, oder verwenden Sie die Prompt-Vorlage mit Ihrem Assistenten und importieren Sie anschließend das Ergebnis.",
     "platformSettingsDescription": "Plattform-Einstellungen: die KI-Verbindung, die für den geteilten Katalog verwendet wird.",
-    "aiConnectionReady": "KI-Verbindung bereit: {{model}}."
+    "aiConnectionReady": "KI-Verbindung bereit: {{model}}.",
+    "deployedVersion": "Bereitgestellte Version: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "Nicht gespeicherte Änderungen verwerfen?",
@@ -1133,7 +1134,8 @@
     "learn": "Lernen",
     "sidebar": "Seitenleiste",
     "mainNavigation": "Hauptnavigation",
-    "unread": "{{unreadCount}} ungelesen"
+    "unread": "{{unreadCount}} ungelesen",
+    "view": "Ansicht"
   },
   "shared": {
     "accountMenuFor": "Kontomenü für ",

@@ -11,7 +11,7 @@ let responses: Record<string, unknown>;
 beforeEach(() => {
   const now = new Date().toISOString().slice(0, 19);
   responses = {
-    '/superadmin/dashboard': { organizations_count: 3, active_organizations_count: 2, users_count: 40, courses_count: 10, published_courses_count: 7 },
+    '/superadmin/dashboard': { organizations_count: 3, active_organizations_count: 2, users_count: 40, courses_count: 10, published_courses_count: 7, version: 'c12e372' },
     '/superadmin/organizations': { organizations: [
       { id: 1, name: 'ACME', slug: 'acme', is_active: true, users_count: 9, courses_count: 0, max_users: 10, max_courses: null, created_at: now },
       { id: 2, name: 'Acme', slug: 'acme', is_active: false, users_count: 2, courses_count: 0, max_users: null, max_courses: null, created_at: '2025-01-01T00:00:00' }] },
@@ -42,6 +42,7 @@ it('uses the shared KPI cards and readable activity on the overview', async () =
   expect(await screen.findByText(/Exception de formation/)).toBeTruthy();
   expect(screen.queryByText('admin.exception.save')).toBeNull();
   expect(screen.getByText('Acme')).toBeTruthy();
+  expect(screen.getByText('Version déployée : c12e372')).toBeTruthy();
 });
 
 it('shows organization cards with secondary actions in a menu', async () => {

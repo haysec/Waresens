@@ -243,7 +243,9 @@ def register_superadmin(app, session_dependency, current_user, same_origin):
                 "courses_count": len(courses),
                 "published_courses_count": sum(course.status == "published" for course in courses),
                 # Organizations' own courses are private: the SUPERADMIN only sees how many exist.
-                "organization_courses_count": len(session.exec(select(Course.id).where(Course.organization_id != catalog_id)).all())}
+                "organization_courses_count": len(session.exec(select(Course.id).where(Course.organization_id != catalog_id)).all()),
+                # Deployed commit (Coolify passes SOURCE_COMMIT at build time). Only the SUPERADMIN sees it.
+                "version": os.environ.get("SOURCE_COMMIT", "").strip()[:7] or None}
 
     @app.post("/api/native/superadmin/organizations", dependencies=writes)
     def create_organization(data: OrganizationInput, user=SuperadminDep, session: Session = SessionDep):

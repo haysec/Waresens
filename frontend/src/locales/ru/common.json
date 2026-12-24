@@ -1069,7 +1069,8 @@
     "simulationNeedsAiConnection": "Генерация симуляций использует подключение ИИ: настройте его в Настройках.",
     "localGenerationIsOffUseAiConnection": "Нет подключения ИИ: настройте его в Настройках или используйте шаблон промпта с вашим ассистентом, затем импортируйте результат.",
     "platformSettingsDescription": "Настройки платформы: подключение ИИ, используемое для общего каталога.",
-    "aiConnectionReady": "Подключение ИИ готово: {{model}}."
+    "aiConnectionReady": "Подключение ИИ готово: {{model}}.",
+    "deployedVersion": "Развёрнутая версия: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "Отменить несохранённые изменения?",
@@ -1151,7 +1152,8 @@
     "learn": "Обучение",
     "sidebar": "Боковая панель",
     "mainNavigation": "Основная навигация",
-    "unread": "{{unreadCount}} непрочитанных"
+    "unread": "{{unreadCount}} непрочитанных",
+    "view": "Просмотр"
   },
   "shared": {
     "accountMenuFor": "Меню учётной записи ",

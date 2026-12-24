@@ -173,3 +173,58 @@ def test_test_email_reaches_the_admin_and_records_nothing(app, admin_a, library,
     with Session(app.state.engine) as session:
         assert session.exec(select(phishing.PhishingTarget)).all() == []
         assert session.exec(select(phishing.PhishingCampaign)).all() == []
+
+
+class FakeSMTP:
+    """Records how the simulation mail server was reached instead of opening a connection."""
+    calls = []
+
+    def __init__(self, host, port, timeout=None, context=None):
+        self.kind = type(self).__name__
+        self.calls.append(("connect", self.kind, host, port, context is not None))
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def starttls(self, context=None):
+        self.calls.append(("starttls", context is not None))
+
+    def login(self, user, password):
+        self.calls.append(("login", user))
+
+    def send_message(self, message):
+        self.calls.append(("send", message["To"]))
+
+
+class FakeSMTP_SSL(FakeSMTP):
+    pass
+
+
+@pytest.mark.parametrize("env, expected", [
+    ({"SENSI_PHISHING_SMTP_PORT": "587", "SENSI_PHISHING_SMTP_TLS": "true"},
+     [("connect", "FakeSMTP", "smtp.example.test", 587, False), ("starttls", True)]),
+    ({"SENSI_PHISHING_SMTP_PORT": "465"}, [("connect", "FakeSMTP_SSL", "smtp.example.test", 465, True)]),
+    ({"SENSI_PHISHING_SMTP_PORT": "2465", "SENSI_PHISHING_SMTP_SSL": "true", "SENSI_PHISHING_SMTP_TLS": "true"},
+     [("connect", "FakeSMTP_SSL", "smtp.example.test", 2465, True)]),
+    ({"SENSI_PHISHING_SMTP_PORT": "25"}, [("connect", "FakeSMTP", "smtp.example.test", 25, False)]),
+    ({"SENSI_PHISHING_SMTP_PORT": "465", "SENSI_PHISHING_SMTP_SSL": ""}, [("connect", "FakeSMTP_SSL", "smtp.example.test", 465, True)]),
+    ({"SENSI_PHISHING_SMTP_PORT": "465", "SENSI_PHISHING_SMTP_SSL": "false"}, [("connect", "FakeSMTP", "smtp.example.test", 465, False)]),
+])
+def test_deliver_supports_starttls_and_implicit_tls(monkeypatch, env, expected):
+    from email.message import EmailMessage
+    FakeSMTP.calls = []
+    monkeypatch.setattr(phishing.smtplib, "SMTP", FakeSMTP)
+    monkeypatch.setattr(phishing.smtplib, "SMTP_SSL", FakeSMTP_SSL)
+    for name in ("SENSI_PHISHING_SMTP_PORT", "SENSI_PHISHING_SMTP_TLS", "SENSI_PHISHING_SMTP_SSL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("SENSI_PHISHING_SMTP_HOST", "smtp.example.test")
+    monkeypatch.setenv("SENSI_PHISHING_SMTP_USER", "sender")
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
+    message = EmailMessage()
+    message["To"] = "person@example.test"
+    phishing.deliver(message)
+    assert FakeSMTP.calls == expected + [("login", "sender"), ("send", "person@example.test")]

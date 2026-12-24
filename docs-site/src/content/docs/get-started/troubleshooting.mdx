@@ -1,0 +1,208 @@
+---
+title: Troubleshooting
+description: Symptoms, causes, diagnosis and fixes for the most common installation problems.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Each problem lists its **symptom**, the **probable cause**, how to **diagnose** it and the **fix**. For the demo, add `-f compose.demo.yaml` to every `docker compose` command.
+
+<Aside title="Start here">
+Most problems show up in these two commands:
+
+```bash
+docker compose ps
+docker compose logs --tail=100 app
+```
+</Aside>
+
+## Port already in use
+
+**Symptom.** `docker compose up` stops with an error similar to `Bind for 127.0.0.1:8001 failed: port is already allocated` or `address already in use`.
+
+**Probable cause.** Another program, or another Waresens instance (demo and production use the same default port), already listens on port 8001.
+
+**Diagnosis.**
+
+```bash
+docker ps --filter "publish=8001"
+sudo ss -ltnp | grep 8001      # Linux
+lsof -i :8001                  # macOS
+```
+
+**Fix.** Stop the other program or instance, or choose another port:
+
+```bash
+# Demo
+SENSI_PORT=8010 docker compose -f compose.demo.yaml up -d
+```
+
+In production, set `SENSI_PORT=8010` in `.env`, update `SENSI_PUBLIC_URL` and your reverse proxy, then run `docker compose up -d`.
+
+## Docker is not running
+
+**Symptom.** `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?`, or on Windows, `docker` is not found in WSL.
+
+**Probable cause.** The Docker service or Docker Desktop is stopped, your user cannot access Docker, or Docker Desktop's WSL integration is off.
+
+**Diagnosis.**
+
+```bash
+docker info
+```
+
+**Fix.**
+- **Linux:** `sudo systemctl start docker`, and to run Docker without `sudo`, add your user to the `docker` group (`sudo usermod -aG docker $USER`, then sign out and in again).
+- **Windows:** start Docker Desktop, then enable Settings → Resources → WSL integration for your distribution.
+- **macOS:** start Docker Desktop and wait until it reports it is running.
+
+## A container keeps restarting or exits
+
+**Symptom.** `docker compose ps` shows `Restarting`, `Exited` or `(unhealthy)`.
+
+**Probable cause.** The application stops at start: missing or invalid variable, unreachable database, or a failed migration. The containers use `restart: unless-stopped`, so they retry in a loop.
+
+**Diagnosis.** The first error in the logs gives the cause:
+
+```bash
+docker compose logs --tail=100 app
+docker compose logs --tail=50 db
+```
+
+**Fix.** Look up the message in this page:
+
+| Message in the logs | See |
+|---|---|
+| `SENSI_SECRET_KEY must contain at least 32 characters.` | [Missing environment variables](#missing-environment-variables) |
+| `SENSI_ADMIN_PASSWORD requires at least 12 characters and at most 72 bytes.` | [Missing environment variables](#missing-environment-variables) |
+| `Configure an available administrator. Existing passwords are never reset during startup.` | [Missing environment variables](#missing-environment-variables) |
+| `password authentication failed for user "sensi"` | [PostgreSQL connection fails](#postgresql-connection-fails) |
+| `entrypoint: running /app/scripts/migrate-….py` followed by a `Traceback` | [Migration errors](#migration-errors) |
+| `Permission denied` | [Permission problems](#permission-problems) |
+
+## PostgreSQL connection fails
+
+**Symptom.** `app` restarts or stays unhealthy; `/api/native/health` returns `503 {"detail":"Database unavailable"}`; the logs contain `password authentication failed for user "sensi"` or `could not connect to server`.
+
+**Probable cause.**
+- `POSTGRES_PASSWORD` changed in `.env` after the first start. PostgreSQL applies it **only when its volume is created**, so the database still expects the old one.
+- The `db` container is not healthy yet, or stopped.
+
+**Diagnosis.**
+
+```bash
+docker compose ps db
+docker compose logs --tail=50 db
+docker compose exec db pg_isready -U sensi -d sensiapp
+```
+
+**Fix.**
+- If `db` is not healthy, read its logs; check the free disk space (`df -h`).
+- If the password changed, put back the original value in `.env`. If you lost it, change the database password to the new value, from inside the container (local connections do not need the password):
+
+  ```bash
+  docker compose exec db psql -U sensi -d sensiapp -c "ALTER USER sensi PASSWORD 'the value of POSTGRES_PASSWORD';"
+  docker compose restart app
+  ```
+
+<Aside type="danger">
+Do not delete the `sensi_database` volume to "reset" the password: it deletes all your data.
+</Aside>
+
+## Missing environment variables
+
+**Symptom.** `docker compose up` refuses to start with `required variable POSTGRES_PASSWORD is missing a value: Run python scripts/configure-local.py first` (or the same for `SENSI_SECRET_KEY` or `SENSI_ADMIN_PASSWORD`), or the app stops with one of the messages above.
+
+**Probable cause.** `.env` does not exist, is not in the folder where you run `docker compose`, or a value is empty or too short.
+
+**Diagnosis.**
+
+```bash
+ls -l .env
+docker compose config --quiet && echo "Compose configuration OK"
+```
+
+**Fix.**
+- No `.env` yet: run `python3 scripts/configure-local.py` from the repository root.
+- Run `docker compose` from the folder that contains `compose.yaml` and `.env`.
+- `SENSI_SECRET_KEY`: at least 32 characters, not starting with `CHANGE_ME`.
+- `SENSI_ADMIN_PASSWORD`: 12 to 72 characters, and `SENSI_ADMIN_EMAIL` a valid address. `SENSI_ADMIN_EMAIL` must not belong to an existing account that is not an admin.
+
+## Permission problems
+
+**Symptom.** `Permission denied` in the logs, for example when uploading a file, or `permission denied while trying to connect to the Docker daemon socket`.
+
+**Probable cause.**
+- The app runs as user `10001`. A host folder mounted on `/data` instead of the named volume is not writable by this user.
+- Your user is not allowed to use Docker.
+
+**Diagnosis.**
+
+```bash
+docker compose exec app id
+docker compose exec app ls -ld /data /data/uploads
+```
+
+**Fix.**
+- Keep the named volumes of `compose.yaml`. If you really mount a host folder, give it to UID 10001: `sudo chown -R 10001:10001 /path/to/folder`.
+- For the Docker socket, see [Docker is not running](#docker-is-not-running).
+
+## Migration errors
+
+**Symptom.** The logs show `entrypoint: running /app/scripts/migrate-….py` followed by a `Traceback`, and the container restarts.
+
+**Probable cause.** At each start, the container runs every `scripts/migrate-*.py` before the server, and stops at the first failure. The database may be older than expected, partly migrated by hand, or not a Waresens database.
+
+**Diagnosis.** Note which script fails and its error, then check the schema without changing anything:
+
+```bash
+docker compose logs app | grep -A 20 "entrypoint: running"
+docker compose run --rm --entrypoint python app scripts/check-schema.py
+```
+
+**Fix.**
+- Restore your latest backup if the migration ran after a manual change.
+- Each migration checks whether its change already exists before acting, so running it again is safe once the cause is fixed.
+- If the error persists, [open an issue](https://github.com/haysec/Waresens/issues) with the script name and the error (never include `.env` or passwords).
+
+## Application not reachable
+
+**Symptom.** The browser shows *connection refused*, a timeout or a proxy error (502, 504).
+
+**Probable cause.**
+- The app is not started or not healthy yet.
+- You open it from another machine: the port listens on `127.0.0.1` only, by design.
+- The reverse proxy points to the wrong address or port.
+
+**Diagnosis.**
+
+```bash
+docker compose ps
+curl -i http://127.0.0.1:8001/api/native/health    # on the server itself
+```
+
+**Fix.**
+- Health check fails on the server: see [A container keeps restarting](#a-container-keeps-restarting-or-exits).
+- Works on the server, not elsewhere: put an HTTPS reverse proxy in front (see [Production, network](/get-started/production/#4-network-reverse-proxy-and-https)). Only for a trusted network, set `SENSI_BIND_ADDRESS=0.0.0.0` in `.env`.
+- Proxy error: the proxy must target `127.0.0.1:8001` (or your `SENSI_PORT`) and forward every path.
+
+## Sign-in fails behind the proxy
+
+**Symptom.** The sign-in page opens through your domain, but signing in fails with `Cross-origin requests are not allowed` (403), or you are signed out after each reload.
+
+**Probable cause.**
+- The proxy does not send `X-Forwarded-Proto`, or its address is not trusted by `SENSI_FORWARDED_ALLOW_IPS`: the app believes the request is HTTP while the browser uses HTTPS.
+- `SENSI_COOKIE_SECURE=true` while the site is opened over plain HTTP: the browser drops the session cookie.
+
+**Diagnosis.** Open the browser's developer tools, Network tab: check the status of the sign-in request and whether a cookie is set. Check your proxy configuration and `.env`.
+
+**Fix.**
+- Send `X-Forwarded-Proto` and keep the `Host` header (see the [proxy examples](/get-started/production/#4-network-reverse-proxy-and-https)).
+- Keep `SENSI_FORWARDED_ALLOW_IPS=*` while the port is bound to `127.0.0.1`, or set the address the container sees for your proxy.
+- Use HTTPS with `SENSI_COOKIE_SECURE=true`, or HTTP with `false` for local tests only.
+
+## Still stuck?
+
+- Read the full logs: `docker compose logs app > waresens.log`, and remove any secret before sharing it.
+- Search or [open an issue on GitHub](https://github.com/haysec/Waresens/issues).
+- Report security problems privately, as described in [SECURITY.md](https://github.com/haysec/Waresens/blob/main/SECURITY.md).

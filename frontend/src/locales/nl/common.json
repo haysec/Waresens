@@ -1051,7 +1051,8 @@
     "simulationNeedsAiConnection": "Het genereren van simulaties gebruikt de AI-verbinding: configureer deze in Instellingen.",
     "localGenerationIsOffUseAiConnection": "Geen AI-verbinding: configureer deze in Instellingen, of gebruik het promptsjabloon met uw assistent en importeer daarna het resultaat.",
     "platformSettingsDescription": "Platforminstellingen: de AI-verbinding die voor de gedeelde catalogus wordt gebruikt.",
-    "aiConnectionReady": "AI-verbinding gereed: {{model}}."
+    "aiConnectionReady": "AI-verbinding gereed: {{model}}.",
+    "deployedVersion": "Geïmplementeerde versie: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "Niet-opgeslagen wijzigingen negeren?",
@@ -1133,7 +1134,8 @@
     "learn": "Leren",
     "sidebar": "Zijbalk",
     "mainNavigation": "Hoofdnavigatie",
-    "unread": "{{unreadCount}} ongelezen"
+    "unread": "{{unreadCount}} ongelezen",
+    "view": "Weergave"
   },
   "shared": {
     "accountMenuFor": "Accountmenu van ",

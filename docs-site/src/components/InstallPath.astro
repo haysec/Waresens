@@ -1,0 +1,36 @@
+---
+// Progress indicator for the installation journey: where the reader is, what comes before and after.
+interface Props { current: 'overview' | 'prerequisites' | 'install' | 'verify' | 'troubleshooting'; }
+const { current } = Astro.props;
+const steps = [
+  { id: 'overview', label: 'Choose a mode', href: '/get-started/install/' },
+  { id: 'prerequisites', label: 'Prerequisites', href: '/get-started/prerequisites/' },
+  { id: 'install', label: 'Install', href: '/get-started/install/#choose-your-installation' },
+  { id: 'verify', label: 'Verify', href: '/get-started/verify/' },
+];
+const index = steps.findIndex((s) => s.id === current);
+---
+<nav class="install-path not-content" aria-label="Installation progress">
+  <ol>
+    {steps.map((step, i) => (
+      <li class:list={[{ done: index >= 0 && i < index, current: i === index }]}>
+        <a href={step.href} aria-current={i === index ? 'step' : undefined}>
+          <span class="dot" aria-hidden="true">{index >= 0 && i < index ? '✓' : i + 1}</span>
+          <span>{step.label}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .install-path ol { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .install-path li { flex: 1 1 8rem; }
+  .install-path a { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border: 1px solid var(--sl-color-gray-5);
+    border-radius: 10px; color: var(--sl-color-gray-3); text-decoration: none; font-size: var(--sl-text-sm); }
+  .install-path a:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+  .install-path .dot { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); font-size: 0.75rem; font-weight: 600; flex: none; }
+  .install-path .done .dot { background: var(--sl-color-accent-low); color: var(--sl-color-text-accent); }
+  .install-path .current a { border-color: var(--sl-color-accent); color: var(--sl-color-white); font-weight: 600; }
+  .install-path .current .dot { background: #2563EB; color: #FFFFFF; }
+</style>

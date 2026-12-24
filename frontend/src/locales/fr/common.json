@@ -1178,6 +1178,7 @@
     "atLeast12CharactersOpenSessions": "12 caractères minimum. Ses sessions ouvertes seront fermées.",
     "userQuota2": "Quota utilisateurs : {{value}} / {{maxusers}}",
     "platformOverview": "Plateforme / Vue d’ensemble",
+    "deployedVersion": "Version déployée : {{commit}}",
     "runThePlatform": "Piloter la plateforme",
     "aggregateIndicatorsAcrossEveryCustomerOrganization": "Indicateurs agrégés sur toutes les organisations clientes.",
     "keyIndicators": "Indicateurs clés",
@@ -1351,6 +1352,7 @@
     "myTeam": "Mon équipe",
     "learn": "Apprendre",
     "sidebar": "Barre latérale",
+    "view": "Vue",
     "mainNavigation": "Navigation principale",
     "unread": "{{unreadCount}} non lues"
   },

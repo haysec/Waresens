@@ -18,7 +18,7 @@ export interface Assignment { id:number; course_id:number; team_id:number; is_ma
 export interface Question { id:number; module_id:number|null; exam_course_id?:number|null; exam_module_id?:number|null; question_text:string; question_type:string; choices:string[]; correct_answer:string; level:number; category:string; score:number; explanation_text:string; explanation_video_url_fr?:string; explanation_video_url_en?:string; explanation_course_ref?:string; }
 export interface GlobalSettings { company_name:string; logo_url:string|null; logo_url_dark:string|null; default_lang:string; min_pass_score:number; session_duration:number; }
 export interface LogEntry { id:number; user_id:number|null; organization_id?:number|null; user_name?:string; action:string; target_type?:string; target_id?:number; details?:string; created_at:string; }
-export interface GlobalDashboard { organizations_count:number; active_organizations_count:number; users_count:number; courses_count:number; published_courses_count:number; }
+export interface GlobalDashboard { organizations_count:number; active_organizations_count:number; users_count:number; courses_count:number; published_courses_count:number; version?:string|null; }
 export interface OutboxMessage { id:number; recipient:string; subject:string; body:string; status:string; type?:string; organization:string|null; created_at?:string; }
 export interface TeamMetrics { id?:number; name?:string; team_name?:string; level?:number; courses_count?:number; overdue_count?:number; completion_rate?:number; completion_pct?:number; average_score?:number|null; members_count?:number; }
 export interface WeakModule { id?:number; module_id?:number; title?:string; module_title?:string; average_score?:number|null; attempts_count?:number; }

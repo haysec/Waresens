@@ -16,7 +16,7 @@ function renderTopbar(route: string, user = admin, roleLabel = 'Administration',
 it('links every breadcrumb level but the current page, which is marked for assistive tech', () => {
   renderTopbar('courses');
   const trail = screen.getByRole('navigation', { name: 'Fil d’Ariane' });
-  expect(within(trail).getByRole('link', { name: 'Administration' }).getAttribute('href')).toBe('#/admin/dashboard');
+  expect(within(trail).getByRole('link', { name: 'Apprendre' }).getAttribute('href')).toBe('#/courses');
   const current = within(trail).getByText('Mes formations').closest('[aria-current]');
   expect(current?.getAttribute('aria-current')).toBe('page');
   expect(within(trail).queryByRole('link', { name: 'Mes formations' })).toBeNull();
@@ -28,6 +28,12 @@ it('builds the same trail for SuperAdmin, with detail pages one level deeper', (
   expect(topbarCrumbs('superadmin/courses/4', 'superadmin', 'Super-administration', 'fr'))
     .toEqual([{ label: 'Super-administration', href: '#/superadmin/dashboard' }, { label: 'Studio de cours', href: '#/superadmin/courses' }, { label: 'Éditeur de cours' }]);
   expect(topbarCrumbs('modules/7', 'user', 'Espace apprenant', 'fr').map(c => c.label)).toEqual(['Espace apprenant', 'Mes formations', 'Module']);
+});
+
+it("starts an admin's trail from their current view", () => {
+  expect(topbarCrumbs('admin/users', 'admin', 'Administration', 'fr').map(c => c.label)).toEqual(['Administration', 'Utilisateurs']);
+  expect(topbarCrumbs('courses', 'admin', 'Administration', 'fr')).toEqual([{ label: 'Apprendre', href: '#/courses' }, { label: 'Mes formations' }]);
+  expect(topbarCrumbs('modules/7', 'admin', 'Administration', 'fr').map(c => c.label)).toEqual(['Apprendre', 'Mes formations', 'Module']);
 });
 
 it('opens the account menu with profile, preferences and sign out', () => {

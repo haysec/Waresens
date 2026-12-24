@@ -1051,7 +1051,8 @@
     "simulationNeedsAiConnection": "シミュレーションの生成にはAI接続を使用します。設定で構成してください。",
     "localGenerationIsOffUseAiConnection": "AI接続がありません。設定で構成するか、プロンプトテンプレートをアシスタントで使用して結果をインポートしてください。",
     "platformSettingsDescription": "プラットフォーム設定：共有カタログで使用するAI接続。",
-    "aiConnectionReady": "AI接続の準備ができました：{{model}}。"
+    "aiConnectionReady": "AI接続の準備ができました：{{model}}。",
+    "deployedVersion": "デプロイ済みバージョン：{{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "未保存の変更を破棄しますか？",
@@ -1133,7 +1134,8 @@
     "learn": "学習",
     "sidebar": "サイドバー",
     "mainNavigation": "メインナビゲーション",
-    "unread": "未読{{unreadCount}}件"
+    "unread": "未読{{unreadCount}}件",
+    "view": "表示"
   },
   "shared": {
     "accountMenuFor": "アカウントメニュー: ",

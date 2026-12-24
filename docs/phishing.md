@@ -1,14 +1,27 @@
 # Phishing simulations
 
 Waresens sends realistic fake phishing emails, measures who opens them, clicks and enters their credentials, and
-turns every mistake into a teachable moment. The emails go out from a **dedicated sending server** (Postfix),
-on **domains purchased solely for simulations**, never from `waresens.com` or through Resend.
+turns every mistake into a teachable moment.
 
-```
-Waresens (campaigns, tracking)  --SMTP-->  Postfix + DKIM  -->  employee mailboxes
-        ^                                                          |
-        +-------- https://<simulation-domain>/s/<token> <----------+  (click → landing page)
-```
+Simulations use **their own mail server**, set with the `SENSI_PHISHING_SMTP_*` variables: your own Postfix
+(described below) or an [external SMTP provider](#3b-using-an-external-smtp-server-instead-of-postfix). They never
+go through the platform's email settings (Resend or `SENSI_SMTP_*`), which only send invitations and reminders and
+are optional too. The emails use **domains bought only for simulations**, never your organization's own domain.
+
+## How it works
+
+1. An admin launches a campaign; Waresens hands each email to the **sending server** over SMTP.
+2. The sending server signs it (DKIM) and delivers it to the **employees' mailboxes**.
+3. Each email holds a personal link, `https://<simulation-domain>/s/<token>`. The simulation domain points to the
+   **Waresens server**, which serves the landing page and records the open, the click or the form submission.
+4. Anyone who clicks immediately sees the **teachable moment**, and may receive a review course.
+
+| Part | Who sets it up |
+|---|---|
+| Waresens (campaigns, tracking, landing pages) | You, when you install Waresens |
+| Sending server (Postfix or an external SMTP) | You: sections 2, 3 and 3b |
+| Simulation domains and their DNS | You: section 1 |
+| Allowlisting in the mailboxes (Microsoft 365, Google) | The IT team of each organization: section 4 |
 
 ## 1. Simulation domains
 
@@ -66,13 +79,40 @@ Firewall: open inbound port 25 to the Waresens server only.
 
 | Variable | Purpose |
 |---|---|
-| `SENSI_PHISHING_SMTP_HOST` | address of the Postfix server (required to launch a campaign) |
+| `SENSI_PHISHING_SMTP_HOST` | address of the sending server, Postfix or external (required to launch a campaign) |
 | `SENSI_PHISHING_SMTP_PORT` | `25` by default (`587` with authentication) |
-| `SENSI_PHISHING_SMTP_TLS` | `true` for STARTTLS |
+| `SENSI_PHISHING_SMTP_TLS` | `true` for STARTTLS (usually port `587`) |
+| `SENSI_PHISHING_SMTP_SSL` | `true` for implicit TLS; on by default when the port is `465` |
 | `SENSI_PHISHING_SMTP_USER` / `SENSI_PHISHING_SMTP_PASSWORD` | if Postfix requires authentication |
 | `SENSI_PHISHING_HEADER` | optional, e.g. `X-Simulation: <secret-code>`, for customers' allowlist rules |
 | `SENSI_PHISHING_LINK_SCHEME` | `https` by default (`http` only for local use) |
 | `SENSI_REMINDERS_ENABLED` | must be `true`: it also starts sending simulations (every minute) |
+
+## 3b. Using an external SMTP server instead of Postfix
+
+Any SMTP server can send the simulations: set the variables above to the provider's host, port and credentials.
+Only sending moves; the links still point to Waresens, which serves the landing pages.
+
+```
+SENSI_PHISHING_SMTP_HOST=smtp.provider.example
+SENSI_PHISHING_SMTP_PORT=587          # or 465 (implicit TLS, detected automatically)
+SENSI_PHISHING_SMTP_TLS=true          # STARTTLS on 587
+SENSI_PHISHING_SMTP_USER=...
+SENSI_PHISHING_SMTP_PASSWORD=...
+```
+
+Before choosing a provider, check:
+
+- **Acceptable use policy.** Most transactional email services (Amazon SES, SendGrid, Mailgun, Brevo...)
+  forbid phishing, simulated or not, and may suspend the account. Prefer your own Postfix, or a provider that
+  explicitly allows security awareness simulations, and get its written agreement.
+- **Link and open tracking off.** Many providers rewrite links and add their own pixel. Disable it: otherwise
+  the links no longer go straight to `/s/<token>` and Waresens' statistics are skewed.
+- **Domain authentication.** Verify each simulation domain with the provider and publish the SPF and DKIM
+  records it gives you, or the emails are rejected or land in spam.
+- **Your organization's own Microsoft 365 or Exchange relay** also works (an SMTP relay connector): the emails
+  stay internal, which makes allowlisting simpler, but the sender domain must be an accepted domain of the
+  tenant, which makes the simulation less realistic.
 
 ## 4. Allowlisting at each customer (required)
 

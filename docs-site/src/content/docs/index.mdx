@@ -1,0 +1,56 @@
+---
+title: Waresens documentation
+description: Install, configure and run Waresens, the open-source cybersecurity awareness platform.
+template: splash
+hero:
+  tagline: Install Waresens on your own servers, connect your sign-in and email, and run courses and phishing simulations for your teams.
+  actions:
+    - text: Install Waresens
+      link: /get-started/install/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/haysec/Waresens
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Try it in one command
+
+```bash
+git clone https://github.com/haysec/Waresens.git && cd Waresens
+docker compose -f compose.demo.yaml up --build -d
+```
+
+Then open `http://localhost:8001/learn/` and sign in with a [demo account](/get-started/demo/). Ready for real users? Follow the [production installation](/get-started/production/).
+
+## Explore the docs
+
+<CardGrid>
+  <LinkCard title="Install" description="Demo, production with PostgreSQL, or from source." href="/get-started/install/" />
+  <LinkCard title="Verify" description="Commands and expected results for a working instance." href="/get-started/verify/" />
+  <LinkCard title="Troubleshooting" description="Ports, Docker, PostgreSQL, variables, proxy: symptoms and fixes." href="/get-started/troubleshooting/" />
+  <LinkCard title="Environment variables" description="Every setting, from the public URL to email and SSO." href="/configuration/environment/" />
+  <LinkCard title="Deployment" description="HTTPS, reverse proxy, backups and the first superadmin." href="/guides/deployment/" />
+  <LinkCard title="SSO" description="Microsoft Entra ID and Google Workspace sign-in." href="/guides/sso/" />
+  <LinkCard title="Phishing simulations" description="Domains, sending server, tracking and allowlisting." href="/guides/phishing/" />
+  <LinkCard title="Course authoring" description="Studio, interactive blocks, AI drafts and translations." href="/guides/course-authoring/" />
+</CardGrid>
+
+## What Waresens includes
+
+<CardGrid>
+  <Card title="Three roles, one app" icon="seti:folder">
+    Learners follow courses and quizzes, managers see their team's progress, admins manage users, teams, courses and settings.
+  </Card>
+  <Card title="Course studio" icon="pencil">
+    Text, video, PDF, quizzes, scenarios, flip cards, tabs and carousels, in 13 interface languages.
+  </Card>
+  <Card title="Phishing simulations" icon="warning">
+    Campaigns sent from your own mail server, with opens, clicks and a teachable moment for anyone who clicks.
+  </Card>
+  <Card title="Open source" icon="open-book">
+    Licensed under AGPL-3.0. Self-host it, read the code, and contribute on GitHub.
+  </Card>
+</CardGrid>

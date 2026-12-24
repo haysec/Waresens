@@ -4,7 +4,7 @@ import type { Lang } from '../types';
 import type { Course, GlobalDashboard, LogEntry, ManagedUser, Organization } from '../management-types';
 import { useResource } from '../hooks/useManagement';
 import { useReveal } from '../animations';
-import { Button, ButtonLink, Card, CardHeader, EmptyState, ErrorNotice, KpiCard, LoadingState, PageHeader, ProgressBar, Signal } from '../components/ui';
+import { Badge, Button, ButtonLink, Card, CardHeader, EmptyState, ErrorNotice, KpiCard, LoadingState, PageHeader, ProgressBar, Signal } from '../components/ui';
 import { auditAction, auditSummary, parseDetails, parseServerDate } from '../components/shared/audit';
 import '../overview.css';
 import './superadmin.css';
@@ -44,7 +44,8 @@ export function SuperadminOverview({ lang, onSessionExpired }: Props) {
 
   return <div className="ds-page" ref={page}>
     <PageHeader eyebrow={t(lang, 'superadmin.platformOverview')} title={t(lang, 'superadmin.runThePlatform')}
-      description={t(lang, 'superadmin.aggregateIndicatorsAcrossEveryCustomerOrganization')} />
+      description={t(lang, 'superadmin.aggregateIndicatorsAcrossEveryCustomerOrganization')}
+      meta={d?.version ? <Badge variant="chip">{t(lang, 'superadmin.deployedVersion', { commit: d.version })}</Badge> : undefined} />
     {dashboard.error != null && <ErrorNotice error={dashboard.error} lang={lang}><Button size="sm" onClick={dashboard.reload}>{t(lang, 'superadmin.retry')}</Button></ErrorNotice>}
     {dashboard.loading && !d && <LoadingState label={t(lang, 'superadmin.loading')} />}
     {d && <>

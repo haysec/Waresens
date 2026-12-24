@@ -441,3 +441,10 @@ def test_organizations_without_a_quota_are_unlimited(admin_a):
         response = admin_a.post("/api/native/admin/users", headers=HEADERS,
                                 json={"email": f"extra-{index}@example.test", "name": f"Extra {index}"})
         assert response.status_code == 200
+
+
+def test_global_dashboard_shows_the_deployed_commit(superadmin, monkeypatch):
+    monkeypatch.delenv("SOURCE_COMMIT", raising=False)
+    assert superadmin.get("/api/native/superadmin/dashboard").json()["version"] is None
+    monkeypatch.setenv("SOURCE_COMMIT", "c12e3725f0a9d1b2c3d4e5f60718293a4b5c6d7e")
+    assert superadmin.get("/api/native/superadmin/dashboard").json()["version"] == "c12e372"

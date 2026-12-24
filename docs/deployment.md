@@ -28,6 +28,7 @@ The port is bound to 127.0.0.1 by default. For an installation reachable from ot
 - `SENSI_COOKIE_SECURE=true`.
 - `SENSI_FORWARDED_ALLOW_IPS` to the addresses actually used by the proxy (default `*`, suited to a containerized proxy such as Traefik/Coolify that connects from the Docker network rather than from 127.0.0.1; restrict it if the application port is exposed more widely).
 - If needed, `SENSI_BIND_ADDRESS` to the appropriate listening interface.
+- Optionally, the `SOURCE_COMMIT` build argument (Coolify: enable *Include Source Commit in Build*): the SUPERADMIN overview then shows the deployed commit. It is never shown to other users.
 
 Preserve the Host header and forward X-Forwarded-Proto. All React, API and media routes must share the same origin. The CSRF check compares the origin and requires the application header. Do not enable permissive CORS.
 

@@ -1,6 +1,6 @@
 import { Bell, Menu as MenuIcon, ShieldCheck } from 'lucide-react';
 import type { Appearance, Lang, User } from './types';
-import { navEntry } from './Sidebar';
+import { adminViewOf, navEntry } from './Sidebar';
 import { Logo } from './ui';
 import { Breadcrumb, IconButton, type Crumb } from './components/ui';
 import { LanguageSwitcher, ThemeToggle, UserMenu, roleName } from './components/shared';
@@ -21,7 +21,9 @@ const DETAILS: [RegExp, TextKey][] = [
 
 /** Breadcrumb levels for a route: role space › section (› detail). Every level but the last links. */
 export function topbarCrumbs(route: string, role: User['role'], roleLabel: string, lang: Lang): Crumb[] {
-  const home = roleHome(role), crumbs: Crumb[] = [{ label: roleLabel, href: '#/' + home }];
+  // An admin's own training is its own space: "Apprendre › Mes formations", not "Administration › …".
+  const crumbs: Crumb[] = role === 'admin' && adminViewOf(route, null) === 'learn'
+    ? [{ label: t(lang, 'sidebar.learn'), href: '#/courses' }] : [{ label: roleLabel, href: '#/' + roleHome(role) }];
   if (/^modules\/\d+$/.test(route)) return [...crumbs, { label: t(lang, 'topbar.myCourses'), href: '#/courses' }, { label: t(lang, 'topbar.module') }];
   const entry = navEntry(route, lang);
   if (!entry) return [...crumbs, { label: t(lang, 'topbar.training') }];

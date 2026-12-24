@@ -1051,7 +1051,8 @@
     "simulationNeedsAiConnection": "La generación de simulaciones usa la conexión IA: configúrala en Configuración.",
     "localGenerationIsOffUseAiConnection": "No hay conexión IA: configúrala en Configuración, o usa la plantilla de prompt con tu asistente y luego importa el resultado.",
     "platformSettingsDescription": "Configuración de la plataforma: la conexión IA utilizada para el catálogo compartido.",
-    "aiConnectionReady": "Conexión IA lista: {{model}}."
+    "aiConnectionReady": "Conexión IA lista: {{model}}.",
+    "deployedVersion": "Versión desplegada: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "¿Descartar los cambios sin guardar?",
@@ -1133,7 +1134,8 @@
     "learn": "Aprender",
     "sidebar": "Barra lateral",
     "mainNavigation": "Navegación principal",
-    "unread": "{{unreadCount}} no leídas"
+    "unread": "{{unreadCount}} no leídas",
+    "view": "Vista"
   },
   "shared": {
     "accountMenuFor": "Menú de la cuenta de ",

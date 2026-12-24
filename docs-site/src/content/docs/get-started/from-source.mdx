@@ -1,0 +1,126 @@
+---
+title: Install from source
+description: Run Waresens without Docker to develop, test or contribute.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import InstallPath from '../../../components/InstallPath.astro';
+
+<InstallPath current="install" />
+
+Use this mode to work on the code. For a server, prefer the [production installation](/get-started/production/) with Docker.
+
+**You need:** Linux, macOS or WSL2, Git, Python 3.12 or later, Node.js 22.12 or later. See [Prerequisites](/get-started/prerequisites/).
+
+## 1. Install the dependencies
+
+<Steps>
+
+1. **Clone the repository.**
+
+   ```bash
+   git clone https://github.com/haysec/Waresens.git
+   cd Waresens
+   ```
+
+2. **Install the Python dependencies** in a virtual environment. The versions are pinned in `requirements-api.lock`.
+
+   ```bash
+   python3 -m venv .venv-native
+   .venv-native/bin/pip install -r requirements-api.lock
+   ```
+
+3. **Build the interface.** The server serves `frontend/dist` under `/learn/`.
+
+   ```bash
+   cd frontend
+   npm ci
+   npm run build
+   cd ..
+   ```
+
+</Steps>
+
+## 2. Start the server
+
+<Tabs syncKey="source-db">
+<TabItem label="Demo data (SQLite)">
+
+The demo launcher creates an isolated SQLite database in `.demo/`, with the sample courses and the [demo accounts](/get-started/demo/). It ignores `DATABASE_URL`, so it can never touch another database.
+
+```bash
+.venv-native/bin/python -m api.demo --port 8001
+```
+
+```text
+Isolated demo ready. Login details are documented in api/README.md.
+Open http://127.0.0.1:8001/learn/
+```
+
+Delete the `.demo/` folder to start over.
+
+</TabItem>
+<TabItem label="Your PostgreSQL">
+
+Without Docker, nothing reads `.env`: export the variables in your shell. `api.serve` creates the missing tables and the first admin, like the container does.
+
+```bash
+export DATABASE_URL='postgresql+psycopg2://sensi:password@localhost:5432/sensiapp'
+export SENSI_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export SENSI_ADMIN_EMAIL='admin@example.com'
+export SENSI_ADMIN_PASSWORD='a password of 12 characters or more'
+export SENSI_COOKIE_SECURE=false        # local HTTP only
+export SENSI_DATA_DIR="$PWD/.data"     # uploads go to .data/uploads
+.venv-native/bin/python -m api.serve
+```
+
+Keep the same `SENSI_SECRET_KEY` between runs, or everyone is signed out. On an **existing** database, apply the migrations first, as the container does at start:
+
+```bash
+for migration in scripts/migrate-*.py; do .venv-native/bin/python "$migration"; done
+```
+
+</TabItem>
+</Tabs>
+
+Open [http://127.0.0.1:8001/learn/](http://127.0.0.1:8001/learn/).
+
+## 3. Develop the interface with live reload
+
+Keep the server running on port 8001, then start Vite in another terminal. It proxies `/api/native` and `/media` to the server.
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the address printed by Vite, followed by `/learn/` (by default `http://localhost:5173/learn/`).
+
+## 4. Run the tests
+
+```bash
+# Backend
+.venv-native/bin/python -m pytest tests
+
+# Frontend: unit tests, type check and production build
+cd frontend
+npm test
+npx tsc -b
+npm run build
+```
+
+The tests use temporary databases and never send real emails. The full browser scenario is in `scripts/verify-platform.mjs`; it needs Playwright with Chrome and a running demo. See [Verification](/guides/verification/).
+
+<Aside type="tip" title="Ready to contribute">
+The tests pass and the app opens at `/learn/`. Read [CONTRIBUTING.md](https://github.com/haysec/Waresens/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/haysec/Waresens/blob/main/CODE_OF_CONDUCT.md), then open a pull request. Report vulnerabilities privately as described in [SECURITY.md](https://github.com/haysec/Waresens/blob/main/SECURITY.md).
+</Aside>
+
+## Edit this documentation
+
+The guides live in `docs/`, the other pages in `docs-site/src/content/docs/`. Preview the site with:
+
+```bash
+cd docs-site
+npm ci
+npm run dev
+```

@@ -1087,7 +1087,8 @@
     "simulationNeedsAiConnection": "يستخدم إنشاء المحاكاة اتصال الذكاء الاصطناعي: قم بتكوينه في الإعدادات.",
     "localGenerationIsOffUseAiConnection": "لا يوجد اتصال بالذكاء الاصطناعي: قم بتكوينه في الإعدادات، أو استخدم نموذج المطالبة مع مساعدك ثم استورد النتيجة.",
     "platformSettingsDescription": "إعدادات المنصة: اتصال الذكاء الاصطناعي المستخدم للكتالوج المشترك.",
-    "aiConnectionReady": "اتصال الذكاء الاصطناعي جاهز: {{model}}."
+    "aiConnectionReady": "اتصال الذكاء الاصطناعي جاهز: {{model}}.",
+    "deployedVersion": "الإصدار المنشور: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "هل تريد تجاهل التغييرات غير المحفوظة؟",
@@ -1169,7 +1170,8 @@
     "learn": "التعلّم",
     "sidebar": "الشريط الجانبي",
     "mainNavigation": "التنقل الرئيسي",
-    "unread": "{{unreadCount}} غير مقروءة"
+    "unread": "{{unreadCount}} غير مقروءة",
+    "view": "عرض"
   },
   "shared": {
     "accountMenuFor": "قائمة حساب ",

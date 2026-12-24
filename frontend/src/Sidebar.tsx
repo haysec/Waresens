@@ -1,10 +1,11 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { Award, Bell, BookOpen, Fish, Lightbulb, Megaphone, Building2, CircleHelp, ClipboardList, Crosshair, FileQuestion, KeyRound, LayoutDashboard, Mail, Network, ScrollText, Settings, UserRound, UsersRound, X } from 'lucide-react';
 import type { Lang, User } from './types';
 import { t, type TextKey } from './i18n';
 import { Logo } from './ui';
+import { Segmented } from './components/ui';
 import { prefersReducedMotion } from './animations';
 import './sidebar.css';
 
@@ -26,6 +27,12 @@ export function navEntry(route: string, lang: Lang) {
 export function navLabel(route: string, lang: Lang) {
   return navEntry(route, lang)?.label ?? null;
 }
+type AdminView = 'manage' | 'learn';
+const VIEW_KEY = 'waresens.adminView.';
+/** Which of an admin's two views a route belongs to: the learner pages (and an open course) are "learn". */
+export function adminViewOf(route: string, moduleId: number | null): AdminView {
+  return moduleId !== null || /^modules\/\d+$/.test(route) || learnerLinks.some(([path]) => route === path || route.startsWith(path + '/')) ? 'learn' : 'manage';
+}
 // Names that only mean "nothing customized yet" — the product name is shown instead.
 const DEFAULT_ORG_NAMES = ['Waresens', 'Sensyware', 'HayAware'];
 
@@ -38,7 +45,19 @@ export function Sidebar({ lang, user, route, moduleId, brand, brandLogo, unreadC
   unreadCount: number; roleLabel: string; onClose: () => void; onHelp: () => void;
 }) {
   const admin = user.role === 'admin', manager = user.role === 'manager' || admin, superadmin = user.role === 'superadmin';
-  const groups: { id: string; label: string; links: readonly NavLink[] }[] = [
+  // An admin has two views, so the sidebar only lists one of them at a time: administration ("Piloter") or
+  // their own training ("Apprendre"). The view follows the current page; the switch opens the other one.
+  const view = adminViewOf(route, moduleId);
+  useEffect(() => {
+    if (admin) try { sessionStorage.setItem(VIEW_KEY + view, route); } catch { /* storage disabled */ }
+  }, [admin, view, route]);
+  function switchView(next: AdminView) {
+    if (next === view) return;
+    let last: string | null = null;
+    try { last = sessionStorage.getItem(VIEW_KEY + next); } catch { /* storage disabled */ }
+    window.location.hash = '#/' + (last || (next === 'learn' ? 'courses' : 'admin/dashboard'));
+  }
+  const allGroups: { id: string; label: string; links: readonly NavLink[] }[] = [
     ...(superadmin ? [{ id: 'platform', label: t(lang, 'sidebar.platform'), links: superadminLinks }] : []),
     // The Studio is hidden for an admin of the catalog's own organization (only the superadmin edits the catalog).
     ...(admin ? [{ id: 'manage', label: t(lang, 'sidebar.manage'), links: brand?.can_author_courses === false ? adminLinks.filter(([path]) => path !== 'admin/studio') : adminLinks }] : []),
@@ -46,6 +65,7 @@ export function Sidebar({ lang, user, route, moduleId, brand, brandLogo, unreadC
     // An organisation can opt out of the simulations: its members then do not see the entry.
     ...(!superadmin ? [{ id: 'learn', label: t(lang, 'sidebar.learn'), links: brand?.simulations_enabled === false ? learnerLinks.filter(([path]) => path !== 'simulations') : learnerLinks }] : []),
   ];
+  const groups = admin ? allGroups.filter(group => group.id === view) : allGroups;
   // A sub-page (a team's collaborators, a course in the studio…) keeps its section highlighted.
   const isActive = (path: string) => route === path || route.startsWith(path + '/')
     || path === 'courses' && moduleId !== null;
@@ -77,7 +97,7 @@ export function Sidebar({ lang, user, route, moduleId, brand, brandLogo, unreadC
     const observer = new ResizeObserver(() => place(false));
     observer.observe(nav);
     return () => observer.disconnect();
-  }, [activePath, lang, groups.length]);
+  }, [activePath, lang, groups.length, view]);
 
   useGSAP(() => {
     if (prefersReducedMotion()) return;
@@ -100,10 +120,16 @@ export function Sidebar({ lang, user, route, moduleId, brand, brandLogo, unreadC
       <span className="sb-workspace-copy"><strong title={orgName}>{orgName}</strong><small>{roleLabel}</small></span>
     </div>
 
+    {admin && <div className="sb-switch">
+      <Segmented<AdminView> label={t(lang, 'sidebar.view')} value={view} onChange={switchView}
+        options={[{ value: 'manage', label: t(lang, 'sidebar.manage') }, { value: 'learn', label: t(lang, 'sidebar.learn') }]} />
+    </div>}
+
     <nav ref={navRef} aria-label={t(lang, 'sidebar.mainNavigation')} className="sb-nav">
       <span ref={pillRef} className="sb-pill" aria-hidden="true" />
       {groups.map(group => <div className="sb-group" key={group.id}>
-        <div className="sb-label">{group.label}</div>
+        {/* With the switch above, an admin's single group needs no heading. */}
+        {!admin && <div className="sb-label">{group.label}</div>}
         {group.links.map(([path, label, Icon]) => {
           const active = path === activePath;
           return <a key={path} data-path={path} className={'sb-item' + (active ? ' is-active' : '')} href={'#/' + path}

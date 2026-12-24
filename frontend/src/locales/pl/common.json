@@ -1069,7 +1069,8 @@
     "simulationNeedsAiConnection": "Generowanie symulacji korzysta z połączenia AI: skonfiguruj je w Ustawieniach.",
     "localGenerationIsOffUseAiConnection": "Brak połączenia AI: skonfiguruj je w Ustawieniach lub użyj szablonu podpowiedzi z własnym asystentem, a następnie zaimportuj wynik.",
     "platformSettingsDescription": "Ustawienia platformy: połączenie AI używane dla współdzielonego katalogu.",
-    "aiConnectionReady": "Połączenie AI gotowe: {{model}}."
+    "aiConnectionReady": "Połączenie AI gotowe: {{model}}.",
+    "deployedVersion": "Wdrożona wersja: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "Odrzucić niezapisane zmiany?",
@@ -1151,7 +1152,8 @@
     "learn": "Nauka",
     "sidebar": "Pasek boczny",
     "mainNavigation": "Nawigacja główna",
-    "unread": "{{unreadCount}} nieprzeczytanych"
+    "unread": "{{unreadCount}} nieprzeczytanych",
+    "view": "Widok"
   },
   "shared": {
     "accountMenuFor": "Menu konta ",

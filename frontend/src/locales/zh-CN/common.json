@@ -1051,7 +1051,8 @@
     "simulationNeedsAiConnection": "生成模拟需要使用 AI 连接：请在设置中配置。",
     "localGenerationIsOffUseAiConnection": "无 AI 连接：请在设置中配置，或使用提示模板配合您的助手，然后导入结果。",
     "platformSettingsDescription": "平台设置：用于共享目录的 AI 连接。",
-    "aiConnectionReady": "AI 连接就绪：{{model}}。"
+    "aiConnectionReady": "AI 连接就绪：{{model}}。",
+    "deployedVersion": "已部署版本：{{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "放弃未保存的更改？",
@@ -1133,7 +1134,8 @@
     "learn": "学习",
     "sidebar": "侧边栏",
     "mainNavigation": "主导航",
-    "unread": "{{unreadCount}} 条未读"
+    "unread": "{{unreadCount}} 条未读",
+    "view": "视图"
   },
   "shared": {
     "accountMenuFor": "账户菜单：",

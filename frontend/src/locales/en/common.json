@@ -1178,6 +1178,7 @@
     "atLeast12CharactersOpenSessions": "At least 12 characters. Open sessions will be signed out.",
     "userQuota2": "User quota: {{value}} / {{maxusers}}",
     "platformOverview": "Platform / Overview",
+    "deployedVersion": "Deployed version: {{commit}}",
     "runThePlatform": "Run the platform",
     "aggregateIndicatorsAcrossEveryCustomerOrganization": "Aggregate indicators across every customer organization.",
     "keyIndicators": "Key indicators",
@@ -1351,6 +1352,7 @@
     "myTeam": "My team",
     "learn": "Learn",
     "sidebar": "Sidebar",
+    "view": "View",
     "mainNavigation": "Main navigation",
     "unread": "{{unreadCount}} unread"
   },

@@ -1060,7 +1060,8 @@
     "simulationNeedsAiConnection": "Generarea simulărilor folosește conexiunea IA: configurați-o în Setări.",
     "localGenerationIsOffUseAiConnection": "Nicio conexiune IA: configurați-o în Setări sau folosiți șablonul de prompt cu asistentul dvs. și apoi importați rezultatul.",
     "platformSettingsDescription": "Setările platformei: conexiunea IA folosită pentru catalogul partajat.",
-    "aiConnectionReady": "Conexiune IA pregătită: {{model}}."
+    "aiConnectionReady": "Conexiune IA pregătită: {{model}}.",
+    "deployedVersion": "Versiune implementată: {{commit}}"
   },
   "courseEditor": {
     "discardUnsavedChanges": "Renunțați la modificările nesalvate?",
@@ -1142,7 +1143,8 @@
     "learn": "Învățare",
     "sidebar": "Bară laterală",
     "mainNavigation": "Navigare principală",
-    "unread": "{{unreadCount}} necitite"
+    "unread": "{{unreadCount}} necitite",
+    "view": "Vizualizare"
   },
   "shared": {
     "accountMenuFor": "Meniu cont pentru ",

@@ -1,0 +1,98 @@
+---
+title: Verify your installation
+description: Commands and expected results to confirm that a Waresens instance works.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import InstallPath from '../../../components/InstallPath.astro';
+
+<InstallPath current="verify" />
+
+Run these checks after every installation or update. For the demo, add `-f compose.demo.yaml` to each `docker compose` command.
+
+<Steps>
+
+1. **The containers are up and healthy.**
+
+   ```bash
+   docker compose ps
+   ```
+
+   Expected for production (shortened):
+
+   ```text
+   NAME             SERVICE   STATUS                 PORTS
+   sensiapp-app-1   app       Up 2 minutes (healthy) 127.0.0.1:8001->8001/tcp
+   sensiapp-db-1    db        Up 2 minutes (healthy) 5432/tcp
+   ```
+
+   - `(health: starting)`: wait. The app's health check starts after 30 seconds, then runs every 15 seconds.
+   - `(unhealthy)`, `Restarting` or `Exited`: read the logs (next step) and see [Troubleshooting](/get-started/troubleshooting/#a-container-keeps-restarting-or-exits).
+   - `5432/tcp` without an address means PostgreSQL is **not** published on the host. This is expected.
+
+2. **The logs show a clean start.**
+
+   ```bash
+   docker compose logs --tail=80 app
+   # follow live, Ctrl+C to stop
+   docker compose logs -f app
+   ```
+
+   Expected in production:
+
+   ```text
+   entrypoint: running /app/scripts/migrate-add-course-kind.py
+   …
+   INFO:     Application startup complete.
+   INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+   ```
+
+   The demo prints `Waresens demonstration ready.` and runs no migration. A `Traceback`, `RuntimeError` or `Error` line points to the problem.
+
+3. **The health endpoint answers.** It also checks the database connection.
+
+   ```bash
+   curl http://127.0.0.1:8001/api/native/health
+   ```
+
+   ```json
+   {"status":"ok"}
+   ```
+
+   A `503` with `{"detail":"Database unavailable"}` means the app runs but cannot reach PostgreSQL.
+
+4. **The interface is served.**
+
+   ```bash
+   curl -sI http://127.0.0.1:8001/ | head -n 3
+   ```
+
+   Expect a `307` redirect to `/learn/`. Then open `http://localhost:8001/learn/` in a browser: the sign-in page appears.
+
+5. **You can sign in** with the first admin (production) or a demo account (demo), and the admin menu shows **Users**, **Teams** and the **Studio**.
+
+6. **Through the public address** (production): repeat step 3 with your domain, and check that the browser shows a valid HTTPS certificate.
+
+   ```bash
+   curl https://awareness.example.com/api/native/health
+   ```
+
+</Steps>
+
+<Aside type="tip" title="Your installation works when">
+- every container shows `(healthy)`,
+- `/api/native/health` returns `{"status":"ok"}`,
+- you can sign in at `/learn/` and stay signed in after reloading the page.
+</Aside>
+
+## Optional features
+
+| Feature | How to check |
+|---|---|
+| **Email** | Invite a user. With a provider configured, the email arrives; without one, it waits in the outbox, under Settings → Reminders. |
+| **SSO** | The Microsoft or Google button appears on the sign-in page once both values of the provider are set and the organization turned it on. See [SSO](/guides/sso/). |
+| **AI** | Settings → AI connection → **Test** sends a small real request. See [AI connection](/configuration/ai/). |
+| **Phishing** | Phishing → send the test email to yourself before launching a campaign. See [Phishing simulations](/guides/phishing/). |
+| **Deployed version** | Superadmins see the deployed commit on the platform overview when the image was built with `SOURCE_COMMIT`. |
+
+Something does not match? Go to [Troubleshooting](/get-started/troubleshooting/).

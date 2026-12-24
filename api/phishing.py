@@ -20,6 +20,7 @@ import random
 import re
 import secrets
 import smtplib
+import ssl
 from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
@@ -125,11 +126,17 @@ def build_email(source, user, company, domain, token):
 
 
 def deliver(message):
-    """Sends through the dedicated simulation mail server (Postfix with DKIM), never the platform's provider."""
+    """Sends through the simulation mail server (own Postfix or an external SMTP), never the platform's provider."""
     host = os.environ["SENSI_PHISHING_SMTP_HOST"]
-    with smtplib.SMTP(host, int(os.environ.get("SENSI_PHISHING_SMTP_PORT", "25")), timeout=20) as smtp:
-        if os.environ.get("SENSI_PHISHING_SMTP_TLS", "false").lower() == "true":
-            smtp.starttls()
+    port = int(os.environ.get("SENSI_PHISHING_SMTP_PORT", "25"))
+    context = ssl.create_default_context()  # verifies the server's certificate
+    # Implicit TLS (usually port 465) for providers that do not offer STARTTLS.
+    ssl_setting = os.environ.get("SENSI_PHISHING_SMTP_SSL", "").strip().lower()  # empty means automatic
+    implicit = ssl_setting == "true" or (not ssl_setting and port == 465)
+    connection = smtplib.SMTP_SSL(host, port, timeout=20, context=context) if implicit else smtplib.SMTP(host, port, timeout=20)
+    with connection as smtp:
+        if not implicit and os.environ.get("SENSI_PHISHING_SMTP_TLS", "false").lower() == "true":
+            smtp.starttls(context=context)
         if os.environ.get("SENSI_PHISHING_SMTP_USER"):
             smtp.login(os.environ["SENSI_PHISHING_SMTP_USER"], os.environ.get("SENSI_PHISHING_SMTP_PASSWORD", ""))
         smtp.send_message(message)

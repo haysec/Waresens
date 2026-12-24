@@ -1,0 +1,115 @@
+---
+title: Demo installation
+description: Run a disposable Waresens instance with sample courses and accounts, in about five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import InstallPath from '../../../components/InstallPath.astro';
+
+<InstallPath current="install" />
+
+The demo runs Waresens alone, with a SQLite database in a dedicated Docker volume. It contains ten bilingual courses, one team with assignments and accounts for every role. It never reads `DATABASE_URL` and never touches PostgreSQL.
+
+**You need:** Git, Docker and Docker Compose v2. See [Prerequisites](/get-started/prerequisites/).
+
+<Steps>
+
+1. **Check that Docker is running.**
+
+   ```bash
+   docker compose version
+   docker info --format '{{.ServerVersion}}'
+   ```
+
+   Both commands must print a version. If the second one fails, start Docker Desktop or the Docker service: see [Docker is not running](/get-started/troubleshooting/#docker-is-not-running).
+
+2. **Clone the repository.**
+
+   ```bash
+   git clone https://github.com/haysec/Waresens.git
+   cd Waresens
+   ```
+
+3. **Build and start the container.** The first build downloads the base images and compiles the interface; it takes a few minutes.
+
+   ```bash
+   docker compose -f compose.demo.yaml up --build -d
+   ```
+
+4. **Check its state.** Wait until `STATUS` shows `(healthy)`, about 30 seconds after the start. The output below is shortened.
+
+   ```bash
+   docker compose -f compose.demo.yaml ps
+   ```
+
+   ```text
+   NAME                  SERVICE   STATUS                    PORTS
+   sensiapp-demo-app-1   app       Up 1 minute (healthy)     127.0.0.1:8001->8001/tcp
+   ```
+
+   The logs end with the demo message and the server address:
+
+   ```bash
+   docker compose -f compose.demo.yaml logs app
+   ```
+
+   ```text
+   Waresens demonstration ready. Demo accounts are documented in README.md.
+   INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+   ```
+
+5. **Open the application** at [http://localhost:8001/learn/](http://localhost:8001/learn/).
+
+6. **Sign in with a demo account.** All of them use the password `SensiDemo!2026`.
+
+   | Role | Email | What you see |
+   |---|---|---|
+   | Admin | `admin@sensiapp.local` | Users, teams, courses, Studio, phishing, settings, logs |
+   | Manager | `manager@sensiapp.local` | Indicators and reports of their team |
+   | Learner | `demo@sensiapp.local` | Assigned courses, quizzes, certificates |
+
+7. **Explore.** A few ideas:
+   - As the learner, follow **Phishing: spot the clues, verify the request** and take its quiz.
+   - As the admin, open the **Studio**, duplicate a course and try the interactive blocks.
+   - As the manager, open the dashboard and export a CSV or PDF report.
+
+</Steps>
+
+<Aside type="tip" title="It works if…">
+`docker compose -f compose.demo.yaml ps` shows `(healthy)` and the sign-in page opens at `http://localhost:8001/learn/`. More checks in [Verify your installation](/get-started/verify/).
+</Aside>
+
+## Use another port
+
+If port 8001 is already used, choose another one. The demo builds its links from the same variable.
+
+```bash
+SENSI_PORT=8010 docker compose -f compose.demo.yaml up --build -d
+```
+
+Then open `http://localhost:8010/learn/`.
+
+## Stop, restart, reset
+
+```bash
+# Stop and remove the container; the data stays in the demo_data volume
+docker compose -f compose.demo.yaml down
+
+# Start again with the same data
+docker compose -f compose.demo.yaml up -d
+
+# Start over from a fresh demo: also deletes the demo volume
+docker compose -f compose.demo.yaml down -v
+```
+
+<Aside type="caution">
+`down -v` deletes the demo volume and everything you created in the demo. It does not touch a production installation, which uses another Compose project (`sensiapp`).
+</Aside>
+
+## Limits of the demo
+
+- No email is sent: invitations and reminders appear in the admin outbox (Settings).
+- Reminders and phishing campaigns are not scheduled.
+- Accounts use a public password, and the port listens on `127.0.0.1` only.
+
+Ready for real users? Go to the [production installation](/get-started/production/).
