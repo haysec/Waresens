@@ -10,7 +10,7 @@ import InstallPath from '../../../components/InstallPath.astro';
 
 Use this mode to work on the code. For a server, prefer the [production installation](/get-started/production/) with Docker.
 
-**You need:** Linux, macOS or WSL2, Git, Python 3.12 or later, Node.js 22.12 or later. See [Prerequisites](/get-started/prerequisites/).
+**You need:** Linux, macOS or WSL2, Git, Python 3.12 or later with the `venv` module, Node.js 22.12 or later with npm. On Debian and Ubuntu, install `python3-venv` and a current Node.js first: see [Prerequisites](/get-started/prerequisites/#python-and-nodejs-for-the-from-source-mode).
 
 ## 1. Install the dependencies
 
@@ -23,7 +23,7 @@ Use this mode to work on the code. For a server, prefer the [production installa
    cd Waresens
    ```
 
-2. **Install the Python dependencies** in a virtual environment. The versions are pinned in `requirements-api.lock`.
+2. **Install the Python dependencies** in a virtual environment. The versions are pinned in `requirements-api.lock`. If `python3 -m venv` fails on Debian or Ubuntu, run `sudo apt install python3-venv` and try again.
 
    ```bash
    python3 -m venv .venv-native
@@ -38,6 +38,8 @@ Use this mode to work on the code. For a server, prefer the [production installa
    npm run build
    cd ..
    ```
+
+   Vite may warn that some chunks are larger than 500 kB: this is expected and does not affect the build.
 
 </Steps>
 
@@ -56,6 +58,8 @@ The demo launcher creates an isolated SQLite database in `.demo/`, with the samp
 Isolated demo ready. Login details are documented in api/README.md.
 Open http://127.0.0.1:8001/learn/
 ```
+
+The first start takes about 30 seconds while the demo database is created, with no output in between. Warnings such as `SAWarning: ... unresolvable cycles between tables "teams, users"` may appear before: they are harmless.
 
 Delete the `.demo/` folder to start over.
 

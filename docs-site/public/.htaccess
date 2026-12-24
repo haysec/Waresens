@@ -1,0 +1,2 @@
+# docs.waresens.com on Apache (Hostinger): show the documentation's own not-found page.
+ErrorDocument 404 /404.html

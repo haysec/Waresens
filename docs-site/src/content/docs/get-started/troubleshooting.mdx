@@ -201,6 +201,31 @@ curl -i http://127.0.0.1:8001/api/native/health    # on the server itself
 - Keep `SENSI_FORWARDED_ALLOW_IPS=*` while the port is bound to `127.0.0.1`, or set the address the container sees for your proxy.
 - Use HTTPS with `SENSI_COOKIE_SECURE=true`, or HTTP with `false` for local tests only.
 
+## Python or Node.js setup fails (from source)
+
+**Symptom.** `python3 -m venv .venv-native` stops with an error mentioning `ensurepip` or a failing command; or `npm ci` / `npm run build` fails, or `npm` is not found.
+
+**Probable cause.** On Debian and Ubuntu, the `venv` module is a separate package. The distribution's Node.js is older than 22.12, and npm is packaged separately.
+
+**Diagnosis.**
+
+```bash
+python3 --version
+python3 -c "import ensurepip" && echo "venv OK"
+node --version
+npm --version
+```
+
+**Fix.** Install `python3-venv` (`sudo apt install python3-venv`, or the version matching yours such as `python3.12-venv`), delete the partial `.venv-native` folder, and create it again. Install Node.js 22.12 or later with [nvm](https://github.com/nvm-sh/nvm) or [NodeSource](https://github.com/nodesource/distributions). See [Prerequisites](/get-started/prerequisites/#python-and-nodejs-for-the-from-source-mode).
+
+## Warnings at startup (from source)
+
+**Symptom.** The demo prints `SAWarning: ... unresolvable cycles between tables "teams, users"`, then nothing for about 30 seconds before `Isolated demo ready`.
+
+**Probable cause.** The warning comes from the two tables that reference each other; the pause is the creation of the demo database.
+
+**Fix.** Nothing to do: both are expected and harmless. Wait for `Isolated demo ready`.
+
 ## Still stuck?
 
 - Read the full logs: `docker compose logs app > waresens.log`, and remove any secret before sharing it.

@@ -34,7 +34,10 @@ class Team(SQLModel, table=True):
     # platform_team_managers and levels in `level` (scripts/migrate-team-levels.py copied both).
     manager_id: Optional[int] = Field(
         default=None,
-        sa_column=Column(Integer, ForeignKey("users.id"), nullable=True),
+        # use_alter: teams and users reference each other; this lets SQLAlchemy order the tables without
+        # warnings (the constraint is added after both tables; SQLite keeps it inline). Same name as
+        # PostgreSQL's default, so existing databases match.
+        sa_column=Column(Integer, ForeignKey("users.id", use_alter=True, name="teams_manager_id_fkey"), nullable=True),
     )
     formation_profile_id: Optional[int] = Field(
         default=None, foreign_key="formation_profiles.id"

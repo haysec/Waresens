@@ -16,12 +16,33 @@ import InstallPath from '../../../components/InstallPath.astro';
 | **Docker Engine** | ✓ | ✓ | | `docker version` |
 | **Docker Compose v2** (the `docker compose` plugin) | ✓ | ✓ | | `docker compose version` |
 | **Python 3** (any recent version, only for `scripts/configure-local.py`) | | ✓ | | `python3 --version` |
-| **Python 3.12 or later** | | | ✓ | `python3 --version` |
-| **Node.js 22.12 or later** and npm | | | ✓ | `node --version` |
+| **Python 3.12 or later**, with the `venv` module | | | ✓ | `python3 --version` |
+| **Node.js 22.12 or later** and npm | | | ✓ | `node --version` and `npm --version` |
 
 <Aside title="Compose v2 is required">
 The Compose files use a top-level `name` and `depends_on` with `condition: service_healthy`. Use the `docker compose` plugin (v2), not the old `docker-compose` v1 command. `docker compose version` must print `v2.x` or later.
 </Aside>
+
+### Python and Node.js for the "from source" mode
+
+Distribution packages are often missing a piece or too old:
+
+- **Python `venv`** is a separate package on Debian and Ubuntu. Without it, `python3 -m venv` stops with an error. Install it first:
+
+  ```bash
+  sudo apt install python3-venv
+  ```
+
+  If your system has several Python versions, install the one matching yours, for example `python3.12-venv`.
+
+- **Node.js**: the Debian and Ubuntu packages are often older than 22.12 (Debian 13 ships Node 20), and npm is packaged separately. Install a current version with [nvm](https://github.com/nvm-sh/nvm) or the [NodeSource packages](https://github.com/nodesource/distributions), then check it:
+
+  ```bash
+  node --version   # v22.12.0 or later
+  npm --version
+  ```
+
+  On macOS, `brew install node@22` also works.
 
 The image itself pins its runtime: Node 22 to build the interface, Python 3.12 to run the server and PostgreSQL 17. You do not install them yourself with Docker.
 
