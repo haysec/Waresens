@@ -47,7 +47,7 @@ The demo runs Waresens alone, with a SQLite database in a dedicated Docker volum
    sensiapp-demo-app-1   app       Up 1 minute (healthy)     127.0.0.1:8001->8001/tcp
    ```
 
-   The logs end with the demo message and the server address:
+   The logs show the demo message and the server address, followed by one health check line every 15 seconds:
 
    ```bash
    docker compose -f compose.demo.yaml logs app

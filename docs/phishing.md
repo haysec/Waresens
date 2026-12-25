@@ -28,6 +28,8 @@ are optional too. The emails use **domains bought only for simulations**, never 
 - Buy 2 or 3 **generic**, credible domains (e.g. `suivi-livraison-colis.fr`, `portail-documents.com`).
   Never impersonate a real brand (La Poste, Microsoft, a bank…): legal risk (trademark infringement, UDRP).
 - Add them in Waresens: superadmin → **Phishing → Domains**.
+- Fill the template library once: superadmin → **Phishing → Library → Import the default templates** (four French
+  templates). Organizations can also write their own.
 
 DNS for each domain:
 
@@ -68,11 +70,37 @@ non_smtpd_milters = inet:localhost:8891
 DKIM, for each domain:
 
 ```bash
+sudo mkdir -p /etc/opendkim/keys/suivi-livraison-colis.fr
 sudo opendkim-genkey -b 2048 -d suivi-livraison-colis.fr -s mail -D /etc/opendkim/keys/suivi-livraison-colis.fr
+sudo chown -R opendkim:opendkim /etc/opendkim/keys   # OpenDKIM cannot read a key owned by root
 # publish the content of mail.txt as the domain's "mail._domainkey" TXT record
 ```
 
-`/etc/opendkim.conf`: `Socket inet:8891@localhost`, `KeyTable`, `SigningTable` listing each domain.
+`/etc/opendkim.conf` (excerpts):
+
+```
+Mode                sv
+Socket              inet:8891@localhost
+KeyTable            /etc/opendkim/KeyTable
+SigningTable        refile:/etc/opendkim/SigningTable
+# Required: OpenDKIM only signs mail coming from these hosts (127.0.0.1 alone by default),
+# and the emails come from the Waresens server.
+InternalHosts       127.0.0.1, <Waresens-server-IP>
+```
+
+`/etc/opendkim/KeyTable`, one line per domain:
+
+```
+mail._domainkey.suivi-livraison-colis.fr suivi-livraison-colis.fr:mail:/etc/opendkim/keys/suivi-livraison-colis.fr/mail.private
+```
+
+`/etc/opendkim/SigningTable`, one line per domain:
+
+```
+*@suivi-livraison-colis.fr mail._domainkey.suivi-livraison-colis.fr
+```
+
+Then `sudo systemctl restart opendkim postfix`.
 Firewall: open inbound port 25 to the Waresens server only.
 
 ## 3. Waresens environment variables
@@ -113,6 +141,16 @@ Before choosing a provider, check:
 - **Your organization's own Microsoft 365 or Exchange relay** also works (an SMTP relay connector): the emails
   stay internal, which makes allowlisting simpler, but the sender domain must be an accepted domain of the
   tenant, which makes the simulation less realistic.
+
+## 3c. Check with a test email
+
+1. As an organization admin: **Phishing → Campaigns → New campaign**, choose a template and a domain, then
+   **Send a test email**. It arrives in your mailbox with `[TEST]` in the subject. Its link opens the real pages,
+   but nothing is recorded.
+2. In the email's headers, check `DKIM-Signature: ... d=<simulation-domain>`. No signature: see `InternalHosts`
+   in section 2.
+3. Launch the campaign. Sending starts within a minute of the start time (spread over the chosen hours), and the
+   results appear in the campaign as people open, click and submit.
 
 ## 4. Allowlisting at each customer (required)
 

@@ -191,21 +191,23 @@ SENSI_COOKIE_SECURE=true
 
 ## 5. Backups and restore
 
-Back up the database, the media and `.env` **on the same date**.
+Back up the database, the media and `.env` **on the same date**. Run the commands from the `Waresens` folder; the files go to a folder outside the repository, so that Git never lists them.
 
 ```bash
+mkdir -p ../waresens-backups
+
 # Database (custom format)
-docker compose exec -T db pg_dump -U sensi -d sensiapp -Fc > sensiapp-$(date +%F).dump
+docker compose exec -T db pg_dump -U sensi -d sensiapp -Fc > ../waresens-backups/sensiapp-$(date +%F).dump
 
 # Media
-docker compose exec -T app tar -czf - -C /data . > media-$(date +%F).tar.gz
+docker compose exec -T app tar -czf - -C /data . > ../waresens-backups/media-$(date +%F).tar.gz
 ```
 
 To restore, on an instance started with the same `.env`:
 
 ```bash
-docker compose exec -T db pg_restore -U sensi -d sensiapp --clean --if-exists < sensiapp-2026-01-31.dump
-docker compose exec -T app tar -xzf - -C /data < media-2026-01-31.tar.gz
+docker compose exec -T db pg_restore -U sensi -d sensiapp --clean --if-exists < ../waresens-backups/sensiapp-2026-01-31.dump
+docker compose exec -T app tar -xzf - -C /data < ../waresens-backups/media-2026-01-31.tar.gz
 docker compose restart app
 ```
 
